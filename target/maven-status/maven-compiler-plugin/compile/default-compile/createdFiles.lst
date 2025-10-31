@@ -1,5 +1,6 @@
-Game/Entity.class
-Game/Board.class
 Game/Player.class
-Game/KeyHandler.class
+Game/Entity.class
+Game/Tile.class
 Game/Main.class
+Game/Board.class
+Game/KeyHandler.class
