@@ -1,0 +1,171 @@
+package Game;
+
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+
+public class Player extends Entity{
+    Board board;
+    KeyHandler keyH;
+
+    public Player(Board board, KeyHandler keyH) {
+
+        this.board = board;
+        this.keyH = keyH;
+
+        setDefaultValues();
+        getPlayerImage();
+    }
+
+    public void setDefaultValues() {
+
+        x = 0;
+        y = board.screenHeight - board.tileSize * 2;
+        speed = 4;
+        direction = "idle";
+        gravityDirection = "down";
+        /*spriteNum = 1;
+        spriteCounter = 0;*/
+    }
+
+    public void getPlayerImage() {
+
+        try {
+
+            idle1 = ImageIO.read(getClass().getResourceAsStream("/player/idle1.png"));
+            idle2 = ImageIO.read(getClass().getResourceAsStream("/player/idle2.png"));
+
+            left1 = ImageIO.read(getClass().getResourceAsStream("/player/left1.png"));
+            left2 = ImageIO.read(getClass().getResourceAsStream("/player/left2.png"));
+            left3 = ImageIO.read(getClass().getResourceAsStream("/player/left3.png"));
+            left4 = ImageIO.read(getClass().getResourceAsStream("/player/left4.png"));
+
+            right1 = ImageIO.read(getClass().getResourceAsStream("/player/right1.png"));
+            right2 = ImageIO.read(getClass().getResourceAsStream("/player/right2.png"));
+            right3 = ImageIO.read(getClass().getResourceAsStream("/player/right3.png"));
+            right4 = ImageIO.read(getClass().getResourceAsStream("/player/right4.png"));
+
+
+        } catch(IOException e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    public void update() {
+        boolean moving = false;
+
+        // gravity changed
+        if (keyH.gravityUpPressed) {
+            gravityDirection = "up";
+            keyH.gravityUpPressed = false;
+        }
+        if (keyH.gravityDownPressed) {
+            gravityDirection = "down";
+            keyH.gravityDownPressed = false;
+        }
+
+        // left right movement
+        if (keyH.leftPressed == true) {
+            direction = "left";
+            x -= speed;
+            moving = true;
+        } else if (keyH.rightPressed == true) {
+            direction = "right";
+            x += speed;
+            moving = true;
+        } else {
+            // idld
+            if( !direction.equals("idle")) {
+                direction = "idle";
+                spriteNum = 1;
+                spriteCounter = 0;
+            }
+        }
+
+        // apply gravity change 
+        if ("down".equals(gravityDirection)) {
+            y += speed;
+            if( y > board.screenHeight - board.tileSize*2) {
+                y = board.screenHeight - board.tileSize*2;
+            }
+        } else if ("up".equals(gravityDirection)) {
+            y -= speed;
+            if(y < 0) y = 0;
+        }
+
+        if (x < 0) x = 0;
+        if (x > board.screenWidth - board.tileSize*2) x = board.screenWidth - board.tileSize*2;
+        /*if (y < 0) y = 0;
+        if (y > board.screenHeight - board.tileSize*2) y = board.screenHeight - board.tileSize*2;*/
+            
+        spriteCounter++;
+
+        if (moving) {
+            // moving
+            if (spriteCounter > 8) {
+                spriteCounter = 0;
+                spriteNum++;
+                if (spriteNum > 4) spriteNum = 1;
+            }
+        } else { 
+            // idle
+            if (spriteCounter > 20) {
+                spriteCounter = 0;
+                spriteNum++;
+                if (spriteNum > 2) spriteNum = 1;
+            }
+        }
+    }
+
+
+
+    public void draw(Graphics2D g2) {
+
+        BufferedImage image = null;
+
+        switch(direction) {
+            case "idle":
+                if(spriteNum == 1) {
+                    image = idle1;
+                }
+                if(spriteNum == 2) {
+                    image = idle2;
+                }
+                break;
+
+            case "left":
+                if(spriteNum == 1) {
+                    image = left1;
+                }
+                if(spriteNum == 2) {
+                    image = left2;
+                }
+                if(spriteNum == 3) {
+                    image = left3;
+                }
+                if(spriteNum == 4) {
+                    image = left4;
+                }
+                break;
+
+            case "right":
+                if(spriteNum == 1) {
+                    image = right1;
+                }
+                if(spriteNum == 2) {
+                    image = right2;
+                }
+                if(spriteNum == 3) {
+                    image = right3;
+                }
+                if(spriteNum == 4) {
+                    image = right4;
+                }
+                break;
+        }
+
+        g2.drawImage(image, x, y, board.tileSize * 2, board.tileSize * 2, null);
+    }
+}
