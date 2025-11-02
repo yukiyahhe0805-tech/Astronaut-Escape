@@ -3,17 +3,23 @@ package Game;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import java.awt.Graphics2D;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.BufferedReader;
 
 public class TileManager {
 
     Board gp;
     Tile[] tile;
+    int mapTileNum[][];
 
     public TileManager(Board gp) {
         this.gp = gp;
 
         // creating 10 different types of tiles
         tile = new Tile[10];
+
+        mapTileNum = new int[gp.maxScreenCol][gp.maxScreenRow];
 
         getTileImage();
     }
@@ -37,6 +43,16 @@ public class TileManager {
         }
     }
 
+    public void loadMap() {
+
+        try {
+            InputStream is = getClass().getResourceAsStream("/maps/map01.txt");
+            BufferedReader br = new BufferedReader(new InputStreamReader(is));
+
+        } catch(Exception e) {
+
+        }
+    }
     public void draw(Graphics2D g2) {
 
         int col = 0;
