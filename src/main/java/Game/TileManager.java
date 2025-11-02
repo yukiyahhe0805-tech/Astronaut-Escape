@@ -22,6 +22,7 @@ public class TileManager {
         mapTileNum = new int[gp.maxScreenCol][gp.maxScreenRow];
 
         getTileImage();
+        loadMap();
     }
 
     public void getTileImage(){
@@ -88,8 +89,10 @@ public class TileManager {
 
         // automate tile drawing
         while (col < gp.maxScreenCol && row < gp.maxScreenRow) {
+            // decides which tile image to use
+            int tileNum = mapTileNum[col][row];
 
-            g2.drawImage(tile[0].image, x, y, gp.tileSize, gp.tileSize, null);
+            g2.drawImage(tile[tileNum].image, x, y, gp.tileSize, gp.tileSize, null);
             col++;
             x += gp.tileSize;
 
