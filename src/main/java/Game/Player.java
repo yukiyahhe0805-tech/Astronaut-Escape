@@ -120,7 +120,7 @@ public class Player extends Entity{
     }
 
 
-
+    // change player image depending on current direction
     public void draw(Graphics2D g2) {
 
         BufferedImage image = null;

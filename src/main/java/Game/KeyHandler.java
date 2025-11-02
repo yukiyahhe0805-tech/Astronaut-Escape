@@ -15,11 +15,14 @@ public class KeyHandler implements KeyListener{
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
 
+        // Implements walking directions using WASD keys
         if (code == KeyEvent.VK_W) upPressed = true;
         if (code == KeyEvent.VK_A) leftPressed = true;
         if (code == KeyEvent.VK_S) downPressed = true;
         if (code == KeyEvent.VK_D) rightPressed = true;
 
+        // Implements gravity controller
+        // Allows user to use the UP/DOWN arrow keys to control their gravity
         if (code == KeyEvent.VK_UP && !gravityUpHandled) {
             gravityUpPressed = true;
             gravityUpHandled = true;
