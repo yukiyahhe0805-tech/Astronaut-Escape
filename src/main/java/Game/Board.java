@@ -12,10 +12,10 @@ public class Board extends JPanel implements Runnable{
     final int scale = 3; // 16*3
 
     public final int tileSize = originalTileSize * scale; // 48X48 tile
-    final int maxScreenCol = 32;
-    final int maxScreenRow = 18;
-    final int screenWidth = tileSize * maxScreenCol; // 1536 pixels
-    final int screenHeight = tileSize * maxScreenRow; // 864 pixels
+    public final int maxScreenCol = 32;
+    public final int maxScreenRow = 18;
+    public final int screenWidth = tileSize * maxScreenCol; // 1536 pixels
+    public final int screenHeight = tileSize * maxScreenRow; // 864 pixels
 
     // FPS
     int FPS = 60;
