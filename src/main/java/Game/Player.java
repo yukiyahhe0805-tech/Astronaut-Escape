@@ -10,26 +10,34 @@ public class Player extends Entity{
     Board board;
     KeyHandler keyH;
 
+    public final int screenX;
+    public final int screenY;
+
     public Player(Board board, KeyHandler keyH) {
 
         this.board = board;
         this.keyH = keyH;
 
+        // middle of screen
+        // these make the character fixed to the middle of the screen - CAN CHANGE THIS BACK
+        screenX = board.screenWidth/2 - (board.tileSize/2);
+        screenY = board.screenHeight/2 - (board.tileSize/2);
+
         // for player collision
         solidArea = new Rectangle();
-        solidArea.x = 0;
-        solidArea.y = 0;
-        solidArea.width = 48;
-        solidArea.height = 48;
-        
+        solidArea.x = 8;
+        solidArea.y = 16;
+        solidArea.width = 32;
+        solidArea.height = 32;
+
         setDefaultValues();
         getPlayerImage();
     }
 
     public void setDefaultValues() {
 
-        x = 0;
-        y = board.screenHeight - board.tileSize * 2;
+        worldX = 0;
+        worldY = board.screenHeight - board.tileSize * 2;
         speed = 4;
         direction = "idle";
         gravityDirection = "down";
@@ -77,11 +85,11 @@ public class Player extends Entity{
         // left right movement
         if (keyH.leftPressed == true) {
             direction = "left";
-            x -= speed;
+            worldX -= speed;
             moving = true;
         } else if (keyH.rightPressed == true) {
             direction = "right";
-            x += speed;
+            worldX += speed;
             moving = true;
         } else {
             // idld
@@ -94,17 +102,22 @@ public class Player extends Entity{
 
         // apply gravity change 
         if ("down".equals(gravityDirection)) {
-            y += speed;
-            if( y > board.screenHeight - board.tileSize*2) {
-                y = board.screenHeight - board.tileSize*2;
+            worldY += speed;
+            if( worldY > board.screenHeight - board.tileSize*2) {
+                worldY = board.screenHeight - board.tileSize*2;
             }
         } else if ("up".equals(gravityDirection)) {
-            y -= speed;
-            if(y < 0) y = 0;
+            worldY -= speed;
+            if(worldY < 0) worldY = 0;
         }
 
-        if (x < 0) x = 0;
-        if (x > board.screenWidth - board.tileSize*2) x = board.screenWidth - board.tileSize*2;
+        // add collision checking
+        collisionOn = false;
+        board.checker.checkTile(this);
+
+
+        if (worldX < 0) worldX = 0;
+        if (worldX > board.screenWidth - board.tileSize*2) worldX = board.screenWidth - board.tileSize*2;
         /*if (y < 0) y = 0;
         if (y > board.screenHeight - board.tileSize*2) y = board.screenHeight - board.tileSize*2;*/
             
@@ -174,6 +187,6 @@ public class Player extends Entity{
                 break;
         }
 
-        g2.drawImage(image, x, y, board.tileSize * 2, board.tileSize * 2, null);
+        g2.drawImage(image, screenX, screenY, board.tileSize * 2, board.tileSize * 2, null);
     }
 }
