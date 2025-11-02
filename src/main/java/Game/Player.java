@@ -36,8 +36,10 @@ public class Player extends Entity{
 
     public void setDefaultValues() {
 
-        worldX = 0;
-        worldY = board.screenHeight - board.tileSize * 2;
+        // set where the initial spawn point is
+        worldX = board.tileSize * 26;
+        worldY = board.tileSize * 30;
+        // worldY = board.screenHeight - board.tileSize * 2;
         speed = 4;
         direction = "idle";
         gravityDirection = "down";

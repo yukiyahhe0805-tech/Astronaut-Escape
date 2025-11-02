@@ -103,7 +103,13 @@ public class TileManager {
             int screenX = worldX - board.player.worldX + board.player.screenX;
             int screenY = worldY - board.player.worldY + board.player.screenY;
 
-            g2.drawImage(tile[tileNum].image, screenX, screenY, board.tileSize, board.tileSize, null);
+            if (worldX + board.tileSize > board.player.worldX - board.player.screenX &&
+                worldX - board.tileSize < board.player.worldX + board.player.screenX &&
+                worldY + board.tileSize > board.player.worldY - board.player.screenY &&
+                worldY - board.tileSize < board.player.worldY + board.player.screenY) {
+                    g2.drawImage(tile[tileNum].image, screenX, screenY, board.tileSize, board.tileSize, null);
+                }
+                
             worldCol++;
 
             if (worldCol == board.maxWorldCol) 
