@@ -32,10 +32,28 @@ public class CollisionChecker {
             }
             break;
         case "down":
+            entityBottomRow = (entityBottomWorldY + entity.speed)/board.tileSize;
+            tileNum1 = board.tileM.mapTileNum[entityLeftCol][entityBottomRow];
+            tileNum2 = board.tileM.mapTileNum[entityRightCol][entityBottomRow];
+            if (board.tileM.tile[tileNum1].collision == true || board.tileM.tile[tileNum2].collision == true) {
+                entity.collisionOn = true;
+            }
             break;
         case "left":
+            entityLeftCol= (entityLeftWorldX - entity.speed)/board.tileSize;
+            tileNum1 = board.tileM.mapTileNum[entityLeftCol][entityTopRow];
+            tileNum2 = board.tileM.mapTileNum[entityLeftCol][entityBottomRow];
+            if (board.tileM.tile[tileNum1].collision == true || board.tileM.tile[tileNum2].collision == true) {
+                entity.collisionOn = true;
+            }
             break;
         case "right":
+            entityRightCol = (entityRightWorldX + entity.speed)/board.tileSize;
+            tileNum1 = board.tileM.mapTileNum[entityRightCol][entityTopRow];
+            tileNum2 = board.tileM.mapTileNum[entityRightCol][entityBottomRow];
+            if (board.tileM.tile[tileNum1].collision == true || board.tileM.tile[tileNum2].collision == true) {
+                entity.collisionOn = true;
+            }
             break;   
 
         }
