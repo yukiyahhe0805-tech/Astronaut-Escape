@@ -2,20 +2,42 @@ package Game;
 
 public class CollisionChecker {
 
-    Board gp;
+    Board board;
 
-    public CollisionChecker(Board gp) {
-        this.gp = gp;
-
+    public CollisionChecker(Board board) {
+        this.board = board;
     }
 
     public void checkTile(Entity entity) {
-/*
+
         int entityLeftWorldX = entity.worldX + entity.solidArea.x;
         int entityRightWorldX = entity.worldX + entity.solidArea.x + entity.solidArea.width;
         int entityTopWorldY = entity.worldY + entity.solidArea.y;
         int entityBottomWorldY = entity.worldY + entity.solidArea.y + entity.solidArea.height;
-*/
-        // more
+
+        int entityLeftCol = entityLeftWorldX/board.tileSize;
+        int entityRightCol = entityRightWorldX/board.tileSize;
+        int entityTopRow = entityTopWorldY/board.tileSize;
+        int entityBottomRow = entityBottomWorldY/board.tileSize;
+
+        int tileNum1, tileNum2;
+
+        switch(entity.direction) {
+        case "up":
+            entityTopRow = (entityTopWorldY - entity.speed)/board.tileSize;
+            tileNum1 = board.tileM.mapTileNum[entityLeftCol][entityTopRow];
+            tileNum2 = board.tileM.mapTileNum[entityRightCol][entityTopRow];
+            if (board.tileM.tile[tileNum1].collision == true || board.tileM.tile[tileNum2].collision == true) {
+                entity.collisionOn = true;
+            }
+            break;
+        case "down":
+            break;
+        case "left":
+            break;
+        case "right":
+            break;   
+
+        }
     }
 }

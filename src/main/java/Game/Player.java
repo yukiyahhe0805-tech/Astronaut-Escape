@@ -87,11 +87,11 @@ public class Player extends Entity{
         // left right movement
         if (keyH.leftPressed == true) {
             direction = "left";
-            worldX -= speed;
+           // worldX -= speed;
             moving = true;
         } else if (keyH.rightPressed == true) {
             direction = "right";
-            worldX += speed;
+           // worldX += speed;
             moving = true;
         } else {
             // idld
@@ -116,6 +116,16 @@ public class Player extends Entity{
         // add collision checking
         collisionOn = false;
         board.checker.checkTile(this);
+
+        // IF COLLISION IS FALSE, PLAYER CAN MOVE
+        if(collisionOn == false) {
+            switch(direction) {
+            case "up": worldY -= speed; break;
+            case "down": worldY += speed; break;
+            case "left": worldX -= speed; break;
+            case "right": worldX += speed; break;
+            }
+        }
 
 
         if (worldX < 0) worldX = 0;

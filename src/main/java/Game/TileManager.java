@@ -13,8 +13,8 @@ import java.io.BufferedReader;
 public class TileManager {
 
     Board board;
-    Tile[] tile;
-    int mapTileNum[][];
+    public Tile[] tile;
+    public int mapTileNum[][];
 
     public TileManager(Board board) {
         this.board = board;
@@ -109,7 +109,7 @@ public class TileManager {
                 worldY - board.tileSize < board.player.worldY + board.player.screenY) {
                     g2.drawImage(tile[tileNum].image, screenX, screenY, board.tileSize, board.tileSize, null);
                 }
-                
+
             worldCol++;
 
             if (worldCol == board.maxWorldCol) 
