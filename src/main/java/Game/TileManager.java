@@ -49,6 +49,32 @@ public class TileManager {
             InputStream is = getClass().getResourceAsStream("/maps/map01.txt");
             BufferedReader br = new BufferedReader(new InputStreamReader(is));
 
+            int col = 0;
+            int row = 0;
+
+            // while loop to read map text file
+            while (col < gp.maxScreenCol && row < gp.maxScreenRow) {
+
+                String line = br.readLine();
+
+                while (col < gp.maxScreenCol) {
+                    // store numbers from text file into array
+                    String numbers[] = line.split(" ");
+
+                    // change from string to integer
+                    int num = Integer.parseInt(numbers[col]);
+
+                    mapTileNum[col][row] = num;
+                    col++;
+                }
+
+                if (col == gp.maxScreenCol) {
+                    col = 0;
+                    row++;
+                }
+            }
+            br.close();
+
         } catch(Exception e) {
 
         }
