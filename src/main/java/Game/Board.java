@@ -20,6 +20,7 @@ public class Board extends JPanel implements Runnable{
     // FPS
     int FPS = 60;
 
+    TileManager tileM = new TileManager(this);
     KeyHandler keyH = new KeyHandler();
     Thread gameThread;
     Player player = new Player(this, keyH);
@@ -84,6 +85,10 @@ public class Board extends JPanel implements Runnable{
         super.paintComponent(g);
 
         Graphics2D g2 = (Graphics2D)g;
+
+        // draw on tile first before player
+        // we want the tiles to be below the player
+        tileM.draw(g2);
 
         player.draw(g2);
 
