@@ -156,8 +156,8 @@ public class Player extends Entity{
         // BOUNDARY CHECKING
         if (worldX < 0) worldX = 0;
         if (worldY < 0) worldY = 0;
-        if (worldX > board.screenWidth - board.tileSize*2) worldX = board.screenWidth - board.tileSize * 2;
-        if (worldY > board.screenHeight - board.tileSize*2) worldY = board.screenHeight - board.tileSize * 2;
+        if (worldX > board.worldWidth - board.tileSize*2) worldX = board.worldWidth - board.tileSize * 2;
+        if (worldY > board.worldHeight - board.tileSize*2) worldY = board.worldHeight - board.tileSize * 2;
             
         spriteCounter++;
 
