@@ -103,25 +103,53 @@ public class CollisionChecker {
                     entity.solidArea.y -= entity.speed;
                     // checks if two rectangles are colliding
                     if (entity.solidArea.intersects(board.obj[i].solidArea)) {
-                        System.out.println("Collision UP!");
+                        //System.out.println("Collision UP!");
+
+                        // check if object is solid
+                        if (board.obj[i].collision == true) {
+                            entity.collisionOn = true;
+                        }
+                        // check if the player is colliding
+                        if (player == true) {
+                            index = i;
+                        }
+
                     }
                     break;
                 case "down":
                     entity.solidArea.y += entity.speed;
                     if (entity.solidArea.intersects(board.obj[i].solidArea)) {
-                        System.out.println("Collision DOWN!");
+                        //System.out.println("Collision DOWN!");
+                        if (board.obj[i].collision == true) {
+                            entity.collisionOn = true;
+                        }
+                        if (player == true) {
+                            index = i;
+                        }
                     }
                     break;
                 case "left":
                     entity.solidArea.x -= entity.speed;
                     if (entity.solidArea.intersects(board.obj[i].solidArea)) {
-                        System.out.println("Collision LEFT!");
+                        //System.out.println("Collision LEFT!");
+                        if (board.obj[i].collision == true) {
+                            entity.collisionOn = true;
+                        }
+                        if (player == true) {
+                            index = i;
+                        }
                     }
                     break;
                 case "right":
                     entity.solidArea.x += entity.speed;
                     if (entity.solidArea.intersects(board.obj[i].solidArea)) {
-                        System.out.println("Collision RIGHT!");
+                        //System.out.println("Collision RIGHT!");
+                        if (board.obj[i].collision == true) {
+                            entity.collisionOn = true;
+                        }
+                        if (player == true) {
+                            index = i;
+                        }
                     }
                     break;
                 }

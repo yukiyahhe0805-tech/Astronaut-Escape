@@ -161,6 +161,7 @@ public class Player extends Entity{
 
         // CHECK OBJECT COLLISION -- only works for LEFT/RIGHT
         int objIndex = board.checker.checkObject(this, true);
+        objectInteract(objIndex);
 
         // BOUNDARY CHECKING
         if (worldX < 0) worldX = 0;
@@ -184,6 +185,13 @@ public class Player extends Entity{
                 spriteNum++;
                 if (spriteNum > 2) spriteNum = 1;
             }
+        }
+    }
+
+    public void objectInteract(int i) {
+        // touching object if index is 999
+        if (i != 999) {
+            board.obj[i] = null;
         }
     }
 
