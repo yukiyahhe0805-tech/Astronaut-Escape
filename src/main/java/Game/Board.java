@@ -32,6 +32,9 @@ public class Board extends JPanel implements Runnable{
     // instantiate collision checking
     public CollisionChecker checker = new CollisionChecker(this);
     public Player player = new Player(this, keyH);
+    public ResourceSetter rSetter = new ResourceSetter(this);
+    // set to display up to 10 objects at a time for now
+    public SuperObject obj[] = new SuperObject[10];
 
     public Board() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -39,6 +42,10 @@ public class Board extends JPanel implements Runnable{
         this.setDoubleBuffered(true);
         this.addKeyListener(keyH);
         this.setFocusable(true);
+    }
+
+    public void setupGame() {
+        rSetter.setObject();
     }
 
     public void startGameThread() {
@@ -96,8 +103,17 @@ public class Board extends JPanel implements Runnable{
 
         // draw on tile first before player
         // we want the tiles to be below the player
+        // TILE
         tileM.draw(g2);
 
+        // OBJECT
+        for (int i = 0; i < obj.length; i++) {
+            if (obj[i] != null) {
+                obj[i].draw(g2, this);
+            }
+        }
+
+        // PLAYER
         player.draw(g2);
 
         g2.dispose();

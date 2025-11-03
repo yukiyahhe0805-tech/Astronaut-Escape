@@ -14,10 +14,10 @@ public class Main {
 
         window.pack();
     
-
         window.setLocationRelativeTo(null);
         window.setVisible(true);
 
+        board.setupGame();
         board.startGameThread();
     }
 }
