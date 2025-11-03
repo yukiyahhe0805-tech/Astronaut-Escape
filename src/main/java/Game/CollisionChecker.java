@@ -30,12 +30,12 @@ public class CollisionChecker {
             tileNum1 = board.tileM.mapTileNum[entityLeftCol][entityTopRow];
             tileNum2 = board.tileM.mapTileNum[entityRightCol][entityTopRow];
 
-            System.out.println("Checking Tiles: " + entityLeftCol + entityBottomRow + " = " + tileNum1
-                                + " and " + entityRightCol + entityBottomRow + " = " + tileNum2);
+            /* System.out.println("Checking Tiles: " + entityLeftCol + entityBottomRow + " = " + tileNum1
+                                + " and " + entityRightCol + entityBottomRow + " = " + tileNum2); */
 
             if (board.tileM.tile[tileNum1].collision == true || board.tileM.tile[tileNum2].collision == true) {
                 entity.collisionOn = true;
-                System.out.println("Collision Detected! UP");
+                // System.out.println("Collision Detected! UP");
             }
             break;
         case "down":
@@ -43,12 +43,12 @@ public class CollisionChecker {
             tileNum1 = board.tileM.mapTileNum[entityLeftCol][entityBottomRow];
             tileNum2 = board.tileM.mapTileNum[entityRightCol][entityBottomRow];
 
-            System.out.println("Checking Tiles: " + entityLeftCol + entityBottomRow + " = " + tileNum1
-                                + " and " + entityRightCol + entityBottomRow + " = " + tileNum2);
+            /* System.out.println("Checking Tiles: " + entityLeftCol + entityBottomRow + " = " + tileNum1
+                                + " and " + entityRightCol + entityBottomRow + " = " + tileNum2); */
 
             if (board.tileM.tile[tileNum1].collision == true || board.tileM.tile[tileNum2].collision == true) {
                 entity.collisionOn = true;
-                System.out.println("Collision Detected! DOWN");
+                // System.out.println("Collision Detected! DOWN");
             }
             break;
         case "left":
@@ -56,12 +56,12 @@ public class CollisionChecker {
             tileNum1 = board.tileM.mapTileNum[entityLeftCol][entityTopRow];
             tileNum2 = board.tileM.mapTileNum[entityLeftCol][entityBottomRow];
 
-            System.out.println("Checking Tiles: " + entityLeftCol + entityBottomRow + " = " + tileNum1
-                                + " and " + entityLeftCol + entityBottomRow + " = " + tileNum2);
+            /* System.out.println("Checking Tiles: " + entityLeftCol + entityBottomRow + " = " + tileNum1
+                                + " and " + entityLeftCol + entityBottomRow + " = " + tileNum2); */
 
             if (board.tileM.tile[tileNum1].collision == true || board.tileM.tile[tileNum2].collision == true) {
                 entity.collisionOn = true;
-                System.out.println("Collision Detected! LEFT");
+                //System.out.println("Collision Detected! LEFT");
             }
             break;
         case "right":
@@ -69,12 +69,12 @@ public class CollisionChecker {
             tileNum1 = board.tileM.mapTileNum[entityRightCol][entityTopRow];
             tileNum2 = board.tileM.mapTileNum[entityRightCol][entityBottomRow];
 
-            System.out.println("Checking Tiles: " + entityRightCol + entityBottomRow + " = " + tileNum1
-                                + " and " + entityRightCol + entityBottomRow + " = " + tileNum2);
+            /* System.out.println("Checking Tiles: " + entityRightCol + entityBottomRow + " = " + tileNum1
+                                + " and " + entityRightCol + entityBottomRow + " = " + tileNum2); */
 
             if (board.tileM.tile[tileNum1].collision == true || board.tileM.tile[tileNum2].collision == true) {
                 entity.collisionOn = true;
-                System.out.println("Collision Detected! RIGHT");
+                // System.out.println("Collision Detected! RIGHT");
             }
             break;   
 
