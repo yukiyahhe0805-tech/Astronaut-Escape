@@ -10,17 +10,25 @@ public class SuperObject {
     public boolean collision = false;
     public int worldX, worldY;
 
+    // for resizing objects
+    public int widthInTiles = 1;
+    public int heightInTiles = 1;
+
     public void draw (Graphics2D g2, Board board) {
 
         int screenX = worldX - board.player.worldX + board.player.screenX;
         int screenY = worldY - board.player.worldY + board.player.screenY;
 
-        if (worldX + board.tileSize > board.player.worldX - board.player.screenX &&
+        // calculate pixel size dimensions based on width and height of specified object
+        int pixelWidth = board.tileSize * widthInTiles;
+        int pixelHeight = board.tileSize * heightInTiles;
+
+        if (worldX + pixelWidth > board.player.worldX - board.player.screenX &&
             worldX - board.tileSize < board.player.worldX + board.player.screenX &&
-            worldY + board.tileSize > board.player.worldY - board.player.screenY &&
+            worldY + pixelHeight > board.player.worldY - board.player.screenY &&
             worldY - board.tileSize < board.player.worldY + board.player.screenY) {
 
-                g2.drawImage(image, screenX, screenY, board.tileSize, board.tileSize, null);
+                g2.drawImage(image, screenX, screenY, pixelWidth, pixelHeight, null);
 
             }
     }
