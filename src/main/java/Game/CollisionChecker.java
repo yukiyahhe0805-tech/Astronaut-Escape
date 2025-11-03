@@ -80,4 +80,63 @@ public class CollisionChecker {
 
         }
     }
+
+    public int checkObject(Entity entity, boolean player) {
+
+        int index = 999;
+
+        // scanning object array
+        for (int i = 0; i < board.obj.length; i++) {
+            if (board.obj[i] != null) {
+
+                // get entity's solid area position
+                entity.solidArea.x = entity.worldX + entity.solidArea.x;
+                entity.solidArea.y = entity.worldY + entity.solidArea.y;
+
+                // get object's solid area postiion
+                board.obj[i].solidArea.x = board.obj[i].worldX + board.obj[i].solidArea.x;
+                board.obj[i].solidArea.y = board.obj[i].worldY + board.obj[i].solidArea.y;
+
+                // positions after moving
+                switch (entity.direction) {
+                case "up":
+                    entity.solidArea.y -= entity.speed;
+                    // checks if two rectangles are colliding
+                    if (entity.solidArea.intersects(board.obj[i].solidArea)) {
+                        System.out.println("Collision UP!");
+                    }
+                    break;
+                case "down":
+                    entity.solidArea.y += entity.speed;
+                    if (entity.solidArea.intersects(board.obj[i].solidArea)) {
+                        System.out.println("Collision DOWN!");
+                    }
+                    break;
+                case "left":
+                    entity.solidArea.x -= entity.speed;
+                    if (entity.solidArea.intersects(board.obj[i].solidArea)) {
+                        System.out.println("Collision LEFT!");
+                    }
+                    break;
+                case "right":
+                    entity.solidArea.x += entity.speed;
+                    if (entity.solidArea.intersects(board.obj[i].solidArea)) {
+                        System.out.println("Collision RIGHT!");
+                    }
+                    break;
+                }
+
+                // reset
+                entity.solidArea.x = entity.solidAreaDefaultX;
+                entity.solidArea.y = entity.solidAreaDefaultY;
+                board.obj[i].solidArea.x = board.obj[i].solidAreaDefaultX;
+                board.obj[i].solidArea.y = board.obj[i].solidAreaDefaultY;
+
+            }
+        }
+
+        return index;
+
+    }
+
 }

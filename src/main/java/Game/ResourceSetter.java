@@ -20,6 +20,5 @@ public class ResourceSetter {
         board.obj[1].worldX = 41 * board.tileSize;
         board.obj[1].worldY = 9 * board.tileSize;
 
-
     }
 }

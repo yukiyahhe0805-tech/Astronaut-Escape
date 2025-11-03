@@ -31,6 +31,9 @@ public class Player extends Entity{
         solidArea.width = 80;
         solidArea.height = 80;
 
+        solidAreaDefaultX = solidArea.x = 8;
+        solidAreaDefaultY = solidArea.y = 16;
+
         setDefaultValues();
         getPlayerImage();
     }
@@ -138,6 +141,9 @@ public class Player extends Entity{
             }
         }
 
+        // CHECK OBJECT COLLISION -- only works for UP/DOWN
+        //int objIndex = board.checker.checkObject(this, true);
+
         // restore horizontal direction for left / right movement check
         direction = previousDirection;
 
@@ -152,6 +158,9 @@ public class Player extends Entity{
                 }
             }
         }
+
+        // CHECK OBJECT COLLISION -- only works for LEFT/RIGHT
+        int objIndex = board.checker.checkObject(this, true);
 
         // BOUNDARY CHECKING
         if (worldX < 0) worldX = 0;

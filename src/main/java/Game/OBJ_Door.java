@@ -19,5 +19,12 @@ public class OBJ_Door extends SuperObject{
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+        // set solid area -- test values for now
+        solidArea.x = 80;
+        solidArea.y = 160;
+
+        // collision = true; // not colliding for now so comment out
+
     }
 }
