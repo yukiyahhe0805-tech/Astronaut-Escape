@@ -37,8 +37,8 @@ public class Player extends Entity{
     public void setDefaultValues() {
 
         // set where the initial spawn point is
-        worldX = board.tileSize * 26;
-        worldY = board.tileSize * 30;
+        worldX = board.tileSize * 25;
+        worldY = board.tileSize * 15;
         // worldY = board.screenHeight - board.tileSize * 2;
         speed = 4;
         direction = "idle";
@@ -94,14 +94,23 @@ public class Player extends Entity{
            // worldX += speed;
             moving = true;
         } else {
-            // idld
-            if( !direction.equals("idle")) {
+            // idle
+            if (!direction.equals("idle")) {
                 direction = "idle";
                 spriteNum = 1;
                 spriteCounter = 0;
             }
         }
 
+        // set gravity directions
+        String previousDirection = direction;
+        if ("down".equals(gravityDirection)) {
+            direction = "down";
+        } else if ("up".equals(gravityDirection)) {
+            direction = "up";
+        }
+
+        /* gravity method before collision
         // apply gravity change 
         if ("down".equals(gravityDirection)) {
             worldY += speed;
@@ -113,25 +122,41 @@ public class Player extends Entity{
             if(worldY < 0) worldY = 0;
         }
 
+        */
+
         // add collision checking
         collisionOn = false;
         board.checker.checkTile(this);
 
-        // IF COLLISION IS FALSE, PLAYER CAN MOVE
-        if(collisionOn == false) {
-            switch(direction) {
-            case "up": worldY -= speed; break;
-            case "down": worldY += speed; break;
-            case "left": worldX -= speed; break;
-            case "right": worldX += speed; break;
+        // apply gravity if collision is false
+        if (collisionOn == false) {
+            if ("down".equals(gravityDirection)) {
+                worldY += speed;
+            } else if ("up".equals(gravityDirection)) {
+                worldY -= speed;
             }
         }
 
+        // restore horizontal direction for left / right movement check
+        direction = previousDirection;
 
+        if (!direction.equals("idle")) {
+            collisionOn = false;
+            board.checker.checkTile(this);
+            // IF COLLISION IS FALSE, PLAYER CAN MOVE
+            if(collisionOn == false) {
+                switch(direction) {
+                case "left": worldX -= speed; break;
+                case "right": worldX += speed; break;
+                }
+            }
+        }
+
+        // BOUNDARY CHECKING
         if (worldX < 0) worldX = 0;
-        if (worldX > board.screenWidth - board.tileSize*2) worldX = board.screenWidth - board.tileSize*2;
-        /*if (y < 0) y = 0;
-        if (y > board.screenHeight - board.tileSize*2) y = board.screenHeight - board.tileSize*2;*/
+        if (worldY < 0) worldY = 0;
+        if (worldX > board.screenWidth - board.tileSize*2) worldX = board.screenWidth - board.tileSize * 2;
+        if (worldY > board.screenHeight - board.tileSize*2) worldY = board.screenHeight - board.tileSize * 2;
             
         spriteCounter++;
 
