@@ -62,6 +62,7 @@ public class TileManager {
             int row = 0;
 
             // while loop to read map text file
+            // read map line by line
             while (col < board.maxWorldCol && row < board.maxWorldRow) {
 
                 String line = br.readLine();
@@ -95,6 +96,7 @@ public class TileManager {
 
         // automate tile drawing
         while (worldCol < board.maxWorldCol && worldRow < board.maxWorldRow) {
+            
             // decides which tile image to use
             int tileNum = mapTileNum[worldCol][worldRow];
 
