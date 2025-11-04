@@ -210,9 +210,13 @@ public class Player extends Entity{
                 if (hasKeys > 0) {
                     board.obj[i] = null;
                     hasKeys--;
+                    board.ui.showMessage("You Used a Key to Unlock the Door!");
                 }
-                board.ui.showMessage("You Used a Key to Unlock the Door!");
+                else {
+                    board.ui.showMessage("You Need a Key to Open the Door!");
+                }
                 break;
+
             }
         }
     }

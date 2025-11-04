@@ -10,8 +10,9 @@ public class UI {
     Board board;
     Font arial40;
     BufferedImage keyImage;
-    public boolean messageON = false;
+    public boolean messageOn = false;
     public String message = "";
+    int messageTime = 0;
 
     public UI (Board board) {
         this.board = board;
@@ -23,7 +24,7 @@ public class UI {
 
     public void showMessage(String text) {
         message = text;
-        messageON = true;
+        messageOn = true;
     }
 
     public void draw(Graphics2D g2) {
@@ -37,11 +38,19 @@ public class UI {
         g2.drawString("x " + board.player.hasKeys, 75, 65);
 
         // MESSAGE
-        if (messageON == true) {
+        if (messageOn == true) {
             // set font size
             g2.setFont(g2.getFont().deriveFont(35F));
 
             g2.drawString(message, board.tileSize/2, board.tileSize*17);
+
+            messageTime++;
+
+            // stop displaying message after certain amount of time (in frames - right now its after 100 frames)
+            if (messageTime > 100) {
+                messageTime = 0;
+                messageOn = false;
+            }
         }
     }
 }
