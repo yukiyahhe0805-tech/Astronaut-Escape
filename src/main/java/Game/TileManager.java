@@ -32,12 +32,18 @@ public class TileManager {
         try {
 
             tile[0] = new Tile();
-            tile[0].image = ImageIO.read(getClass().getResourceAsStream("/tiles/floor.png"));
+            tile[0].image = ImageIO.read(getClass().getResourceAsStream("/tiles/wall.png"));
 
-            // setting the walls to be solid for now
+            // setting the floors to be solid for now
             tile[1] = new Tile();
-            tile[1].image = ImageIO.read(getClass().getResourceAsStream("/tiles/wall.png"));
+            tile[1].image = ImageIO.read(getClass().getResourceAsStream("/tiles/floor.png"));
             tile[1].collision = true;
+
+            tile[2] = new Tile();
+            tile[2].image = ImageIO.read(getClass().getResourceAsStream("/tiles/star1.png"));
+
+            tile[3] = new Tile();
+            tile[3].image = ImageIO.read(getClass().getResourceAsStream("/tiles/void.png"));
 
             /* to add more:
             tile[1] = new Tile();

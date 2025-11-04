@@ -18,8 +18,8 @@ public class Board extends JPanel implements Runnable{
     public final int screenHeight = tileSize * maxScreenRow; // 864 pixels
 
     // WORLD SETTINGS - might need to change
-    public final int maxWorldCol = 51;
-    public final int maxWorldRow = 30;
+    public final int maxWorldCol = 55;
+    public final int maxWorldRow = 33;
     public final int worldWidth = tileSize * maxWorldCol;
     public final int worldHeight = tileSize * maxWorldRow;
 
