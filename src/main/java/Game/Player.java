@@ -13,6 +13,10 @@ public class Player extends Entity{
     public final int screenX;
     public final int screenY;
 
+    // to store number of keys player has
+    int hasKey = 0;
+
+
     public Player(Board board, KeyHandler keyH) {
 
         this.board = board;
@@ -191,7 +195,26 @@ public class Player extends Entity{
     public void objectInteract(int i) {
         // touching object if index is 999
         if (i != 999) {
-            board.obj[i] = null;
+            
+            String objectName = board.obj[i].name;
+
+            switch (objectName) {
+            case "Key":
+                hasKey++;
+                board.obj[i] = null;
+                // Display number of keys
+                System.out.println("# Keys: " + hasKey);
+
+                break;
+            case "Door":
+                // if the player has a key, remove door and subtract key
+                if (hasKey > 0) {
+                    board.obj[i] = null;
+                    hasKey--;
+                }
+                System.out.println("# Keys: " + hasKey);
+                break;
+            }
         }
     }
 
