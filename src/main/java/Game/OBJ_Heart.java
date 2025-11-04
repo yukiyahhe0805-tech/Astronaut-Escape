@@ -16,8 +16,9 @@ public class OBJ_Heart extends SuperObject {
             image = ImageIO.read(getClass().getResourceAsStream("/objects/Heart_Full.png"));
             image2 = ImageIO.read(getClass().getResourceAsStream("/objects/Heart_Half.png"));
             image3 = ImageIO.read(getClass().getResourceAsStream("/objects/Heart_Empty.png"));
-            // scaling?
-            // image = uTool.scaleImage(image, board.tileSize, board.tileSize);
+            image = uTool.scaleImage(image, board.tileSize, board.tileSize);
+            image2 = uTool.scaleImage(image2, board.tileSize, board.tileSize);
+            image3 = uTool.scaleImage(image3, board.tileSize, board.tileSize);
 
         } catch (IOException e) {
             e.printStackTrace();
