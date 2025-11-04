@@ -13,9 +13,12 @@ public class OBJ_Door extends SuperObject{
 
         name = "Door";
 
+        widthInTiles = 2;
+        heightInTiles = 2;
+
         try {
             image = ImageIO.read(getClass().getResourceAsStream("/objects/Door.png"));
-            uTool.scaleImage(image, board.tileSize * 2, board.tileSize * 2);
+            image = uTool.scaleImage(image, board.tileSize * 2, board.tileSize * 2);
 
         } catch (IOException e) {
             e.printStackTrace();

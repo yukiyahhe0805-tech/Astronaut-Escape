@@ -11,7 +11,6 @@ public class ResourceSetter {
     // instantiate objects and place on the map
     public void setObject() {
 
-        /*
         // object type
         board.obj[0] = new OBJ_Key(board);
         // object location
@@ -25,8 +24,5 @@ public class ResourceSetter {
         board.obj[2] = new OBJ_Wrench(board);
         board.obj[2].worldX = 39 * board.tileSize;
         board.obj[2].worldY = 29 * board.tileSize;
-
-        */
-
     }
 }

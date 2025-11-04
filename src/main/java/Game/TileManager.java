@@ -3,7 +3,6 @@ package Game;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import java.awt.Graphics2D;
-import java.awt.Image;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.BufferedReader;

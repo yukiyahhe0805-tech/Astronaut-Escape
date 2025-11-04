@@ -29,11 +29,12 @@ public class Board extends JPanel implements Runnable{
     // SYSTEM
     TileManager tileM = new TileManager(this);
     KeyHandler keyH = new KeyHandler(this);
-    Thread gameThread;
+    public EventHandler eHandler = new EventHandler(this);
     // instantiate collision checking
     public CollisionChecker checker = new CollisionChecker(this);
     public ResourceSetter rSetter = new ResourceSetter(this);
     public UI ui = new UI(this);
+    Thread gameThread;
     
     // ENTITY AND OBJECT
     public Player player = new Player(this, keyH);

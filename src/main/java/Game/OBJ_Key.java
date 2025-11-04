@@ -14,7 +14,7 @@ public class OBJ_Key extends SuperObject {
         name = "Key";
         try {
             image = ImageIO.read(getClass().getResourceAsStream("/objects/Key.png"));
-            uTool.scaleImage(image, board.tileSize, board.tileSize);
+            image = uTool.scaleImage(image, board.tileSize, board.tileSize);
 
         } catch (IOException e) {
             e.printStackTrace();
