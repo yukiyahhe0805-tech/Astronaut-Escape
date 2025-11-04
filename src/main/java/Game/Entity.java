@@ -17,4 +17,9 @@ public class Entity {
     public int solidAreaDefaultX, solidAreaDefaultY;
 
     public boolean collisionOn = false;
+
+    // HARACTER STATUS
+    // shared by players and monsters
+    public int maxLife;
+    public int life;
 }

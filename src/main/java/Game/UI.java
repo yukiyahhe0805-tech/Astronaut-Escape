@@ -9,9 +9,11 @@ import java.text.DecimalFormat;
 public class UI {
     
     Board board;
+    Graphics2D g2;
     Font arial40;
     Font arial80B;
-    BufferedImage keyImage;
+    // BufferedImage keyImage;
+    BufferedImage Heart_Full, Heart_Half, Heart_Empty;
     public boolean messageOn = false;
     public String message = "";
     int messageTime = 0;
@@ -27,8 +29,14 @@ public class UI {
         arial40 = new Font("Arial", Font.PLAIN, 40);
         arial80B = new Font("Arial", Font.BOLD, 80);
 
-        OBJ_Key key = new OBJ_Key();
-        keyImage = key.image;
+        // OBJ_Key key = new OBJ_Key();
+        // keyImage = key.image;
+
+        // CREATE HUD OBJECT
+        SuperObject heart = new OBJ_Heart(board);
+        Heart_Full = heart.image;
+        Heart_Half = heart.image2;
+        Heart_Empty = heart.image3;
     }
 
     public void showMessage(String text) {
@@ -38,76 +46,68 @@ public class UI {
 
     public void draw(Graphics2D g2) {
 
-        if (gameFinished == true) {
+        this.g2 = g2;
+        g2.setFont(arial40);
+        g2.setColor(Color.white);
 
-            g2.setFont(arial40);
-            g2.setColor(Color.white);
+        if (board.gameState == board.titleState) {
+            // drawTitleScreen();
+        }
 
-            String text;
-            int textLength;
-            int x;
-            int y;
+        if (board.gameState == board.playState) {
+            drawPlayerLife();
 
-            text = "You Escaped!";
-            textLength = (int)g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-            // get coordinates of where to display game finish message
-            x = board.screenWidth/2 - textLength/2;
-            y = board.screenHeight/2 - (board.tileSize*3);
-            g2.drawString(text, x, y);
+        }
 
-            text = "Your Time was: " + dFormat.format(playTime) + "s";
-            textLength = (int)g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-            // get coordinates of where to display game finish message
-            x = board.screenWidth/2 - textLength/2;
-            y = board.screenHeight/2 + (board.tileSize*4);
-            g2.drawString(text, x, y);
+        if (board.gameState == board.pauseState) {
+            drawPlayerLife();
+            drawPauseScreen();
+        }
+    }
 
-            g2.setFont(arial80B);
-            g2.setColor(Color.yellow);
-            text = "Congratulations!";
-            textLength = (int)g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-            x = board.screenWidth/2 - textLength/2;
-            y = board.screenHeight/2 + (board.tileSize*2);
-            g2.drawString(text, x, y);
+    public void drawPauseScreen() {
 
-            // stop game thread to end the game
-            board.gameThread = null;
+        g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 80F));
+        String text = "GAME PAUSED";
+        int x = getCenterX(text);
 
+        int y = board.screenHeight/2;
+        g2.drawString(text, x, y);
 
-        } else {
+    }
 
-            /* if (board.gameState == board.titleState) {
-                drawTitleScreen();
+    public int getCenterX(String text){
+        int length = (int)g2.getFontMetrics().getStringBounds(text, g2).getWidth();
+        int x = board.screenWidth/2 - length/2;
+        return x;
+    }
+    
+    public void drawPlayerLife() {
+        int x = board.tileSize/2;
+        int y = board.tileSize/2;
+        int i = 0;
+
+        // DRAW MAX LIFE
+        while (i < board.player.maxLife/2) {
+            g2.drawImage(Heart_Empty, x, y, null);
+            i++;
+            x += board.tileSize;
+        }
+
+        // RESET
+        x = board.tileSize/2;
+        y = board.tileSize/2;
+        i = 0;
+
+        // DRAW CURRENT LIFE
+        while (i < board.player.life) {
+            g2.drawImage(Heart_Half, x, y, null);
+            i++;
+            if (i < board.player.life) {
+                g2.drawImage(Heart_Full, x, y, null);
             }
-                */
-
-            // font type, style, size
-            g2.setFont(arial40);
-            g2.setColor(Color.white);
-            g2.drawImage(keyImage, board.tileSize/2, board.tileSize/2, board.tileSize, board.tileSize, null);
-
-            // TODO: probably have to adjust x and y position
-            g2.drawString("x " + board.player.hasKeys, 75, 65);
-
-            // TIME
-            playTime += (double)1/60;
-            g2.drawString("Time : " + dFormat.format(playTime) + "s", board.tileSize*27, 65);
-
-            // MESSAGE
-            if (messageOn == true) {
-                // set font size
-                g2.setFont(g2.getFont().deriveFont(35F));
-
-                g2.drawString(message, board.tileSize/2, board.tileSize*17);
-
-                messageTime++;
-
-                // stop displaying message after certain amount of time (in frames - right now its after 100 frames)
-                if (messageTime > 100) {
-                    messageTime = 0;
-                    messageOn = false;
-                }
-            }
+            i++;
+            x += board.tileSize;
         }
     }
 
@@ -121,4 +121,5 @@ public class UI {
         
     }
     */
+
 }

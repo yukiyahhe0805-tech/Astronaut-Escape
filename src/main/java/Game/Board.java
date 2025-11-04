@@ -28,7 +28,7 @@ public class Board extends JPanel implements Runnable{
 
     // SYSTEM
     TileManager tileM = new TileManager(this);
-    KeyHandler keyH = new KeyHandler();
+    KeyHandler keyH = new KeyHandler(this);
     Thread gameThread;
     // instantiate collision checking
     public CollisionChecker checker = new CollisionChecker(this);
@@ -41,8 +41,10 @@ public class Board extends JPanel implements Runnable{
     public SuperObject obj[] = new SuperObject[10];
 
     // GAME STATE
-    // public int gameState;
-    // public final int titleState = 0;
+    public int gameState;
+    public final int titleState = 0;
+    public final int playState = 1;
+    public final int pauseState = 2;
 
     public Board() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -54,6 +56,7 @@ public class Board extends JPanel implements Runnable{
 
     public void setupGame() {
         rSetter.setObject();
+        gameState = playState;
         // gameState = titleState;
     }
 
@@ -101,8 +104,14 @@ public class Board extends JPanel implements Runnable{
     }
 
     public void update() {
+
+        if (gameState == playState) {
+            player.update();
+        }
+        if (gameState == pauseState) {
+            // do nothing while paused
+        }
         
-        player.update();
     }
 
     public void paintComponent(Graphics g) {

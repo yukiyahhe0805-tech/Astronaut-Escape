@@ -5,8 +5,13 @@ import java.awt.event.KeyListener;
 
 public class KeyHandler implements KeyListener{
 
+    Board board;
     public boolean upPressed, downPressed, leftPressed, rightPressed, gravityUpPressed, gravityDownPressed;
     public boolean gravityUpHandled, gravityDownHandled = false;
+
+    public KeyHandler(Board board) {
+        this.board = board;
+    }
 
     @Override
     public void keyTyped(KeyEvent e) {}
@@ -20,6 +25,16 @@ public class KeyHandler implements KeyListener{
         if (code == KeyEvent.VK_A) leftPressed = true;
         if (code == KeyEvent.VK_S) downPressed = true;
         if (code == KeyEvent.VK_D) rightPressed = true;
+
+        // Key input for pause state
+        if (code == KeyEvent.VK_P) {
+            if (board.gameState == board.playState) {
+                board.gameState = board.pauseState;
+            }
+            else if (board.gameState == board.pauseState) {
+                board.gameState = board.playState;
+            }
+        }
 
         // Implements gravity controller
         // Allows user to use the UP/DOWN arrow keys to control their gravity
