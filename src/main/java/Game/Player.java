@@ -61,26 +61,34 @@ public class Player extends Entity{
 
     public void getPlayerImage() {
 
+        idle1 = setup("idle1");
+        idle2 = setup("idle2");
+
+        left1 = setup("left1");
+        left2 = setup("left2");
+        left3 = setup("left3");
+        left4 = setup("left4");
+
+        right1 = setup("right1");
+        right2 = setup("right2");
+        right3 = setup("right3");
+        right4= setup("right4");
+
+    }
+
+    public BufferedImage setup(String imageName) {
+
+        UtilityTool uTool = new UtilityTool();
+        BufferedImage image = null;
+
         try {
+            image = ImageIO.read(getClass().getResourceAsStream("/player/" + imageName + ".png"));
+            image = uTool.scaleImage(image, board.tileSize * 2, board.tileSize * 2);
 
-            idle1 = ImageIO.read(getClass().getResourceAsStream("/player/idle1.png"));
-            idle2 = ImageIO.read(getClass().getResourceAsStream("/player/idle2.png"));
-
-            left1 = ImageIO.read(getClass().getResourceAsStream("/player/left1.png"));
-            left2 = ImageIO.read(getClass().getResourceAsStream("/player/left2.png"));
-            left3 = ImageIO.read(getClass().getResourceAsStream("/player/left3.png"));
-            left4 = ImageIO.read(getClass().getResourceAsStream("/player/left4.png"));
-
-            right1 = ImageIO.read(getClass().getResourceAsStream("/player/right1.png"));
-            right2 = ImageIO.read(getClass().getResourceAsStream("/player/right2.png"));
-            right3 = ImageIO.read(getClass().getResourceAsStream("/player/right3.png"));
-            right4 = ImageIO.read(getClass().getResourceAsStream("/player/right4.png"));
-
-
-        } catch(IOException e) {
-
+        } catch (IOException e) {
             e.printStackTrace();
         }
+        return image;
     }
 
     public void update() {
@@ -284,6 +292,7 @@ public class Player extends Entity{
                 break;
         }
 
-        g2.drawImage(image, screenX, screenY, board.tileSize * 2, board.tileSize * 2, null);
+        // board.tileSize * 2, board.tileSize * 2 was double -- TODO change back
+        g2.drawImage(image, screenX, screenY, null);
     }
 }

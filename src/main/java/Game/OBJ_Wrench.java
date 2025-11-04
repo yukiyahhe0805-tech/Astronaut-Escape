@@ -14,6 +14,7 @@ public class OBJ_Wrench extends SuperObject {
         name = "Wrench";
         try {
             image = ImageIO.read(getClass().getResourceAsStream("/objects/Wrench.png"));
+            uTool.scaleImage(image, board.tileSize, board.tileSize);
 
         } catch (IOException e) {
             e.printStackTrace();

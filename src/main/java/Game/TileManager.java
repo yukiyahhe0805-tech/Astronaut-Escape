@@ -36,12 +36,12 @@ public class TileManager {
             setup(3, "void", false);
     }
 
-    public void setup(int index, String imagePath, boolean collision) {
+    public void setup(int index, String imageName, boolean collision) {
 
         UtilityTool uTool = new UtilityTool();
         try {
             tile[index] = new Tile();
-            tile[index].image = ImageIO.read(getClass().getResourceAsStream("/tiles/" + imagePath + ".png"));
+            tile[index].image = ImageIO.read(getClass().getResourceAsStream("/tiles/" + imageName + ".png"));
             tile[index].image = uTool.scaleImage(tile[index].image, board.tileSize, board.tileSize);
             tile[index].collision = collision;
 
@@ -107,7 +107,8 @@ public class TileManager {
                 worldX - board.tileSize < board.player.worldX + board.player.screenX &&
                 worldY + board.tileSize > board.player.worldY - board.player.screenY &&
                 worldY - board.tileSize < board.player.worldY + board.player.screenY) {
-                    g2.drawImage(tile[tileNum].image, screenX, screenY, board.tileSize, board.tileSize, null);
+
+                    g2.drawImage(tile[tileNum].image, screenX, screenY, null);
                 }
 
             worldCol++;
