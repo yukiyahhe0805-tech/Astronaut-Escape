@@ -202,16 +202,16 @@ public class Player extends Entity{
                 hasKeys++;
                 board.obj[i] = null;
                 // Display number of keys
-                System.out.println("# Keys: " + hasKeys);
-
+                board.ui.showMessage("You Picked Up a Key!");
                 break;
+
             case "Door":
                 // if the player has a key, remove door and subtract key
                 if (hasKeys > 0) {
                     board.obj[i] = null;
                     hasKeys--;
                 }
-                System.out.println("# Keys: " + hasKeys);
+                board.ui.showMessage("You Used a Key to Unlock the Door!");
                 break;
             }
         }

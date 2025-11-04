@@ -10,6 +10,8 @@ public class UI {
     Board board;
     Font arial40;
     BufferedImage keyImage;
+    public boolean messageON = false;
+    public String message = "";
 
     public UI (Board board) {
         this.board = board;
@@ -17,6 +19,11 @@ public class UI {
 
         OBJ_Key key = new OBJ_Key();
         keyImage = key.image;
+    }
+
+    public void showMessage(String text) {
+        message = text;
+        messageON = true;
     }
 
     public void draw(Graphics2D g2) {
@@ -27,6 +34,14 @@ public class UI {
         g2.drawImage(keyImage, board.tileSize/2, board.tileSize/2, board.tileSize, board.tileSize, null);
 
         // TODO: probably have to adjust x and y position
-        g2.drawString("# Keys: " + board.player.hasKeys, 25, 50);
+        g2.drawString("x " + board.player.hasKeys, 75, 65);
+
+        // MESSAGE
+        if (messageON == true) {
+            // set font size
+            g2.setFont(g2.getFont().deriveFont(35F));
+
+            g2.drawString(message, board.tileSize/2, board.tileSize*17);
+        }
     }
 }
