@@ -40,6 +40,10 @@ public class Board extends JPanel implements Runnable{
     // set to display up to 10 objects at a time for now
     public SuperObject obj[] = new SuperObject[10];
 
+    // GAME STATE
+    // public int gameState;
+    // public final int titleState = 0;
+
     public Board() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setBackground(Color.black);
@@ -50,6 +54,7 @@ public class Board extends JPanel implements Runnable{
 
     public void setupGame() {
         rSetter.setObject();
+        // gameState = titleState;
     }
 
     public void startGameThread() {
@@ -105,24 +110,32 @@ public class Board extends JPanel implements Runnable{
 
         Graphics2D g2 = (Graphics2D)g;
 
-        // draw on tile first before player
-        // we want the tiles to be below the player
-        // TILE
-        tileM.draw(g2);
-
-        // OBJECT
-        for (int i = 0; i < obj.length; i++) {
-            if (obj[i] != null) {
-                obj[i].draw(g2, this);
-            }
+        // TITLE SCREEN
+        /*if (gameState == titleState) {
+            ui.draw(g2);
         }
+            */
 
-        // PLAYER
-        player.draw(g2);
+        // OTHERS
+        // else {
+            // draw on tile first before player
+            // we want the tiles to be below the player
+            // TILE
+            tileM.draw(g2);
 
-        // UI
-        ui.draw(g2);
+            // OBJECT
+            for (int i = 0; i < obj.length; i++) {
+                if (obj[i] != null) {
+                    obj[i].draw(g2, this);
+                }
+            }
 
+            // PLAYER
+            player.draw(g2);
+
+            // UI
+            ui.draw(g2);
+            // }
         g2.dispose();
     }
 }

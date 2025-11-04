@@ -75,6 +75,12 @@ public class UI {
 
 
         } else {
+
+            /* if (board.gameState == board.titleState) {
+                drawTitleScreen();
+            }
+                */
+
             // font type, style, size
             g2.setFont(arial40);
             g2.setColor(Color.white);
@@ -104,4 +110,15 @@ public class UI {
             }
         }
     }
+
+    /* finish later
+    public void drawTitleScreen() {
+
+        // TITLE NAME
+        g2.setFont(g2.getFont().deriveFont(Font.BOLD, 96F));
+        // idk what our game title is yet
+        String text = "Escape The Alien Spaceship";
+        
+    }
+    */
 }
