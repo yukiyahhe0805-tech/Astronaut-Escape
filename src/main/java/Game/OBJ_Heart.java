@@ -10,12 +10,12 @@ public class OBJ_Heart extends SuperObject {
     public OBJ_Heart(Board board) {
 
         this.board = board;
-        
+
         name = "Heart";
         try {
             image = ImageIO.read(getClass().getResourceAsStream("/objects/Heart_Full.png"));
-            image = ImageIO.read(getClass().getResourceAsStream("/objects/Heart_Half.png"));
-            image = ImageIO.read(getClass().getResourceAsStream("/objects/Heart_Empty.png"));
+            image2 = ImageIO.read(getClass().getResourceAsStream("/objects/Heart_Half.png"));
+            image3 = ImageIO.read(getClass().getResourceAsStream("/objects/Heart_Empty.png"));
             // scaling?
 
         } catch (IOException e) {

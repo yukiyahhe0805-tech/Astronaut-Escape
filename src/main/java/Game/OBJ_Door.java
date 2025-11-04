@@ -4,8 +4,12 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 public class OBJ_Door extends SuperObject{
+
+    Board board;
     
-    public OBJ_Door() {
+    public OBJ_Door(Board board) {
+        
+        this.board = board;
 
         name = "Door";
 
