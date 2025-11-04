@@ -26,13 +26,17 @@ public class Board extends JPanel implements Runnable{
     // FPS
     int FPS = 60;
 
+    // SYSTEM
     TileManager tileM = new TileManager(this);
     KeyHandler keyH = new KeyHandler();
     Thread gameThread;
     // instantiate collision checking
     public CollisionChecker checker = new CollisionChecker(this);
-    public Player player = new Player(this, keyH);
     public ResourceSetter rSetter = new ResourceSetter(this);
+    public UI ui = new UI(this);
+    
+    // ENTITY AND OBJECT
+    public Player player = new Player(this, keyH);
     // set to display up to 10 objects at a time for now
     public SuperObject obj[] = new SuperObject[10];
 
@@ -115,6 +119,9 @@ public class Board extends JPanel implements Runnable{
 
         // PLAYER
         player.draw(g2);
+
+        // UI
+        ui.draw(g2);
 
         g2.dispose();
     }
