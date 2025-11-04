@@ -219,10 +219,12 @@ public class Player extends Entity{
                     board.ui.showMessage("You Need a Key to Open the Door!");
                 }
                 break;
+
             case "Wrench":
                 board.obj[i] = null;
-                board.ui.showMessage("You Picked Up a Wrench!");
-                // ui.playTime--;
+                board.ui.playTime += 5; // if we set the timer to be counting down and the points to be higher the more time you have left, then add time for wrench bonus reward
+                // TODO change timer to count DOWN from a starting value say 3 mins - change in UI class
+                board.ui.showMessage("You Picked Up a Wrench! +5 seconds!");
                 break;
             }
         }
