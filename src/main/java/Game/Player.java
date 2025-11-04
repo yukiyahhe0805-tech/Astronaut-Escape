@@ -211,6 +211,9 @@ public class Player extends Entity{
                     board.obj[i] = null;
                     hasKeys--;
                     board.ui.showMessage("You Used a Key to Unlock the Door!");
+
+                    // game ends when you unlock the door - can change later
+                    board.ui.gameFinished = true;
                 }
                 else {
                     board.ui.showMessage("You Need a Key to Open the Door!");
