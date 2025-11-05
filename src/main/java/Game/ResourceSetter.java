@@ -26,7 +26,7 @@ public class ResourceSetter {
 
         board.obj[2] = new OBJ_Key(board);
         // object location
-        board.obj[2].worldX = 27 * board.tileSize;
+        board.obj[2].worldX = 26 * board.tileSize;
         board.obj[2].worldY = 16 * board.tileSize;
 
         board.obj[4] = new OBJ_Door(board);
@@ -43,60 +43,60 @@ public class ResourceSetter {
             board.aliens[i] = new MON_Alien(board);
             System.out.println("Alien " + (i+1) + " spawned at x=" + board.aliens[i].worldX + ", y=" + board.aliens[i].worldY);
         }
-        System.out.println("Total objects placed: Key, Door, Wrench, " + countWireTraps() + " wire traps, " + board.aliens.length + " aliens");
+        System.out.println("Total objects placed: Key, Door, Wrench,  wire traps, " + board.aliens.length + " aliens");
     }
 
-    private int countWireTraps() {
-        int count = 0;
-        for (int i = 0; i < board.obj.length; i++) {
-            if (board.obj[i] != null && board.obj[i] instanceof OBJ_WireTrap) {
-                count++;
-            }
-        }
-        return count;
-    }
+
 
     public void setWireTraps() {
-        Random rand = new Random();
-        int trapsPlaced = 0;
-        int maxAttempts = 200;
-        int attempts = 0;
-
-        while (trapsPlaced < 3 && attempts < maxAttempts) {
-            attempts++;
-
-            // Generate random position
-            int col = rand.nextInt(board.maxWorldCol - 4) + 2;
-            int row = rand.nextInt(board.maxWorldRow - 4) + 2;
-
-            // Check if this position is a WALL tile (tile type 0)
-            if (board.tileM.mapTileNum[col][row] == 0) {
-                // Count adjacent walls (in all 4 directions)
-                int wallCount = 0;
-
-                if (board.tileM.mapTileNum[col - 1][row] == 0) wallCount++; // Left
-                if (board.tileM.mapTileNum[col + 1][row] == 0) wallCount++; // Right
-                if (board.tileM.mapTileNum[col][row - 1] == 0) wallCount++; // Top
-                if (board.tileM.mapTileNum[col][row + 1] == 0) wallCount++; // Bottom
-
-                // Place trap if there are at least 2 adjacent walls
-                if (wallCount >= 2) {
-                    int index = findEmptySlot();
-                    if (index != -1) {
-                        board.obj[index] = new OBJ_WireTrap(board);
-                        board.obj[index].worldX = col * board.tileSize;
-                        board.obj[index].worldY = row * board.tileSize;
-                        trapsPlaced++;
-                        System.out.println("Wire trap " + trapsPlaced + " placed at col=" + col + ", row=" + row + " (on wall)");
-                    }
-                }
-            }
+        // Wire Trap 1
+        int index1 = findEmptySlot();
+        if (index1 != -1) {
+            board.obj[index1] = new OBJ_WireTrap(board);
+            board.obj[index1].worldX = 5 * board.tileSize;  // Change X coordinate
+            board.obj[index1].worldY = 18 * board.tileSize; // Change Y coordinate
+            System.out.println("Wire trap 1 placed at (5, 18)");
         }
 
-        if (trapsPlaced < 3) {
-            System.out.println("Warning: Only placed " + trapsPlaced + " wire traps out of 3");
+        // Wire Trap 2
+        int index2 = findEmptySlot();
+        if (index2 != -1) {
+            board.obj[index2] = new OBJ_WireTrap(board);
+            board.obj[index2].worldX = 33 * board.tileSize;
+            board.obj[index2].worldY = 45 * board.tileSize;
+            System.out.println("Wire trap 2 placed at (30, 46)");
+        }
+
+        // Wire Trap 3
+        int index3 = findEmptySlot();
+        if (index3 != -1) {
+            board.obj[index3] = new OBJ_WireTrap(board);
+            board.obj[index3].worldX = 27 * board.tileSize;
+            board.obj[index3].worldY = 16 * board.tileSize;
+            System.out.println("Wire trap 3 placed at (27, 15)");
+        }
+
+        // Wire Trap 4
+        int index4 = findEmptySlot();
+        if (index4 != -1) {
+            board.obj[index4] = new OBJ_WireTrap(board);
+            board.obj[index4].worldX = 17 * board.tileSize;
+            board.obj[index4].worldY = 30 * board.tileSize;
+            System.out.println("Wire trap 4 placed at (15, 30)");
+        }
+
+        // Wire Trap 5
+        int index5 = findEmptySlot();
+        if (index5 != -1) {
+            board.obj[index5] = new OBJ_WireTrap(board);
+            board.obj[index5].worldX = 39 * board.tileSize;
+            board.obj[index5].worldY = 35 * board.tileSize;
+            System.out.println("Wire trap 5 placed at (40, 35)");
         }
     }
+
+
+
 
     private int findEmptySlot() {
         for (int i = 0; i < board.obj.length; i++) {
