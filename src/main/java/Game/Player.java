@@ -65,6 +65,31 @@ public class Player extends Entity{
         life = maxLife;
     }
 
+    public void reset() {
+        worldX = board.tileSize * 25;  // setDefaultValues()와 동일
+        worldY = board.tileSize * 27;
+
+        direction = "idle";
+        gravityDirection = "down";
+
+        life = maxLife;
+        hasKeys = 0;
+
+        isStunned = false;
+        stunEndTime = 0;
+
+        spriteNum = 1;
+        spriteCounter = 0;
+
+        keyH.upPressed = false;
+        keyH.downPressed = false;
+        keyH.leftPressed = false;
+        keyH.rightPressed = false;
+        keyH.gravityUpPressed = false;
+        keyH.gravityDownPressed = false;
+    }
+
+
     public void getPlayerImage() {
 
         idle1 = setup("idle1");

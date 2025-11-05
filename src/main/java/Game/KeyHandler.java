@@ -56,11 +56,12 @@ public class KeyHandler implements KeyListener{
             }
             if (code == KeyEvent.VK_ENTER) {
                 if (board.ui.commandNum == 0) { // RESTART
-                    board.setupGame();
-                    board.ui.gameFinished = false;
-                    board.ui.commandNum = 0;
-                    board.timer = new Timer(board.START_SECONDS);
-                    board.gameState = board.playState;
+                    board.setupGame();                  // 오브젝트 초기화
+                    board.ui.gameFinished = false;      // 게임 오버 상태 초기화
+                    board.ui.commandNum = 0;            // 메뉴 선택 초기화
+                    board.player.reset();                // 플레이어 위치 및 상태 초기화
+                    board.timer = new Timer(board.START_SECONDS); // 타이머 초기화
+                    board.gameState = board.playState;  // 플레이 상태로 전환
                 } else if (board.ui.commandNum == 1) { // QUIT
                     System.exit(0);
                 }
