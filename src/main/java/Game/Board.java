@@ -6,6 +6,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Color;
 import java.awt.Rectangle;
+import java.util.Random;
 
 public class Board extends JPanel implements Runnable {
 
@@ -23,6 +24,9 @@ public class Board extends JPanel implements Runnable {
     public final int maxWorldRow = 32;
     public final int worldWidth = tileSize * maxWorldCol;
     public final int worldHeight = tileSize * maxWorldRow;
+
+    public int wrenchSpawnTimer = 0;
+    public int wrenchSpawnInterval = 600; // Spawn a new wrench every 10 seconds
 
     // FPS
     int FPS = 60;
@@ -128,6 +132,16 @@ public class Board extends JPanel implements Runnable {
         // check wire traps
         checkWireTraps();
 
+        // update wrenches
+        updateWrenches();
+
+        // spawn new wrenches
+        wrenchSpawnTimer++;
+        if (wrenchSpawnTimer >= wrenchSpawnInterval) {
+            spawnRandomWrench();
+            wrenchSpawnTimer = 0;
+        }
+
         // aliens
         if (aliens != null) {
             for (MON_Alien a : aliens) {
@@ -194,6 +208,78 @@ public class Board extends JPanel implements Runnable {
             player.update();
         }
 
+    }
+
+    public void updateWrenches() {
+           for (int i = 0; i < obj.length; i++) {
+            if (obj[i] != null && obj[i] instanceof OBJ_Wrench) {
+                OBJ_Wrench wrench = (OBJ_Wrench) obj[i];
+                wrench.update();
+
+                // Remove inactive wrenches
+                if (!wrench.isActive) {
+                    obj[i] = null;
+                    // display for now where wrench despawned
+                    System.out.println("Wrench despawned at index " + i);
+                }
+            }
+        }
+    }
+
+    public void spawnRandomWrench() {
+        // find empty slot for wrench
+        int emptyslot = -1;
+        for (int i = 0; i < obj.length; i++) {
+            if (obj[i] == null) {
+                emptyslot = i;
+                break;
+            }
+        }
+
+        if (emptyslot == -1) {
+            System.out.println("No empty slot for wrench to spawn");
+            return;
+        }
+
+        // find random walkable position to put wrench
+        Random rand = new Random();
+        int maxAttempts = 100;
+        int attempts = 0;
+
+        while (attempts < maxAttempts) {
+            attempts++;
+            int col = rand.nextInt(maxWorldCol - 8) + 4; // at least 4 tiles away from left and right edges
+            int row = rand.nextInt(maxWorldRow - 8) + 4;
+
+            // check if position is collidable / not a floor
+            // TODO may need to adjust
+            if (tileM.mapTileNum[col][row] != 1) {
+                // check if no other object is here
+                boolean positionClear = true;
+                int worldX = col * tileSize;
+                int worldY = row * tileSize;
+
+                for (int i = 0; i < obj.length; i++) {
+                    if (obj[i] != null) {
+                        if (obj[i].worldX == worldX && obj[i].worldY == worldY) {
+                            positionClear = false;
+                            break;
+                        }
+                    }
+                }
+
+                // spawn wrench in empty slot
+                if (positionClear) {
+                    obj[emptyslot] = new OBJ_Wrench(this);
+                    obj[emptyslot].worldX = worldX;
+                    obj[emptyslot].worldY = worldY;
+                    // add debug lines if i need to check position
+                    return;
+                }
+
+            }
+
+        }
     }
 
     public void paintComponent(Graphics g) {

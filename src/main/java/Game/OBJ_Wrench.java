@@ -6,6 +6,9 @@ import javax.imageio.ImageIO;
 public class OBJ_Wrench extends SuperObject {
 
     Board board;
+    public int lifetimeCounter = 0;
+    public int maxlifeTime = 300; // 5 seconds on screen?
+    public boolean isActive = true;
 
     public OBJ_Wrench(Board board) {
 
@@ -18,6 +21,16 @@ public class OBJ_Wrench extends SuperObject {
 
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    // handle disappearing wrenches
+    public void update() {
+        if (isActive) {
+            lifetimeCounter++;
+            if (lifetimeCounter >= maxlifeTime) {
+                isActive = false;
+            }
         }
     }
 }
