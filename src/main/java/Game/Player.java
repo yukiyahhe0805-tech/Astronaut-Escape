@@ -63,16 +63,26 @@ public class Player extends Entity{
 
         idle1 = setup("idle1");
         idle2 = setup("idle2");
+        idle1UP = setup("idle1UP");
+        idle2UP = setup("idle2UP");
 
         left1 = setup("left1");
         left2 = setup("left2");
         left3 = setup("left3");
         left4 = setup("left4");
+        left1UP = setup("left1UP");
+        left2UP = setup("left2UP");
+        left3UP = setup("left3UP");
+        left4UP = setup("left4UP");
 
         right1 = setup("right1");
         right2 = setup("right2");
         right3 = setup("right3");
-        right4= setup("right4");
+        right4 = setup("right4");
+        right1UP = setup("right1UP");
+        right2UP = setup("right2UP");
+        right3UP = setup("right3UP");
+        right4UP = setup("right4UP");
 
     }
 
@@ -253,40 +263,40 @@ public class Player extends Entity{
             switch(direction) {
             case "idle":
                 if(spriteNum == 1) {
-                    image = idle1;
+                    image = idle1UP;
                 }
                 if(spriteNum == 2) {
-                    image = idle2;
+                    image = idle2UP;
                 }
                 break;
 
             case "left":
                 if(spriteNum == 1) {
-                    image = left1;
+                    image = left1UP;
                 }
                 if(spriteNum == 2) {
-                    image = left2;
+                    image = left2UP;
                 }
                 if(spriteNum == 3) {
-                    image = left3;
+                    image = left3UP;
                 }
                 if(spriteNum == 4) {
-                    image = left4;
+                    image = left4UP;
                 }
                 break;
 
             case "right":
                 if(spriteNum == 1) {
-                    image = right1;
+                    image = right1UP;
                 }
                 if(spriteNum == 2) {
-                    image = right2;
+                    image = right2UP;
                 }
                 if(spriteNum == 3) {
-                    image = right3;
+                    image = right3UP;
                 }
                 if(spriteNum == 4) {
-                    image = right4;
+                    image = right4UP;
                 }
                 break;
             }
