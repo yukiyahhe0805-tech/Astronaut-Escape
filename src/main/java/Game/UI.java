@@ -72,6 +72,7 @@ public class UI {
         messageOn = true;
     }
 
+<<<<<<< HEAD
     private static class Star {
         int x, y, size;
         double phase;
@@ -84,6 +85,18 @@ public class UI {
     }
 
     /*public void draw(Graphics2D g2) {
+    public int calculateScore() {
+
+        int timeScore = Math.max(0, (int)(board.timer.getTimeLeft() * 10)); // 10 points per second left
+        int keyScore = board.player.hasKeys * 50; // 50 points per key collected
+        int wrenchScore = board.player.hasWrenches * 100; // 100 points per wrench collected
+
+        int totalScore = timeScore + keyScore + wrenchScore;
+        return totalScore;
+    }
+
+    public void draw(Graphics2D g2) {
+>>>>>>> a609746 (Added score calculation based off time, keys, and wrenches)
         this.g2 = g2;
         g2.setFont(arial40);
         g2.setColor(Color.white);
@@ -106,6 +119,7 @@ public class UI {
                 int x;
                 int y;
 
+                // GAME WIN SCREEN
                 if (gameOverReason.equals("escaped")) {
                     text = "You Escaped!";
                     textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
@@ -128,6 +142,16 @@ public class UI {
                     x = board.screenWidth / 2 - textLength / 2;
                     y = board.screenHeight / 2 + (board.tileSize * 4);
                     g2.drawString(text, x, y);
+
+                    g2.setFont(arial40);
+                    g2.setColor(Color.white);
+                    text = "Final Score: " + calculateScore() + "points";
+                    textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
+                    x = board.screenWidth / 2 - textLength / 2;
+                    y = board.screenHeight / 2 + (board.tileSize * 5); // below time
+                    g2.drawString(text, x, y);
+
+                // GAME LOSS
                 } else if (gameOverReason.equals("caught")) {
                     g2.setColor(Color.red);
                     text = "You were caught by an Alien!";
@@ -158,11 +182,14 @@ public class UI {
 
                 // Draw key counter (moved down to avoid overlapping hearts)
                 g2.drawImage(keyImage, board.tileSize / 2, board.tileSize * 2, board.tileSize, board.tileSize, null);
-                g2.drawString("x " + board.player.hasKeys, 75, board.tileSize * 2 + 40);
+                g2.drawString(board.player.hasKeys + "/" + board.player.keysNeeded, 75, board.tileSize * 2 + 40);
 
-                // Draw timer
+                // Display Time
                 int seconds = board.timer.getTimeLeft();
                 g2.drawString("Time: " + seconds + "s", board.tileSize * 25, 65);
+
+                // Display Score
+                g2.drawString("Score: " + calculateScore(), board.tileSize * 20, 65);
 
                 // Draw messages (pickup notifications, etc.)
                 if (messageOn) {

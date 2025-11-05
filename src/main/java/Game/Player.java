@@ -15,6 +15,8 @@ public class Player extends Entity{
 
     // to store number of keys player has
     public int hasKeys = 0;
+    public int keysNeeded = 3;
+    public int hasWrenches = 0;
 
     // Stun mechanics
     private boolean isStunned = false;
@@ -261,6 +263,7 @@ public class Player extends Entity{
 
             case "Wrench":
                 board.obj[i] = null;
+                hasWrenches++;
                 board.timer.addTime(5); // Add 5 seconds to the countdown timer
                 board.ui.showMessage("You Picked Up a Wrench! +5 seconds!");
                 break;
