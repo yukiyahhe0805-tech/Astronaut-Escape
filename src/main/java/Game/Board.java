@@ -5,21 +5,22 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Color;
+import java.awt.Rectangle;
 
-public class Board extends JPanel implements Runnable{
+public class Board extends JPanel implements Runnable {
+
     // screen setting
-    final int originalTileSize = 16; // 16X16 tile
-    final int scale = 3; // 16*3
-
-    public final int tileSize = originalTileSize * scale; // 48X48 tile
+    final int originalTileSize = 16;
+    final int scale = 3;
+    public final int tileSize = originalTileSize * scale;
     public final int maxScreenCol = 32;
     public final int maxScreenRow = 18;
-    public final int screenWidth = tileSize * maxScreenCol; // 1536 pixels
-    public final int screenHeight = tileSize * maxScreenRow; // 864 pixels
+    public final int screenWidth = tileSize * maxScreenCol;
+    public final int screenHeight = tileSize * maxScreenRow;
 
-    // WORLD SETTINGS - might need to change
+    // WORLD SETTINGS
     public final int maxWorldCol = 55;
-    public final int maxWorldRow = 33;
+    public final int maxWorldRow = 32;
     public final int worldWidth = tileSize * maxWorldCol;
     public final int worldHeight = tileSize * maxWorldRow;
 
@@ -30,23 +31,25 @@ public class Board extends JPanel implements Runnable{
     TileManager tileM = new TileManager(this);
     KeyHandler keyH = new KeyHandler(this);
     public EventHandler eHandler = new EventHandler(this);
-    // instantiate collision checking
+    Thread gameThread;
     public CollisionChecker checker = new CollisionChecker(this);
     public ResourceSetter rSetter = new ResourceSetter(this);
     public UI ui = new UI(this);
-    Thread gameThread;
-    
+
+    final int START_SECONDS = 180;
+    public Timer timer = new Timer(START_SECONDS); // countdown
+
     // ENTITY AND OBJECT
     public Player player = new Player(this, keyH);
-    // set to display up to 10 objects at a time for now
     public SuperObject obj[] = new SuperObject[10];
+    public MON_Alien[] aliens;
 
     // GAME STATE
     public int gameState;
     public final int titleState = 0;
     public final int playState = 1;
     public final int pauseState = 2;
-    public final int finishedState = 2;
+    public final int finishedState = 3;
 
     public Board() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -65,47 +68,113 @@ public class Board extends JPanel implements Runnable{
     public void startGameThread() {
         gameThread = new Thread(this);
         gameThread.start();
-
     }
 
     // Game loop (Core)
     @Override
     public void run() {
-        double drawInterval = 1000000000/FPS;
+        double drawInterval = 1000000000 / FPS;
         double delta = 0;
         long lastTime = System.nanoTime();
         long currentTime;
-        long timer = 0;
+        long timerCounter = 0;
         int drawCount = 0;
 
-
         while (gameThread != null) {
-
             currentTime = System.nanoTime();
-
             delta += (currentTime - lastTime) / drawInterval;
-
-            timer += (currentTime - lastTime);
-
+            timerCounter += (currentTime - lastTime);
             lastTime = currentTime;
 
-            if(delta >= 1) {
+            if (delta >= 1) {
                 update();
                 repaint();
                 delta--;
                 drawCount++;
             }
 
-            // Check FPS
-            if(timer >= 1000000000) {
+            if (timerCounter >= 1000000000) {
                 System.out.println("FPS: " + drawCount);
                 drawCount = 0;
-                timer = 0;
+                timerCounter = 0;
             }
         }
     }
 
     public void update() {
+        // skip if finished
+        if (ui.gameFinished) return;
+
+        // update timer first
+        timer.update();
+        if (timer.isFinished()) {
+            ui.gameOverReason = "timeout";
+            ui.showMessage("Time's up!");
+            ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
+            ui.gameFinished = true;
+            return;
+        }
+
+        // player update
+        player.update();
+
+        // check wire traps
+        checkWireTraps();
+
+        // aliens
+        if (aliens != null) {
+            for (MON_Alien a : aliens) {
+                if (a != null) {
+                    a.update();
+
+                    Rectangle playerArea = new Rectangle(
+                            player.worldX + player.solidArea.x,
+                            player.worldY + player.solidArea.y,
+                            player.solidArea.width,
+                            player.solidArea.height
+                    );
+
+                    Rectangle alienArea = new Rectangle(
+                            a.worldX + a.solidArea.x,
+                            a.worldY + a.solidArea.y,
+                            a.solidArea.width,
+                            a.solidArea.height
+                    );
+
+                    if (playerArea.intersects(alienArea)) {
+                        ui.gameOverReason = "caught";
+                        ui.showMessage("You were caught by an Alien!");
+                        ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
+                        ui.gameFinished = true;
+                        return;
+                    }
+                }
+            }
+        }
+
+        // Win condition: all doors gone
+        boolean doorExists = false;
+        for (int i = 0; i < obj.length; i++) {
+            if (obj[i] != null && "Door".equals(obj[i].name)) {
+                doorExists = true;
+                break;
+            }
+        }
+        if (!doorExists) {
+            ui.gameOverReason = "escaped";
+            ui.showMessage("You Escaped!");
+            ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
+            ui.gameFinished = true;
+            return;
+        }
+    }
+
+    private void checkWireTraps() {
+        for (int i = 0; i < obj.length; i++) {
+            if (obj[i] != null && obj[i] instanceof OBJ_WireTrap) {
+                ((OBJ_WireTrap) obj[i]).checkCollision();
+            }
+        }
 
         if (gameState == playState) {
             player.update();
@@ -117,40 +186,24 @@ public class Board extends JPanel implements Runnable{
             // idk yet
             player.update();
         }
-        
+
     }
 
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
+        Graphics2D g2 = (Graphics2D) g;
 
-        Graphics2D g2 = (Graphics2D)g;
-
-        // TITLE SCREEN
-        /*if (gameState == titleState) {
-            ui.draw(g2);
+        tileM.draw(g2);
+        for (int i = 0; i < obj.length; i++) {
+            if (obj[i] != null) obj[i].draw(g2, this);
         }
-            */
-
-        // OTHERS
-        // else {
-            // draw on tile first before player
-            // we want the tiles to be below the player
-            // TILE
-            tileM.draw(g2);
-
-            // OBJECT
-            for (int i = 0; i < obj.length; i++) {
-                if (obj[i] != null) {
-                    obj[i].draw(g2, this);
-                }
+        if (aliens != null) {
+            for (MON_Alien a : aliens) {
+                if (a != null) a.draw(g2);
             }
-
-            // PLAYER
-            player.draw(g2);
-
-            // UI
-            ui.draw(g2);
-            // }
+        }
+        player.draw(g2);
+        ui.draw(g2);
         g2.dispose();
     }
 }

@@ -19,8 +19,19 @@ public class Entity {
 
     public boolean collisionOn = false;
 
-    // HARACTER STATUS
+    // CHARACTER STATUS
     // shared by players and monsters
     public int maxLife;
     public int life;
+
+    public String name = "";
+    protected Board board = null;
+
+    public Entity(Board board) {
+        this.board = board;
+    }
+
+    public Entity() {}
+
+    public void update() {}
 }

@@ -16,6 +16,10 @@ public class Player extends Entity{
     // to store number of keys player has
     public int hasKeys = 0;
 
+    // Stun mechanics
+    private boolean isStunned = false;
+    private long stunEndTime = 0;
+
     public Player(Board board, KeyHandler keyH) {
 
         this.board = board;
@@ -102,6 +106,16 @@ public class Player extends Entity{
     }
 
     public void update() {
+        // Check if player is stunned
+        if (isStunned) {
+            if (System.currentTimeMillis() >= stunEndTime) {
+                isStunned = false;
+            } else {
+                // Player is stunned, skip all movement logic
+                return;
+            }
+        }
+
         boolean moving = false;
 
         // gravity changed
@@ -231,11 +245,13 @@ public class Player extends Entity{
             case "Door":
                 // if the player has a key, remove door and subtract key
                 if (hasKeys > 0) {
-                   // board.obj[i] = null;
+                    board.obj[i] = null;
                     hasKeys--;
-                    board.ui.showMessage("You Used a Key to Unlock the Door!");
+                    board.ui.showMessage("You Escaped!");
 
-                    // game ends when you unlock the door - can change later
+                    // Set game over reason and record time
+                    board.ui.gameOverReason = "escaped";
+                    board.ui.playTime = board.START_SECONDS - board.timer.getTimeLeft();
                     board.ui.gameFinished = true;
                 }
                 else {
@@ -245,12 +261,20 @@ public class Player extends Entity{
 
             case "Wrench":
                 board.obj[i] = null;
-                board.ui.playTime += 5; // if we set the timer to be counting down and the points to be higher the more time you have left, then add time for wrench bonus reward
-                // TODO change timer to count DOWN from a starting value say 3 mins - change in UI class
+                board.timer.addTime(5); // Add 5 seconds to the countdown timer
                 board.ui.showMessage("You Picked Up a Wrench! +5 seconds!");
                 break;
             }
         }
+    }
+
+    public void applyStun(int seconds) {
+        isStunned = true;
+        stunEndTime = System.currentTimeMillis() + (seconds * 1000L);
+    }
+
+    public boolean isStunned() {
+        return isStunned;
     }
 
 
@@ -345,7 +369,20 @@ public class Player extends Entity{
             }
         }
 
+        // Draw player with flashing effect if stunned
+        if (isStunned) {
+            // Flash effect: alternate visibility every 200ms
+            long timeRemaining = stunEndTime - System.currentTimeMillis();
+            if ((timeRemaining / 200) % 2 == 0) {
+                // Draw with yellow tint to indicate electrocution
+                g2.setComposite(java.awt.AlphaComposite.getInstance(java.awt.AlphaComposite.SRC_OVER, 0.7f));
+            }
+        }
+
         // board.tileSize * 2, board.tileSize * 2 was double -- TODO change back
-        g2.drawImage(image, screenX, screenY, null);
+        g2.drawImage(image, screenX, screenY, board.tileSize * 2, board.tileSize * 2, null);
+
+        // Reset composite
+        g2.setComposite(java.awt.AlphaComposite.getInstance(java.awt.AlphaComposite.SRC_OVER, 1.0f));
     }
 }

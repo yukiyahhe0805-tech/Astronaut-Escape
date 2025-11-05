@@ -9,14 +9,15 @@ public class Main {
         window.setResizable(false);
         window.setTitle("Game");
 
+        window.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        window.setUndecorated(true);
+
         Board board = new Board();
         window.add(board);
 
         window.pack();
-    
         window.setLocationRelativeTo(null);
         window.setVisible(true);
-
         board.setupGame();
         board.startGameThread();
     }
