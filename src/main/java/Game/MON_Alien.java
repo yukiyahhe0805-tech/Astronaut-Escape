@@ -30,10 +30,13 @@ public class MON_Alien extends Entity {
 
         boolean safeSpot = false;
         int col = 0, row = 0;
+        int attempts = 0;
 
-        while (!safeSpot) {
-            col = rand.nextInt(board.maxWorldCol - 2);
-            row = rand.nextInt(board.maxWorldRow - 2);
+
+        while (!safeSpot && attempts < 500) {
+            attempts++;
+            col = rand.nextInt(board.maxWorldCol - 4) + 2;
+            row = rand.nextInt(board.maxWorldRow - 4) + 2;
             int tileNum = board.tileM.mapTileNum[col][row];
             if (!board.tileM.tile[tileNum].collision) {
                 worldX = col * board.tileSize;
@@ -46,6 +49,11 @@ public class MON_Alien extends Entity {
                     safeSpot = true;
                 }
             }
+        }
+        if (!safeSpot) {
+            worldX = 0;
+            worldY = 0;
+            return;
         }
 
         getAlienImages();
