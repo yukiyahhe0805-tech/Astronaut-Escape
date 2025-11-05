@@ -82,10 +82,8 @@ public class UI {
             this.size = size;
         }
     }
-   // public void draw(Graphics2D g2) {
 
     public int calculateScore() {
-
         int timeScore = Math.max(0, (int)(board.timer.getTimeLeft() * 10)); // 10 points per second left
         int keyScore = board.player.hasKeys * 50; // 50 points per key collected
         int wrenchScore = board.player.hasWrenches * 100; // 100 points per wrench collected
@@ -255,6 +253,7 @@ public class UI {
     }
 
     private void drawGameOverScreen() {
+
         g2.setFont(titleFont.deriveFont(Font.BOLD, 80F));
         g2.setColor(Color.WHITE);
 
@@ -264,6 +263,7 @@ public class UI {
             case "caught": mainText = "You were caught by an Alien!"; break;
             case "timeout": mainText = "Time's up!"; break;
             default: mainText = "Game Over!"; break;
+            // board.player.life = 0;
         }
 
         int x = getCenterX(mainText);
