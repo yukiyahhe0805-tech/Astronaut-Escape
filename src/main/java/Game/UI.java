@@ -82,8 +82,6 @@ public class UI {
             this.size = size;
         }
     }
-
-<<<<<<< HEAD
    // public void draw(Graphics2D g2) {
 
     public int calculateScore() {
@@ -96,116 +94,6 @@ public class UI {
         return totalScore;
     }
 
-    /*
-    public void draw(Graphics2D g2) {
-=======
-    /*public void draw(Graphics2D g2) {
->>>>>>> 87f7a8fdfe25fd75d39d69069275e7fea4d54792
-        this.g2 = g2;
-        g2.setFont(arial40);
-        g2.setColor(Color.white);
-
-        if (board.gameState == board.titleState) {
-            drawTitleScreen();
-        }
-
-        if (board.gameState == board.playState) {
-            drawPlayerLife();
-
-            // Draw game HUD (keys, timer, messages)
-            if (gameFinished) {
-                // Game over screen
-                g2.setFont(arial40);
-                g2.setColor(Color.white);
-
-                String text;
-                int textLength;
-                int x;
-                int y;
-
-                if (gameOverReason.equals("escaped")) {
-                    text = "You Escaped!";
-                    textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-                    x = board.screenWidth / 2 - textLength / 2;
-                    y = board.screenHeight / 2 - (board.tileSize * 3);
-                    g2.drawString(text, x, y);
-
-                    g2.setFont(arial80B);
-                    g2.setColor(Color.yellow);
-                    text = "Congratulations!";
-                    textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-                    x = board.screenWidth / 2 - textLength / 2;
-                    y = board.screenHeight / 2 + (board.tileSize * 2);
-                    g2.drawString(text, x, y);
-
-                    g2.setFont(arial40);
-                    g2.setColor(Color.white);
-                    text = "Your Time was: " + dFormat.format(playTime) + "s";
-                    textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-                    x = board.screenWidth / 2 - textLength / 2;
-                    y = board.screenHeight / 2 + (board.tileSize * 4);
-                    g2.drawString(text, x, y);
-                } else if (gameOverReason.equals("caught")) {
-                    g2.setColor(Color.red);
-                    text = "You were caught by an Alien!";
-                    textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-                    x = board.screenWidth / 2 - textLength / 2;
-                    y = board.screenHeight / 2;
-                    g2.drawString(text, x, y);
-                } else if (gameOverReason.equals("timeout")) {
-                    g2.setColor(Color.orange);
-                    text = "Time's up!";
-                    textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-                    x = board.screenWidth / 2 - textLength / 2;
-                    y = board.screenHeight / 2;
-                    g2.drawString(text, x, y);
-                } else {
-                    text = "Game Over!";
-                    textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-                    x = board.screenWidth / 2 - textLength / 2;
-                    y = board.screenHeight / 2;
-                    g2.drawString(text, x, y);
-                }
-
-                board.gameThread = null;
-            } else {
-                // Normal gameplay HUD
-                g2.setFont(arial40);
-                g2.setColor(Color.white);
-
-                // Draw key counter (moved down to avoid overlapping hearts)
-                g2.drawImage(keyImage, board.tileSize / 2, board.tileSize * 2, board.tileSize, board.tileSize, null);
-                g2.drawString("x " + board.player.hasKeys, 75, board.tileSize * 2 + 40);
-
-                // Draw timer
-                int seconds = board.timer.getTimeLeft();
-                g2.drawString("Time: " + seconds + "s", board.tileSize * 25, 65);
-
-                // Draw messages (pickup notifications, etc.)
-                if (messageOn) {
-                    g2.setFont(g2.getFont().deriveFont(35F));
-                    g2.drawString(message, board.tileSize / 2, board.tileSize * 17);
-                    messageTime++;
-                    if (messageTime > 100) {
-                        messageTime = 0;
-                        messageOn = false;
-                    }
-                }
-            }
-        }
-
-        if (board.gameState == board.pauseState) {
-            drawPlayerLife();
-            drawPauseScreen();
-        }
-
-        if (board.gameState == board.finishedState) {
-            // Future implementation
-        }
-    }
-
-
-    */
     public void draw(Graphics2D g2) {
         this.g2 = g2;
 
@@ -232,10 +120,13 @@ public class UI {
         g2.setFont(arial40);
         g2.setColor(Color.white);
         g2.drawImage(keyImage, board.tileSize / 2, board.tileSize * 2, board.tileSize, board.tileSize, null);
-        g2.drawString("x " + board.player.hasKeys, 75, board.tileSize * 2 + 40);
+        g2.drawString(board.player.hasKeys + "/3", 75, board.tileSize * 2 + 40);
 
         int seconds = board.timer.getTimeLeft();
         g2.drawString("Time: " + seconds + "s", board.tileSize * 25, 65);
+
+        int score = calculateScore();
+        g2.drawString("Score: " + score, board.tileSize * 20, 65);
 
         if (messageOn) {
             g2.setFont(g2.getFont().deriveFont(35F));
@@ -389,6 +280,11 @@ public class UI {
             g2.setColor(Color.WHITE);
             String timeText = "Your Time was: " + dFormat.format(playTime) + "s";
             g2.drawString(timeText, getCenterX(timeText), y + board.tileSize * 5);
+
+            g2.setFont(titleFont.deriveFont(Font.BOLD, 40F));
+            g2.setColor(Color.WHITE);
+            String scoreText = "Your Final Score is: " + calculateScore();
+            g2.drawString(scoreText, getCenterX(scoreText), y + board.tileSize * 6);
         }
 
         drawGameOverMenu(y + board.tileSize * 7);
