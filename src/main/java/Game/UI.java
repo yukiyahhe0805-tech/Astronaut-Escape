@@ -19,6 +19,7 @@ public class UI {
     int messageTime = 0;
     public boolean gameFinished = false;
     public String gameOverReason = "";
+    public int commandNum = 0;
 
     public double playTime;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
@@ -51,7 +52,7 @@ public class UI {
         g2.setColor(Color.white);
 
         if (board.gameState == board.titleState) {
-            // drawTitleScreen();
+            drawTitleScreen();
         }
 
         if (board.gameState == board.playState) {
@@ -149,6 +150,49 @@ public class UI {
         }
     }
 
+    public void drawTitleScreen() {
+
+        g2.setColor(new Color(0,0,0));
+        g2.fillRect(0,0,board.screenWidth, board.screenHeight);
+
+        // TITLE NAME
+        g2.setFont(g2.getFont().deriveFont(Font.BOLD, 96F));
+        // idk what our game title is yet
+        String text = "SPACESCAPE";
+        int x = getCenterX(text);
+        int y = board.tileSize*3;
+
+        // SHADOW
+        g2.setColor(Color.black);
+        g2.drawString(text, x+5, y+5);
+        // MAIN COLOR
+        g2.setColor(Color.white);
+        g2.drawString(text, x, y);
+        // GMAE IMAGE
+        x = board.screenWidth/2 - (board.tileSize*2)/2;
+        y += board.tileSize*2;
+        g2.drawImage(board.player.idle1, x, y, board.tileSize*4, board.tileSize*4, null);
+
+        // MENU
+        g2.setFont(g2.getFont().deriveFont(Font.BOLD,48F));
+
+        text = "NEW GAME";
+        x = getCenterX(text);
+        y += board.tileSize*8;
+        g2.drawString(text, x, y);
+        if(commandNum == 0) {
+            g2.drawString(">", x-board.tileSize, y);
+        }
+
+        text = "QUIT";
+        x = getCenterX(text);
+        y += board.tileSize*3;
+        g2.drawString(text, x, y);
+        if(commandNum == 1) {
+            g2.drawString(">", x-board.tileSize, y);
+        }
+    }
+
     public void drawPauseScreen() {
 
         g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 80F));
@@ -194,16 +238,5 @@ public class UI {
             x += board.tileSize;
         }
     }
-
-    /* finish later
-    public void drawTitleScreen() {
-
-        // TITLE NAME
-        g2.setFont(g2.getFont().deriveFont(Font.BOLD, 96F));
-        // idk what our game title is yet
-        String text = "Escape The Alien Spaceship";
-        
-    }
-    */
 
 }

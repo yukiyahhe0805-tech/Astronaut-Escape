@@ -61,8 +61,7 @@ public class Board extends JPanel implements Runnable {
 
     public void setupGame() {
         rSetter.setObject();
-        gameState = playState;
-        // gameState = titleState;
+        gameState = titleState;
     }
 
     public void startGameThread() {
@@ -201,17 +200,23 @@ public class Board extends JPanel implements Runnable {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
 
-        tileM.draw(g2);
-        for (int i = 0; i < obj.length; i++) {
-            if (obj[i] != null) obj[i].draw(g2, this);
+        // TITLE SCREEN
+        if (gameState == titleState) {
+            ui.draw(g2);
         }
-        if (aliens != null) {
-            for (MON_Alien a : aliens) {
-                if (a != null) a.draw(g2);
+        else {
+            tileM.draw(g2);
+            for (int i = 0; i < obj.length; i++) {
+                if (obj[i] != null) obj[i].draw(g2, this);
             }
+            if (aliens != null) {
+                for (MON_Alien a : aliens) {
+                    if (a != null) a.draw(g2);
+                }
+            }
+            player.draw(g2);
+            ui.draw(g2);
+            g2.dispose();
         }
-        player.draw(g2);
-        ui.draw(g2);
-        g2.dispose();
     }
 }

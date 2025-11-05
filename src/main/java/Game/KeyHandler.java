@@ -20,6 +20,30 @@ public class KeyHandler implements KeyListener{
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
 
+        // TITLE STATE
+        if (board.gameState == board.titleState) {
+            if (code == KeyEvent.VK_UP) {
+                board.ui.commandNum--;
+                if(board.ui.commandNum < 0) {
+                    board.ui.commandNum = 1;
+                }
+            }
+            if (code == KeyEvent.VK_DOWN) {
+                board.ui.commandNum++;
+                if(board.ui.commandNum > 1) {
+                    board.ui.commandNum = 0;
+                }
+            }
+            if (code == KeyEvent.VK_ENTER) {
+                if (board.ui.commandNum == 0) {
+                    board.gameState = board.playState;
+                }
+                if(board.ui.commandNum == 1) {
+                    System.exit(0);
+                }
+            }
+        }
+        
         // Implements walking directions using WASD keys
         if (code == KeyEvent.VK_W) upPressed = true;
         if (code == KeyEvent.VK_A) leftPressed = true;
