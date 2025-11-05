@@ -29,7 +29,7 @@ public class TileManager {
     }
 
     public void getTileImage(){
-            setup(0, "wall", false);
+            setup(0, "wallblue3", false);
             setup(1, "floor", true);
             setup(2, "star1", false);
             setup(3, "void", false);
@@ -39,7 +39,9 @@ public class TileManager {
             setup(6, "windowbotright", false);
             setup(7, "windowtopleft", false);
             setup(8, "windowtopmid", false);
-            setup(9, "windowtopright", false);
+            // setup(9, "windowtopright", false);
+
+            setup(9, "cellblue", false);
     }
 
     public void setup(int index, String imageName, boolean collision) {

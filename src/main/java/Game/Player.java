@@ -246,7 +246,7 @@ public class Player extends Entity{
 
             case "Door":
                 // if the player has a key, remove door and subtract key
-                if (hasKeys > 0) {
+                if (hasKeys == 3) {
                     board.obj[i] = null;
                     hasKeys--;
                     board.ui.showMessage("You Escaped!");
@@ -257,7 +257,7 @@ public class Player extends Entity{
                     board.ui.gameFinished = true;
                 }
                 else {
-                    board.ui.showMessage("You Need a Key to Open the Door!");
+                    board.ui.showMessage("You Need 3 Keys to Open the Door!");
                 }
                 break;
 
