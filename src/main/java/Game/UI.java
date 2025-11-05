@@ -4,6 +4,8 @@ import java.awt.Graphics2D;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
 import java.text.DecimalFormat;
 
 public class UI {
@@ -12,6 +14,7 @@ public class UI {
     Graphics2D g2;
     Font arial40;
     Font arial80B;
+    private Font titleFont;
     BufferedImage keyImage; // ----------
     BufferedImage Heart_Full, Heart_Half, Heart_Empty;
     public boolean messageOn = false;
@@ -27,9 +30,19 @@ public class UI {
     public UI (Board board) {
         this.board = board;
 
-        // new fonts here
         arial40 = new Font("Arial", Font.PLAIN, 40);
         arial80B = new Font("Arial", Font.BOLD, 80);
+        // NEW FONT
+        try {
+            InputStream is = getClass().getResourceAsStream("/fonts/ShapeBit.ttf");
+            if (is == null) throw new IOException("Font file not found!");
+            titleFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(Font.BOLD, 96f);
+        } catch (Exception e) {
+            e.printStackTrace();
+            titleFont = new Font("Arial", Font.BOLD, 96);
+        }
+
+
 
         OBJ_Key key = new OBJ_Key(board); // ----------
         keyImage = key.image;
@@ -156,8 +169,8 @@ public class UI {
         g2.fillRect(0,0,board.screenWidth, board.screenHeight);
 
         // TITLE NAME
-        g2.setFont(g2.getFont().deriveFont(Font.BOLD, 96F));
-        // idk what our game title is yet
+        //g2.setFont(new Font("Courier New", Font.BOLD, 96));        // idk what our game title is yet
+        g2.setFont(titleFont);
         String text = "SPACESCAPE";
         int x = getCenterX(text);
         int y = board.tileSize*3;
