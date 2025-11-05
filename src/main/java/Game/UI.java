@@ -82,10 +82,8 @@ public class UI {
             this.size = size;
         }
     }
-   // public void draw(Graphics2D g2) {
 
     public int calculateScore() {
-
         int timeScore = Math.max(0, (int)(board.timer.getTimeLeft() * 10)); // 10 points per second left
         int keyScore = board.player.hasKeys * 50; // 50 points per key collected
         int wrenchScore = board.player.hasWrenches * 100; // 100 points per wrench collected
@@ -117,16 +115,16 @@ public class UI {
     }
 
     private void drawHUD() {
-        g2.setFont(arial40);
+        g2.setFont(titleFont.deriveFont(Font.BOLD, 40F));;
         g2.setColor(Color.white);
         g2.drawImage(keyImage, board.tileSize / 2, board.tileSize * 2, board.tileSize, board.tileSize, null);
         g2.drawString(board.player.hasKeys + "/3", 75, board.tileSize * 2 + 40);
 
         int seconds = board.timer.getTimeLeft();
-        g2.drawString("Time: " + seconds + "s", board.tileSize * 25, 65);
+        g2.drawString("Time: " + seconds + "s", board.tileSize * 24, 65);
 
         int score = calculateScore();
-        g2.drawString("Score: " + score, board.tileSize * 20, 65);
+        g2.drawString("Score: " + score, board.tileSize * 24, 110);
 
         if (messageOn) {
             g2.setFont(g2.getFont().deriveFont(35F));
@@ -255,6 +253,7 @@ public class UI {
     }
 
     private void drawGameOverScreen() {
+
         g2.setFont(titleFont.deriveFont(Font.BOLD, 80F));
         g2.setColor(Color.WHITE);
 
@@ -264,6 +263,7 @@ public class UI {
             case "caught": mainText = "You were caught by an Alien!"; break;
             case "timeout": mainText = "Time's up!"; break;
             default: mainText = "Game Over!"; break;
+            // board.player.life = 0;
         }
 
         int x = getCenterX(mainText);
@@ -279,12 +279,12 @@ public class UI {
             g2.setFont(titleFont.deriveFont(Font.BOLD, 40F));
             g2.setColor(Color.WHITE);
             String timeText = "Your Time was: " + dFormat.format(playTime) + "s";
-            g2.drawString(timeText, getCenterX(timeText), y + board.tileSize * 5);
+            g2.drawString(timeText, getCenterX(timeText), y + board.tileSize * 4);
 
             g2.setFont(titleFont.deriveFont(Font.BOLD, 40F));
             g2.setColor(Color.WHITE);
             String scoreText = "Your Final Score is: " + calculateScore();
-            g2.drawString(scoreText, getCenterX(scoreText), y + board.tileSize * 6);
+            g2.drawString(scoreText, getCenterX(scoreText), y + board.tileSize * 5);
         }
 
         drawGameOverMenu(y + board.tileSize * 7);

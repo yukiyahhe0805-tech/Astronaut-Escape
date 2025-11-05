@@ -122,7 +122,9 @@ public class Board extends JPanel implements Runnable {
         }
 
         // skip if finished
-        if (ui.gameFinished) return;
+        if (ui.gameFinished) {
+            return;
+        }
 
         // update timer first
         timer.update();
@@ -171,6 +173,7 @@ public class Board extends JPanel implements Runnable {
                     );
 
                     if (playerArea.intersects(alienArea)) {
+                        player.life = 0;
                         ui.gameOverReason = "caught";
                         ui.showMessage("You were caught by an Alien!");
                         ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
@@ -228,7 +231,7 @@ public class Board extends JPanel implements Runnable {
                 if (!wrench.isActive) {
                     obj[i] = null;
                     // display for now where wrench despawned
-                    System.out.println("Wrench despawned at index " + i);
+                    // System.out.println("Wrench despawned at index " + i);
                 }
             }
         }
@@ -245,7 +248,7 @@ public class Board extends JPanel implements Runnable {
         }
 
         if (emptyslot == -1) {
-            System.out.println("No empty slot for wrench to spawn");
+            // System.out.println("No empty slot for wrench to spawn");
             return;
         }
 
