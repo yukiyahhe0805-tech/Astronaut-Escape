@@ -25,7 +25,7 @@ public class OBJ_WireTrap extends SuperObject {
         }
 
         collision = false; // Don't block movement, just trigger effect
-        solidArea = new Rectangle(0, 0, 60, 60); // Match collision area to display size
+        solidArea = new Rectangle(0, 0, 144, 60); // Match collision area to display size
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
     }
