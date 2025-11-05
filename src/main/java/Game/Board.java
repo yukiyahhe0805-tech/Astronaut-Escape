@@ -65,6 +65,14 @@ public class Board extends JPanel implements Runnable {
 
     public void setupGame() {
         rSetter.setObject();
+        aliens = new MON_Alien[5];
+        int count = 0;
+        for (int i = 0; i < 20 && count < 5; i++) {
+            MON_Alien a = new MON_Alien(this);
+            if (a.worldX != 0 || a.worldY != 0) {
+                aliens[count++] = a;
+            }
+        }
         gameState = titleState;
     }
 
