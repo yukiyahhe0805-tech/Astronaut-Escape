@@ -46,6 +46,7 @@ public class Board extends JPanel implements Runnable{
     public final int titleState = 0;
     public final int playState = 1;
     public final int pauseState = 2;
+    public final int finishedState = 2;
 
     public Board() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -111,6 +112,10 @@ public class Board extends JPanel implements Runnable{
         }
         if (gameState == pauseState) {
             // do nothing while paused
+        }
+        if (gameState == finishedState) {
+            // idk yet
+            player.update();
         }
         
     }

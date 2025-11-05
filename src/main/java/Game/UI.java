@@ -12,7 +12,7 @@ public class UI {
     Graphics2D g2;
     Font arial40;
     Font arial80B;
-    // BufferedImage keyImage;
+    BufferedImage keyImage; // ----------
     BufferedImage Heart_Full, Heart_Half, Heart_Empty;
     public boolean messageOn = false;
     public String message = "";
@@ -29,8 +29,8 @@ public class UI {
         arial40 = new Font("Arial", Font.PLAIN, 40);
         arial80B = new Font("Arial", Font.BOLD, 80);
 
-        // OBJ_Key key = new OBJ_Key(board);
-        // keyImage = key.image;
+        OBJ_Key key = new OBJ_Key(board); // ----------
+        keyImage = key.image;
 
         // CREATE HUD OBJECT
         SuperObject heart = new OBJ_Heart(board);
@@ -63,6 +63,82 @@ public class UI {
             drawPlayerLife();
             drawPauseScreen();
         }
+
+        if (board.gameState == board.finishedState) {
+        g2.setFont(arial40);
+            g2.setColor(Color.white);
+
+            String text;
+            int textLength;
+            int x;
+            int y;
+        } // added bracket
+/*
+            if (gameOverReason.equals("escaped")) {
+                text = "You Escaped!";
+                textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
+                x = board.screenWidth / 2 - textLength / 2;
+                y = board.screenHeight / 2 - (board.tileSize * 3);
+                g2.drawString(text, x, y);
+
+                g2.setFont(arial80B);
+                g2.setColor(Color.yellow);
+                text = "Congratulations!";
+                textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
+                x = board.screenWidth / 2 - textLength / 2;
+                y = board.screenHeight / 2 + (board.tileSize * 2);
+                g2.drawString(text, x, y);
+
+                g2.setFont(arial40);
+                g2.setColor(Color.white);
+                text = "Your Time was: " + dFormat.format(playTime) + "s";
+                textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
+                x = board.screenWidth / 2 - textLength / 2;
+                y = board.screenHeight / 2 + (board.tileSize * 4);
+                g2.drawString(text, x, y);
+            } else if (gameOverReason.equals("caught")) {
+                g2.setColor(Color.red);
+                text = "You were caught by an Alien!";
+                textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
+                x = board.screenWidth / 2 - textLength / 2;
+                y = board.screenHeight / 2;
+                g2.drawString(text, x, y);
+            } else if (gameOverReason.equals("timeout")) {
+                g2.setColor(Color.orange);
+                text = "Time's up!";
+                textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
+                x = board.screenWidth / 2 - textLength / 2;
+                y = board.screenHeight / 2;
+                g2.drawString(text, x, y);
+            } else {
+                text = "Game Over!";
+                textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
+                x = board.screenWidth / 2 - textLength / 2;
+                y = board.screenHeight / 2;
+                g2.drawString(text, x, y);
+            }
+
+            board.gameThread = null;
+        } else {
+            g2.setFont(arial40);
+            g2.setColor(Color.white);
+            g2.drawImage(keyImage, board.tileSize / 2, board.tileSize / 2, board.tileSize, board.tileSize, null);
+            g2.drawString("x " + board.player.hasKeys, 75, 65);
+
+            int seconds = board.timer.getTimeLeft();
+            g2.drawString("Time : " + seconds + "s", board.tileSize * 25, 65);
+
+            if (messageOn) {
+                g2.setFont(g2.getFont().deriveFont(35F));
+                g2.drawString(message, board.tileSize / 2, board.tileSize * 17);
+                messageTime++;
+                if (messageTime > 100) {
+                    messageTime = 0;
+                    messageOn = false;
+                }
+            }
+        }
+        */
     }
 
     public void drawPauseScreen() {
