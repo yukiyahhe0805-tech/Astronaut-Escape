@@ -16,18 +16,22 @@ public class ResourceSetter {
         // object type
         board.obj[0] = new OBJ_Key(board);
         // object location
-        board.obj[0].worldX = 8 * board.tileSize;
-        board.obj[0].worldY = 18 * board.tileSize;
+        board.obj[0].worldX = 5 * board.tileSize;
+        board.obj[0].worldY = 20 * board.tileSize;
 
-        board.obj[1] = new OBJ_Door(board);
-        board.obj[1].worldX = 41 * board.tileSize;
-        board.obj[1].worldY = 10 * board.tileSize;
+        board.obj[1] = new OBJ_Key(board);
+        // object location
+        board.obj[1].worldX = 31 * board.tileSize;
+        board.obj[1].worldY = 46 * board.tileSize;
 
-        /*
-        board.obj[2] = new OBJ_Wrench(board);
-        board.obj[2].worldX = 39 * board.tileSize;
-        board.obj[2].worldY = 29 * board.tileSize;
-        */
+        board.obj[2] = new OBJ_Key(board);
+        // object location
+        board.obj[2].worldX = 27 * board.tileSize;
+        board.obj[2].worldY = 16 * board.tileSize;
+
+        board.obj[4] = new OBJ_Door(board);
+        board.obj[4].worldX = 48 * board.tileSize;
+        board.obj[4].worldY = 4 * board.tileSize;
 
         // Add 3 wire traps at random positions
         setWireTraps();

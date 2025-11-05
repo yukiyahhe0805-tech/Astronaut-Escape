@@ -50,8 +50,8 @@ public class Player extends Entity{
     public void setDefaultValues() {
 
         // set where the initial spawn point is
-        worldX = board.tileSize * 25;
-        worldY = board.tileSize * 27;
+        worldX = board.tileSize * 20;
+        worldY = board.tileSize * 44;
         // worldY = board.screenHeight - board.tileSize * 2;
         speed = 4;
         direction = "idle";

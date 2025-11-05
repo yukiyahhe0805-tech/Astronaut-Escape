@@ -21,7 +21,7 @@ public class Board extends JPanel implements Runnable {
 
     // WORLD SETTINGS
     public final int maxWorldCol = 55;
-    public final int maxWorldRow = 32;
+    public final int maxWorldRow = 51;
     public final int worldWidth = tileSize * maxWorldCol;
     public final int worldHeight = tileSize * maxWorldRow;
 
