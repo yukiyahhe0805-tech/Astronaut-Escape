@@ -7,6 +7,8 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.List;
 
 public class UI {
     
@@ -27,6 +29,9 @@ public class UI {
     public double playTime;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
 
+    private final List<Star> stars = new ArrayList<>();
+    private final int STAR_COUNT = 100;
+
     public UI (Board board) {
         this.board = board;
 
@@ -42,7 +47,14 @@ public class UI {
             titleFont = new Font("Arial", Font.BOLD, 96);
         }
 
-
+        // STAR INITIATE
+        for (int i = 0; i < STAR_COUNT; i++) {
+            int x = (int)(Math.random() * board.screenWidth);
+            int y = (int)(Math.random() * board.screenHeight);
+            double phase = Math.random() * Math.PI * 2;
+            int size = Math.random() < 0.2 ? 3 : 2;
+            stars.add(new Star(x, y, phase, size));
+        }
 
         OBJ_Key key = new OBJ_Key(board); // ----------
         keyImage = key.image;
@@ -163,47 +175,94 @@ public class UI {
         }
     }
 
+    private static class Star {
+        int x, y, size;
+        double phase;
+        Star(int x, int y, double phase, int size) {
+            this.x = x;
+            this.y = y;
+            this.phase = phase;
+            this.size = size;
+        }
+    }
+
     public void drawTitleScreen() {
+        // GRADATION BACKGROUND
+        java.awt.GradientPaint gp = new java.awt.GradientPaint(
+            0, 0, new Color(10, 10, 30),
+            0, board.screenHeight, new Color(0, 0, 0)
+        );
+        g2.setPaint(gp);
+        g2.fillRect(0, 0, board.screenWidth, board.screenHeight);
 
-        g2.setColor(new Color(0,0,0));
-        g2.fillRect(0,0,board.screenWidth, board.screenHeight);
+        // TWINKILING STAR
+        double time = System.currentTimeMillis() / 1000.0;
+        for (Star s : stars) {
+            double v = Math.sin(time * 6 + s.phase) * 0.5 + 0.5;
+            int brightness = (int)(80 + 175 * v);
+            g2.setColor(new Color(brightness, brightness, brightness));
+            g2.fillRect(s.x, s.y, s.size, s.size);
+        }
 
-        // TITLE NAME
-        //g2.setFont(new Font("Courier New", Font.BOLD, 96));        // idk what our game title is yet
-        g2.setFont(titleFont);
+        // TITLE TEXT
+        g2.setFont(titleFont.deriveFont(Font.BOLD, 115F));
         String text = "SPACESCAPE";
         int x = getCenterX(text);
-        int y = board.tileSize*3;
+        int y = board.tileSize*4;
+
+        // GRADATION TITLE
+        /*double phase = (Math.sin(time / 1.5) * 0.5 + 0.5);
+        int r = (int)(100 + 155 * phase);
+        int g = (int)(160 + 95 * phase);
+        int b = (int)(255 - 100 * phase);
+        Color fillColor = new Color(r, g, b);*/
 
         // SHADOW
-        g2.setColor(Color.black);
-        g2.drawString(text, x+5, y+5);
-        // MAIN COLOR
-        g2.setColor(Color.white);
-        g2.drawString(text, x, y);
-        // GMAE IMAGE
-        x = board.screenWidth/2 - (board.tileSize*2)/2;
-        y += board.tileSize*2;
-        g2.drawImage(board.player.idle1, x, y, board.tileSize*4, board.tileSize*4, null);
+        /*g2.setColor(Color.gray);
+        g2.drawString(text, x+6, y+6);*/
 
+        // STROKE
+        java.awt.font.FontRenderContext frc = g2.getFontRenderContext();
+        java.awt.font.TextLayout layout = new java.awt.font.TextLayout(text, titleFont.deriveFont(110f), frc);
+        java.awt.geom.AffineTransform transform = java.awt.geom.AffineTransform.getTranslateInstance(x, y);
+        java.awt.Shape outline = layout.getOutline(transform);
+
+        g2.setStroke(new java.awt.BasicStroke(20));
+        g2.setColor(Color.black);
+        g2.draw(outline);
+
+        g2.setColor(Color.WHITE);
+        g2.fill(outline);
+
+        // GAME IMAGE
+        double timeSec = System.currentTimeMillis() / 800.0;
+        boolean useIdle1 = (Math.floor(timeSec * 2) % 2 == 0);
+        BufferedImage currentIdle = useIdle1 ? board.player.idle1 : board.player.idle2;
+        
+        x = board.screenWidth / 2 - (board.tileSize * 2) / 2;
+        y += board.tileSize * 3;
+        g2.drawImage(currentIdle, x, y, board.tileSize * 4, board.tileSize * 4, null);
+        
         // MENU
         g2.setFont(g2.getFont().deriveFont(Font.BOLD,48F));
-
-        text = "NEW GAME";
-        x = getCenterX(text);
-        y += board.tileSize*8;
-        g2.drawString(text, x, y);
-        if(commandNum == 0) {
-            g2.drawString(">", x-board.tileSize, y);
+        String[] options = {"NEW GAME", "QUIT"};
+        y += board.tileSize * 7;
+        for (int i = 0; i < options.length; i++) {
+            text = options[i];
+            x = getCenterX(text);
+            g2.setColor(Color.white);
+            g2.drawString(text, x, y + i * board.tileSize * 2);
+            if (commandNum == i) {
+                g2.setColor(Color.white);
+                g2.drawString(">", x - board.tileSize, y + i * board.tileSize * 2);
+            }
         }
 
-        text = "QUIT";
-        x = getCenterX(text);
-        y += board.tileSize*3;
-        g2.drawString(text, x, y);
-        if(commandNum == 1) {
-            g2.drawString(">", x-board.tileSize, y);
-        }
+        // CREDIT
+        g2.setFont(g2.getFont().deriveFont(Font.BOLD,28F));
+        g2.setColor(Color.gray);
+        String credit = "Developed by Group 11 (CMPT 276)";
+        g2.drawString(credit, getCenterX(credit), board.screenHeight - 25);
     }
 
     public void drawPauseScreen() {
