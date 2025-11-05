@@ -31,8 +31,8 @@ public class TileManager {
     public void getTileImage(){
             setup(0, "wallblue3", false);
             setup(1, "floor", true);
-            setup(2, "star1", false);
-            setup(3, "void", false);
+            setup(2, "star1", true);
+            setup(3, "void", true);
 
             setup(4, "windowbotleft", false);
             setup(5, "windowbotmid", false);

@@ -72,7 +72,6 @@ public class UI {
         messageOn = true;
     }
 
-<<<<<<< HEAD
     private static class Star {
         int x, y, size;
         double phase;
@@ -84,7 +83,8 @@ public class UI {
         }
     }
 
-    /*public void draw(Graphics2D g2) {
+   // public void draw(Graphics2D g2) {
+
     public int calculateScore() {
 
         int timeScore = Math.max(0, (int)(board.timer.getTimeLeft() * 10)); // 10 points per second left
@@ -95,8 +95,8 @@ public class UI {
         return totalScore;
     }
 
+    /*
     public void draw(Graphics2D g2) {
->>>>>>> a609746 (Added score calculation based off time, keys, and wrenches)
         this.g2 = g2;
         g2.setFont(arial40);
         g2.setColor(Color.white);
@@ -212,8 +212,10 @@ public class UI {
         if (board.gameState == board.finishedState) {
             // Future implementation
         }
-    }*/
+    }
 
+
+    */
     public void draw(Graphics2D g2) {
         this.g2 = g2;
 
