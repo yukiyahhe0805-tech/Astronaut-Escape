@@ -1,8 +1,9 @@
 package Game;
 
-import java.awt.Graphics2D;
-import java.awt.Color;
-import java.awt.Font;
+//import java.awt.Graphics2D;
+//import java.awt.Color;
+//import java.awt.Font;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
@@ -71,7 +72,18 @@ public class UI {
         messageOn = true;
     }
 
-    public void draw(Graphics2D g2) {
+    private static class Star {
+        int x, y, size;
+        double phase;
+        Star(int x, int y, double phase, int size) {
+            this.x = x;
+            this.y = y;
+            this.phase = phase;
+            this.size = size;
+        }
+    }
+
+    /*public void draw(Graphics2D g2) {
         this.g2 = g2;
         g2.setFont(arial40);
         g2.setColor(Color.white);
@@ -173,27 +185,56 @@ public class UI {
         if (board.gameState == board.finishedState) {
             // Future implementation
         }
+    }*/
+
+    public void draw(Graphics2D g2) {
+        this.g2 = g2;
+
+        if (board.gameState == board.titleState) {
+            drawTitleScreen();
+            return;
+        }
+
+        drawPlayerLife();
+
+        if (gameFinished) {
+            drawGameOverScreen();
+            return;
+        }
+
+        if (board.gameState == board.playState) {
+            drawHUD();
+        } else if (board.gameState == board.pauseState) {
+            drawPauseScreen();
+        }
     }
 
-    private static class Star {
-        int x, y, size;
-        double phase;
-        Star(int x, int y, double phase, int size) {
-            this.x = x;
-            this.y = y;
-            this.phase = phase;
-            this.size = size;
+    private void drawHUD() {
+        g2.setFont(arial40);
+        g2.setColor(Color.white);
+        g2.drawImage(keyImage, board.tileSize / 2, board.tileSize * 2, board.tileSize, board.tileSize, null);
+        g2.drawString("x " + board.player.hasKeys, 75, board.tileSize * 2 + 40);
+
+        int seconds = board.timer.getTimeLeft();
+        g2.drawString("Time: " + seconds + "s", board.tileSize * 25, 65);
+
+        if (messageOn) {
+            g2.setFont(g2.getFont().deriveFont(35F));
+            g2.drawString(message, board.tileSize / 2, board.tileSize * 17);
+            messageTime++;
+            if (messageTime > 100) {
+                messageTime = 0;
+                messageOn = false;
+            }
         }
     }
 
     public void drawTitleScreen() {
         // GRADATION BACKGROUND
-        java.awt.GradientPaint gp = new java.awt.GradientPaint(
-            0, 0, new Color(10, 10, 30),
-            0, board.screenHeight, new Color(0, 0, 0)
-        );
-        g2.setPaint(gp);
+        g2.setPaint(new GradientPaint(0, 0, new Color(10, 10, 30),
+                0, board.screenHeight, Color.BLACK));
         g2.fillRect(0, 0, board.screenWidth, board.screenHeight);
+
 
         // TWINKILING STAR
         double time = System.currentTimeMillis() / 1000.0;
@@ -301,6 +342,58 @@ public class UI {
         g2.setColor(new Color(255, 255, 255, 200));
         g2.drawString(msg, msgX, msgY);
 
+    }
+
+    private void drawGameOverScreen() {
+        g2.setFont(titleFont.deriveFont(Font.BOLD, 80F));
+        g2.setColor(Color.WHITE);
+
+        String mainText;
+        switch (gameOverReason) {
+            case "escaped": mainText = "You Escaped!"; break;
+            case "caught": mainText = "You were caught by an Alien!"; break;
+            case "timeout": mainText = "Time's up!"; break;
+            default: mainText = "Game Over!"; break;
+        }
+
+        int x = getCenterX(mainText);
+        int y = board.screenHeight / 2 - board.tileSize * 2;
+        g2.drawString(mainText, x, y);
+
+        if ("escaped".equals(gameOverReason)) {
+            g2.setColor(Color.yellow);
+            String congrats = "Congratulations!";
+            g2.setFont(titleFont.deriveFont(Font.BOLD, 60F));
+            g2.drawString(congrats, getCenterX(congrats), y + board.tileSize * 3);
+
+            g2.setFont(titleFont.deriveFont(Font.BOLD, 40F));
+            g2.setColor(Color.WHITE);
+            String timeText = "Your Time was: " + dFormat.format(playTime) + "s";
+            g2.drawString(timeText, getCenterX(timeText), y + board.tileSize * 5);
+        }
+
+        drawGameOverMenu(y + board.tileSize * 7);
+    }
+
+    private void drawGameOverMenu(int yStart) {
+        String[] options = {"RESTART", "QUIT"};
+        int baseFontSize = 46;
+        int selectedFontSize = 58;
+
+        for (int i = 0; i < options.length; i++) {
+            String option = options[i];
+            int fontSize = (commandNum == i) ? selectedFontSize : baseFontSize;
+            g2.setFont(g2.getFont().deriveFont(Font.BOLD, fontSize));
+
+            int optionX = getCenterX(option);
+            int optionY = yStart + i * board.tileSize * 2;
+            g2.setColor(Color.WHITE);
+            g2.drawString(option, optionX, optionY);
+
+            if (commandNum == i) {
+                g2.drawString(">", optionX - board.tileSize, optionY);
+            }
+        }
     }
 
     public int getCenterX(String text){

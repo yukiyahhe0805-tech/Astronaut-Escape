@@ -20,7 +20,7 @@ public class KeyHandler implements KeyListener{
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();
 
-        // TITLE STATE
+        // TITLE MENU
         if (board.gameState == board.titleState) {
             if (code == KeyEvent.VK_UP) {
                 board.ui.commandNum--;
@@ -39,6 +39,29 @@ public class KeyHandler implements KeyListener{
                     board.gameState = board.playState;
                 }
                 if(board.ui.commandNum == 1) {
+                    System.exit(0);
+                }
+            }
+        }
+
+        // GAME OVER MENU
+        if (board.ui.gameFinished) {
+            if (code == KeyEvent.VK_UP) {
+                board.ui.commandNum--;
+                if (board.ui.commandNum < 0) board.ui.commandNum = 1;
+            }
+            if (code == KeyEvent.VK_DOWN) {
+                board.ui.commandNum++;
+                if (board.ui.commandNum > 1) board.ui.commandNum = 0;
+            }
+            if (code == KeyEvent.VK_ENTER) {
+                if (board.ui.commandNum == 0) { // RESTART
+                    board.setupGame();
+                    board.ui.gameFinished = false;
+                    board.ui.commandNum = 0;
+                    board.timer = new Timer(board.START_SECONDS);
+                    board.gameState = board.playState;
+                } else if (board.ui.commandNum == 1) { // QUIT
                     System.exit(0);
                 }
             }

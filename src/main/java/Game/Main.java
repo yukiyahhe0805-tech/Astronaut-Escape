@@ -9,7 +9,7 @@ public class Main {
         window.setResizable(false);
         window.setTitle("SPACESCAPE");
 
-        //window.setExtendedState(JFrame.MAXIMIZED_BOTH);
+        window.setExtendedState(JFrame.MAXIMIZED_BOTH);
         window.setUndecorated(true);
 
         Board board = new Board();
