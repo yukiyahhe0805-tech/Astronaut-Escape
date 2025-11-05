@@ -249,6 +249,50 @@ public class Player extends Entity{
 
         BufferedImage image = null;
 
+        if (gravityDirection.equals("up")) {
+            switch(direction) {
+            case "idle":
+                if(spriteNum == 1) {
+                    image = idle1;
+                }
+                if(spriteNum == 2) {
+                    image = idle2;
+                }
+                break;
+
+            case "left":
+                if(spriteNum == 1) {
+                    image = left1;
+                }
+                if(spriteNum == 2) {
+                    image = left2;
+                }
+                if(spriteNum == 3) {
+                    image = left3;
+                }
+                if(spriteNum == 4) {
+                    image = left4;
+                }
+                break;
+
+            case "right":
+                if(spriteNum == 1) {
+                    image = right1;
+                }
+                if(spriteNum == 2) {
+                    image = right2;
+                }
+                if(spriteNum == 3) {
+                    image = right3;
+                }
+                if(spriteNum == 4) {
+                    image = right4;
+                }
+                break;
+            }
+
+        }
+        else {
         switch(direction) {
             case "idle":
                 if(spriteNum == 1) {
@@ -288,6 +332,7 @@ public class Player extends Entity{
                     image = right4;
                 }
                 break;
+            }
         }
 
         // board.tileSize * 2, board.tileSize * 2 was double -- TODO change back
