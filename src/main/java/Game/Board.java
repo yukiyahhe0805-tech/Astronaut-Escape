@@ -102,6 +102,14 @@ public class Board extends JPanel implements Runnable {
     }
 
     public void update() {
+        
+        if (gameState == pauseState) {
+            return;
+        }
+        if (gameState != playState) {
+            return;
+        }
+
         // skip if finished
         if (ui.gameFinished) return;
 
