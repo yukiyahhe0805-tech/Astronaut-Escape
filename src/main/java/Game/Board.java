@@ -9,7 +9,7 @@ import java.awt.Rectangle;
 
 public class Board extends JPanel implements Runnable {
 
-    // screen setting
+    // SCREEN SETTING
     final int originalTileSize = 16;
     final int scale = 3;
     public final int tileSize = originalTileSize * scale;
@@ -199,6 +199,19 @@ public class Board extends JPanel implements Runnable {
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
+
+        // Get current screen size
+        double scaleX = (double) getWidth() / screenWidth;
+        double scaleY = (double) getHeight() / screenHeight;
+        double scale = Math.min(scaleX, scaleY);
+
+        // Offset for center align
+        int offsetX = (int) ((getWidth() - screenWidth * scale) / 2);
+        int offsetY = (int) ((getHeight() - screenHeight * scale) / 2);
+
+        // Apply scale
+        g2.translate(offsetX, offsetY);
+        g2.scale(scale, scale);
 
         // TITLE SCREEN
         if (gameState == titleState) {

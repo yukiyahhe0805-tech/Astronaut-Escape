@@ -205,7 +205,7 @@ public class UI {
         }
 
         // TITLE TEXT
-        g2.setFont(titleFont.deriveFont(Font.BOLD, 115F));
+        g2.setFont(titleFont.deriveFont(Font.BOLD, 110F));
         String text = "SPACESCAPE";
         int x = getCenterX(text);
         int y = board.tileSize*4;
@@ -239,40 +239,67 @@ public class UI {
         boolean useIdle1 = (Math.floor(timeSec * 2) % 2 == 0);
         BufferedImage currentIdle = useIdle1 ? board.player.idle1 : board.player.idle2;
         
-        x = board.screenWidth / 2 - (board.tileSize * 2) / 2;
-        y += board.tileSize * 3;
-        g2.drawImage(currentIdle, x, y, board.tileSize * 4, board.tileSize * 4, null);
-        
+        // IMAGE SIZE
+        int imgWidth = board.tileSize * 5;
+        int imgHeight = board.tileSize * 5;
+
+        x = board.screenWidth / 2 - imgWidth / 2;
+        y += board.tileSize * 2;
+        g2.drawImage(currentIdle, x, y, imgWidth, imgHeight, null);  
+
         // MENU
-        g2.setFont(g2.getFont().deriveFont(Font.BOLD,48F));
         String[] options = {"NEW GAME", "QUIT"};
-        y += board.tileSize * 7;
+        int baseFontSize = 46;
+        int selectedFontSize = 58;
+
+        y += board.tileSize * 7.5;
+
         for (int i = 0; i < options.length; i++) {
             text = options[i];
+            // Change size for selected option
+            if (commandNum == i) {
+                g2.setFont(g2.getFont().deriveFont(Font.BOLD, selectedFontSize));
+            } else {
+                g2.setFont(g2.getFont().deriveFont(Font.BOLD, baseFontSize));
+            }
+
             x = getCenterX(text);
             g2.setColor(Color.white);
-            g2.drawString(text, x, y + i * board.tileSize * 2);
+            g2.drawString(text, x, y + (int)(i * board.tileSize * 1.8));
+
             if (commandNum == i) {
-                g2.setColor(Color.white);
-                g2.drawString(">", x - board.tileSize, y + i * board.tileSize * 2);
+                g2.drawString(">", x - board.tileSize, y + (int)(i * board.tileSize * 1.7));
             }
         }
 
         // CREDIT
-        g2.setFont(g2.getFont().deriveFont(Font.BOLD,28F));
+        g2.setFont(g2.getFont().deriveFont(Font.BOLD,24F));
         g2.setColor(Color.gray);
         String credit = "Developed by Group 11 (CMPT 276)";
-        g2.drawString(credit, getCenterX(credit), board.screenHeight - 25);
+        g2.drawString(credit, getCenterX(credit), board.screenHeight - 57);
     }
 
     public void drawPauseScreen() {
+        // TRANSPARENT BACKGROUND
+        g2.setColor(new Color(0, 0, 0, 200)); // BLACK OVERLAY
+        g2.fillRect(0, 0, board.screenWidth, board.screenHeight);
 
-        g2.setFont(g2.getFont().deriveFont(Font.PLAIN, 80F));
-        String text = "GAME PAUSED";
-        int x = getCenterX(text);
+        g2.setFont(titleFont.deriveFont(Font.BOLD, 110F));
+        String title = "GAME PAUSED";
+        int titleX = getCenterX(title);
+        int titleY = board.screenHeight / 2 - 5;
 
-        int y = board.screenHeight/2;
-        g2.drawString(text, x, y);
+        g2.setColor(Color.WHITE);
+        g2.drawString(title, titleX, titleY);
+
+        // RESUME TEXT
+        g2.setFont(g2.getFont().deriveFont(Font.BOLD, 45F));
+        String msg = "Press 'P' to Resume";
+        int msgX = getCenterX(msg);
+        int msgY = board.screenHeight / 2 + 70;
+
+        g2.setColor(new Color(255, 255, 255, 200));
+        g2.drawString(msg, msgX, msgY);
 
     }
 
