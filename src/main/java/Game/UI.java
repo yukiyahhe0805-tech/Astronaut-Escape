@@ -65,7 +65,7 @@ public class UI {
         }
 
         if (board.gameState == board.finishedState) {
-        g2.setFont(arial40);
+            g2.setFont(arial40);
             g2.setColor(Color.white);
 
             String text;

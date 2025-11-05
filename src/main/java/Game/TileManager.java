@@ -33,6 +33,13 @@ public class TileManager {
             setup(1, "floor", true);
             setup(2, "star1", false);
             setup(3, "void", false);
+
+            setup(4, "windowbotleft", false);
+            setup(5, "windowbotmid", false);
+            setup(6, "windowbotright", false);
+            setup(7, "windowtopleft", false);
+            setup(8, "windowtopmid", false);
+            setup(9, "windowtopright", false);
     }
 
     public void setup(int index, String imageName, boolean collision) {
