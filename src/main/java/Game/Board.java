@@ -102,7 +102,7 @@ public class Board extends JPanel implements Runnable {
     }
 
     public void update() {
-        
+
         if (gameState == pauseState) {
             return;
         }

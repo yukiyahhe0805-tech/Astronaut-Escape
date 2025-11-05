@@ -10,8 +10,9 @@ public class MON_Alien extends Entity {
 
     private int moveCounter = 0;
     private int moveLimit;
-    private BufferedImage image;
     private Random rand = new Random();
+
+    private BufferedImage left1, left2, right1, right2, front1;
 
     public MON_Alien(Board board) {
         super(board);
@@ -27,44 +28,46 @@ public class MON_Alien extends Entity {
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
 
-        // Random safe spawn
         boolean safeSpot = false;
         int col = 0, row = 0;
 
         while (!safeSpot) {
             col = rand.nextInt(board.maxWorldCol - 2);
             row = rand.nextInt(board.maxWorldRow - 2);
-
             int tileNum = board.tileM.mapTileNum[col][row];
             if (!board.tileM.tile[tileNum].collision) {
                 worldX = col * board.tileSize;
                 worldY = row * board.tileSize;
-
                 collisionOn = false;
                 board.checker.checkTile(this);
-
                 if (!collisionOn &&
-                    Math.abs(col - board.player.worldX / board.tileSize) > 8 &&
-                    Math.abs(row - board.player.worldY / board.tileSize) > 8) {
+                        Math.abs(col - board.player.worldX / board.tileSize) > 8 &&
+                        Math.abs(row - board.player.worldY / board.tileSize) > 8) {
                     safeSpot = true;
                 }
             }
         }
 
+        getAlienImages();
+        moveLimit = 60 + rand.nextInt(60);
+    }
+
+    public void getAlienImages() {
         try {
-            image = ImageIO.read(getClass().getResourceAsStream("/aliens/Alienfront1.png"));
+            left1 = ImageIO.read(getClass().getResourceAsStream("/aliens/Alienleft1.png"));
+            left2 = ImageIO.read(getClass().getResourceAsStream("/aliens/Alienleft2.png"));
+            right1 = ImageIO.read(getClass().getResourceAsStream("/aliens/Alienright1.png"));
+            right2 = ImageIO.read(getClass().getResourceAsStream("/aliens/Alienright2.png"));
+            front1 = ImageIO.read(getClass().getResourceAsStream("/aliens/Alienfront1.png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
-
-        moveLimit = 60 + rand.nextInt(60);
     }
 
     @Override
     public void update() {
         moveCounter++;
 
-        // Movement by direction
         switch (direction) {
             case "up": worldY -= speed; break;
             case "down": worldY += speed; break;
@@ -72,11 +75,9 @@ public class MON_Alien extends Entity {
             case "right": worldX += speed; break;
         }
 
-        // Check for wall collision
         collisionOn = false;
         board.checker.checkTile(this);
 
-        // Reverse direction if collided
         if (collisionOn) {
             switch (direction) {
                 case "up": direction = "down"; break;
@@ -86,24 +87,18 @@ public class MON_Alien extends Entity {
             }
         }
 
-        // When move limit reached, decide a new direction
         if (moveCounter >= moveLimit) {
             moveCounter = 0;
             moveLimit = 60 + rand.nextInt(60);
-
-            // 20% chance to move toward player
-            if (rand.nextInt(100) < 20) {
+            if (rand.nextInt(100) < 99) {
                 int dx = board.player.worldX - worldX;
                 int dy = board.player.worldY - worldY;
-
                 if (Math.abs(dx) > Math.abs(dy)) {
                     direction = (dx > 0) ? "right" : "left";
                 } else {
                     direction = (dy > 0) ? "down" : "up";
                 }
-            } 
-            // Otherwise random movement
-            else {
+            } else {
                 int d = rand.nextInt(4);
                 if (d == 0) direction = "up";
                 else if (d == 1) direction = "down";
@@ -111,11 +106,31 @@ public class MON_Alien extends Entity {
                 else direction = "right";
             }
         }
+
+        spriteCounter++;
+        if (spriteCounter > 8) {
+            spriteCounter = 0;
+            spriteNum++;
+            if (spriteNum > 2) spriteNum = 1;
+        }
     }
 
     public void draw(java.awt.Graphics2D g2) {
+        BufferedImage image = null;
+
+        if (direction.equals("left")) {
+            if (spriteNum == 1) image = left1;
+            if (spriteNum == 2) image = left2;
+        } else if (direction.equals("right")) {
+            if (spriteNum == 1) image = right1;
+            if (spriteNum == 2) image = right2;
+        } else {
+            image = front1;
+        }
+
         int screenX = worldX - board.player.worldX + board.player.screenX;
         int screenY = worldY - board.player.worldY + board.player.screenY;
+
         g2.drawImage(image, screenX, screenY, (int)(board.tileSize * 1.8), (int)(board.tileSize * 1.8), null);
     }
 }
