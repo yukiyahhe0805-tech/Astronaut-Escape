@@ -41,7 +41,7 @@ public class Board extends JPanel implements Runnable {
     public UI ui = new UI(this);
 
     final int START_SECONDS = 180;
-    public Timer timer = new Timer(START_SECONDS); // countdown
+    public Timer timer; // countdown
 
     // ENTITY AND OBJECT
     public Player player = new Player(this, keyH);
@@ -73,6 +73,7 @@ public class Board extends JPanel implements Runnable {
                 aliens[count++] = a;
             }
         }
+        timer = new Timer(START_SECONDS);
         gameState = titleState;
     }
 

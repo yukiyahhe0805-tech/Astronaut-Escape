@@ -124,8 +124,8 @@ public class UI {
         int seconds = board.timer.getTimeLeft();
         g2.drawString("Time: " + seconds + "s", board.tileSize * 24, 65);
 
-        //int score = calculateScore();
-        g2.drawString("Score: " + calculateScore(), board.tileSize * 24, 110);
+        int score = calculateScore();
+        g2.drawString("Score: " + score, board.tileSize * 24, 110);
 
         if (messageOn) {
             g2.setFont(g2.getFont().deriveFont(35F));
