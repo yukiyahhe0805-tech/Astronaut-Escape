@@ -122,7 +122,8 @@ public class UI {
         g2.drawString(board.player.hasKeys + "/3", 75, board.tileSize * 2 + 40);
 
         int seconds = board.timer.getTimeLeft();
-        g2.drawString("Time: " + seconds + "s", board.tileSize * 24, 65);
+        String timeText = String.format("Time: %3d", seconds);
+        g2.drawString(timeText, board.tileSize * 24, 65);
 
         int score = calculateScore();
         g2.drawString("Score: " + score, board.tileSize * 24, 110);
