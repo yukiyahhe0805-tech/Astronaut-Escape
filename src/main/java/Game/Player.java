@@ -66,13 +66,8 @@ public class Player extends Entity{
     }
 
     public void reset() {
-        worldX = board.tileSize * 25;  // setDefaultValues()와 동일
-        worldY = board.tileSize * 27;
+        setDefaultValues();
 
-        direction = "idle";
-        gravityDirection = "down";
-
-        life = maxLife;
         hasKeys = 0;
 
         isStunned = false;

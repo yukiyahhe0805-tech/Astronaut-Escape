@@ -264,7 +264,7 @@ public class UI {
 
     switch (gameOverReason) {
         case "escaped":
-            mainText = "Escaped!";
+            mainText = "Score";
             overlayColor = new Color(0, 0, 0, 220); // BLACK OVERLAY
             break;
         case "caught":
@@ -290,17 +290,26 @@ public class UI {
     g2.drawString(mainText, x, y);
 
     if ("escaped".equals(gameOverReason)) {
-        // CLEAR TIME
-        g2.setFont(titleFont.deriveFont(Font.BOLD, 40F));
         g2.setColor(Color.WHITE);
-        String timeText = "Your Time: " + dFormat.format(playTime) + "s";
-        g2.drawString(timeText, getCenterX(timeText), y + board.tileSize * 4);
 
-        // SCORE
+        // ===== FINAL SCORE VALUE =====
         int finalScore = calculateScore();
-        String scoreText = "Your Final Score: " + finalScore;
-        g2.drawString(scoreText, getCenterX(scoreText), y + board.tileSize * 6);
+        String scoreValue = String.valueOf(finalScore);
+        g2.setFont(titleFont.deriveFont(Font.BOLD, 120F));
+        int scoreValueY = y + (int)(board.tileSize * 2.2);
+        g2.setColor(Color.YELLOW);
+        g2.drawString(scoreValue, getCenterX(scoreValue), scoreValueY);
 
+        // ===== ESCAPED IN (TIME) S =====
+        String timeText = "Escaped in " + dFormat.format(playTime) + " s";
+        g2.setFont(titleFont.deriveFont(Font.BOLD, 45F));
+        int timeY = scoreValueY + (int)(board.tileSize * 1.2);
+        g2.setColor(Color.WHITE);
+        g2.drawString(timeText, getCenterX(timeText), timeY);
+
+        drawGameOverMenu(y + board.tileSize * 5);
+
+        
     } else {
         drawGameOverMenu(y + board.tileSize * 5);
     }
