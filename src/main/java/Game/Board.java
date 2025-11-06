@@ -132,6 +132,7 @@ public class Board extends JPanel implements Runnable {
             ui.gameOverReason = "timeout";
             ui.showMessage("Time's up!");
             ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
+            // ui.finalScore = ui.calculateScore();
             ui.gameFinished = true;
             return;
         }
@@ -177,6 +178,7 @@ public class Board extends JPanel implements Runnable {
                         ui.gameOverReason = "caught";
                         ui.showMessage("You were caught by an Alien!");
                         ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
+                        ui.finalScore = ui.calculateScore();
                         ui.gameFinished = true;
                         return;
                     }
@@ -196,6 +198,7 @@ public class Board extends JPanel implements Runnable {
             ui.gameOverReason = "escaped";
             ui.showMessage("You Escaped!");
             ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
+            ui.finalScore = ui.calculateScore();
             ui.gameFinished = true;
             return;
         }
