@@ -11,6 +11,10 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Handles all user interface rendering, including HUD, title screen,
+ * pause menu, and game-over screens.
+ */
 public class UI {
     
     Board board;
@@ -18,7 +22,7 @@ public class UI {
     Font arial40;
     Font arial80B;
     private Font titleFont;
-    BufferedImage keyImage; // ----------
+    BufferedImage keyImage;
     BufferedImage Heart_Full, Heart_Half, Heart_Empty;
     public boolean messageOn = false;
     public String message = "";
@@ -35,12 +39,15 @@ public class UI {
     private final List<Star> stars = new ArrayList<>();
     private final int STAR_COUNT = 100;
 
+    /**
+     * Initializes fonts, images, and visual effects for the user interface.
+     * @param board The main game board reference.
+     */
     public UI (Board board) {
         this.board = board;
 
         arial40 = new Font("Arial", Font.PLAIN, 40);
         arial80B = new Font("Arial", Font.BOLD, 80);
-        // NEW FONT
         try {
             InputStream is = getClass().getResourceAsStream("/fonts/ShapeBit.ttf");
             if (is == null) throw new IOException("Font file not found!");
@@ -50,7 +57,6 @@ public class UI {
             titleFont = new Font("Arial", Font.BOLD, 96);
         }
 
-        // STAR INITIATE
         for (int i = 0; i < STAR_COUNT; i++) {
             int x = (int)(Math.random() * board.screenWidth);
             int y = (int)(Math.random() * board.screenHeight);
@@ -59,21 +65,22 @@ public class UI {
             stars.add(new Star(x, y, phase, size));
         }
 
-        OBJ_Key key = new OBJ_Key(board); // ----------
+        OBJ_Key key = new OBJ_Key(board);
         keyImage = key.image;
 
-        // CREATE HUD OBJECT
         SuperObject heart = new OBJ_Heart(board);
         Heart_Full = heart.image;
         Heart_Half = heart.image2;
         Heart_Empty = heart.image3;
     }
 
+    /** Displays a temporary message on the screen. */
     public void showMessage(String text) {
         message = text;
         messageOn = true;
     }
 
+    /** Represents an animated background star for the title screen. */
     private static class Star {
         int x, y, size;
         double phase;
@@ -85,15 +92,20 @@ public class UI {
         }
     }
 
+    /**
+     * Calculates the player's current score based on time and collected items.
+     * @return Total score value.
+     */
     public int calculateScore() {
-        int timeScore = Math.max(0, (int)(board.timer.getTimeLeft() * 10)); // 10 points per second left
-        int keyScore = board.player.hasKeys * 50; // 50 points per key collected
-        int wrenchScore = board.player.hasWrenches * 100; // 100 points per wrench collected
-
-        int totalScore = timeScore + keyScore + wrenchScore;
-        return totalScore;
+        int timeScore = Math.max(0, (int)(board.timer.getTimeLeft() * 10));
+        int keyScore = board.player.hasKeys * 50;
+        int wrenchScore = board.player.hasWrenches * 100;
+        return timeScore + keyScore + wrenchScore;
     }
 
+    /**
+     * Draws all UI layers according to the current game state.
+     */
     public void draw(Graphics2D g2) {
         this.g2 = g2;
 
@@ -116,8 +128,9 @@ public class UI {
         }
     }
 
+    /** Draws the main in-game HUD with timer, score, and messages. */
     private void drawHUD() {
-        g2.setFont(titleFont.deriveFont(Font.BOLD, 40F));;
+        g2.setFont(titleFont.deriveFont(Font.BOLD, 40F));
         g2.setColor(Color.white);
         g2.drawImage(keyImage, board.tileSize / 2, board.tileSize * 2, board.tileSize, board.tileSize, null);
         g2.drawString(board.player.hasKeys + "/3", 75, board.tileSize * 2 + 40);
@@ -140,14 +153,12 @@ public class UI {
         }
     }
 
+    /** Draws the animated title screen with menu options. */
     public void drawTitleScreen() {
-        // GRADATION BACKGROUND
         g2.setPaint(new GradientPaint(0, 0, new Color(10, 10, 30),
                 0, board.screenHeight, Color.BLACK));
         g2.fillRect(0, 0, board.screenWidth, board.screenHeight);
 
-
-        // TWINKILING STAR
         double time = System.currentTimeMillis() / 1000.0;
         for (Star s : stars) {
             double v = Math.sin(time * 6 + s.phase) * 0.5 + 0.5;
@@ -156,24 +167,11 @@ public class UI {
             g2.fillRect(s.x, s.y, s.size, s.size);
         }
 
-        // TITLE TEXT
         g2.setFont(titleFont.deriveFont(Font.BOLD, 110F));
         String text = "SPACESCAPE";
         int x = getCenterX(text);
         int y = board.tileSize*4;
 
-        // GRADATION TITLE
-        /*double phase = (Math.sin(time / 1.5) * 0.5 + 0.5);
-        int r = (int)(100 + 155 * phase);
-        int g = (int)(160 + 95 * phase);
-        int b = (int)(255 - 100 * phase);
-        Color fillColor = new Color(r, g, b);*/
-
-        // SHADOW
-        /*g2.setColor(Color.gray);
-        g2.drawString(text, x+6, y+6);*/
-
-        // STROKE
         java.awt.font.FontRenderContext frc = g2.getFontRenderContext();
         java.awt.font.TextLayout layout = new java.awt.font.TextLayout(text, titleFont.deriveFont(110f), frc);
         java.awt.geom.AffineTransform transform = java.awt.geom.AffineTransform.getTranslateInstance(x, y);
@@ -186,12 +184,10 @@ public class UI {
         g2.setColor(Color.WHITE);
         g2.fill(outline);
 
-        // GAME IMAGE
         double timeSec = System.currentTimeMillis() / 800.0;
         boolean useIdle1 = (Math.floor(timeSec * 2) % 2 == 0);
         BufferedImage currentIdle = useIdle1 ? board.player.idle1 : board.player.idle2;
         
-        // IMAGE SIZE
         int imgWidth = board.tileSize * 5;
         int imgHeight = board.tileSize * 5;
 
@@ -199,7 +195,6 @@ public class UI {
         y += board.tileSize * 2;
         g2.drawImage(currentIdle, x, y, imgWidth, imgHeight, null);  
 
-        // MENU
         String[] options = {"NEW GAME", "QUIT"};
         int baseFontSize = 46;
         int selectedFontSize = 58;
@@ -208,7 +203,6 @@ public class UI {
 
         for (int i = 0; i < options.length; i++) {
             text = options[i];
-            // Change size for selected option
             if (commandNum == i) {
                 g2.setFont(g2.getFont().deriveFont(Font.BOLD, selectedFontSize));
             } else {
@@ -224,16 +218,15 @@ public class UI {
             }
         }
 
-        // CREDIT
         g2.setFont(g2.getFont().deriveFont(Font.BOLD,24F));
         g2.setColor(Color.gray);
         String credit = "Developed by Group 11 (CMPT 276)";
         g2.drawString(credit, getCenterX(credit), board.screenHeight - 57);
     }
 
+    /** Draws a translucent pause overlay and pause message. */
     public void drawPauseScreen() {
-        // TRANSPARENT BACKGROUND
-        g2.setColor(new Color(0, 0, 0, 200)); // BLACK OVERLAY
+        g2.setColor(new Color(0, 0, 0, 200));
         g2.fillRect(0, 0, board.screenWidth, board.screenHeight);
 
         g2.setFont(titleFont.deriveFont(Font.BOLD, 110F));
@@ -244,7 +237,6 @@ public class UI {
         g2.setColor(Color.WHITE);
         g2.drawString(title, titleX, titleY);
 
-        // RESUME TEXT
         g2.setFont(g2.getFont().deriveFont(Font.BOLD, 45F));
         String msg = "Press 'P' to Resume";
         int msgX = getCenterX(msg);
@@ -252,69 +244,63 @@ public class UI {
 
         g2.setColor(new Color(255, 255, 255, 200));
         g2.drawString(msg, msgX, msgY);
-
     }
 
+    /** Draws the game over screen, handling each ending condition. */
     private void drawGameOverScreen() {
+        g2.setFont(titleFont.deriveFont(Font.BOLD, 80F));
 
-    g2.setFont(titleFont.deriveFont(Font.BOLD, 80F));
+        String mainText;
+        Color overlayColor;
 
-    String mainText;
-    Color overlayColor;
+        switch (gameOverReason) {
+            case "escaped":
+                mainText = "Score";
+                overlayColor = new Color(0, 0, 0, 220);
+                break;
+            case "caught":
+                mainText = "Game Over";
+                overlayColor = new Color(100, 0, 0, 200);
+                break;
+            case "timeout":
+                mainText = "Time's up!";
+                overlayColor = new Color(100, 0, 0, 200);
+                break;
+            default:
+                mainText = "Game Over!";
+                overlayColor = new Color(100, 0, 0, 200);
+                break;
+        }
 
-    switch (gameOverReason) {
-        case "escaped":
-            mainText = "Score";
-            overlayColor = new Color(0, 0, 0, 220); // BLACK OVERLAY
-            break;
-        case "caught":
-            mainText = "Game Over";
-            overlayColor = new Color(100, 0, 0, 200); // DARK RED OVERLAY
-            break;
-        case "timeout":
-            mainText = "Time's up!";
-            overlayColor = new Color(100, 0, 0, 200); // DARK RED OVERLAY
-            break;
-        default:
-            mainText = "Game Over!";
-            overlayColor = new Color(100, 0, 0, 200);
-            break;
+        g2.setColor(overlayColor);
+        g2.fillRect(0, 0, board.screenWidth, board.screenHeight);
+
+        g2.setColor(Color.WHITE);
+        int x = getCenterX(mainText);
+        int y = board.screenHeight / 2 - board.tileSize * 2;
+        g2.drawString(mainText, x, y);
+
+        if ("escaped".equals(gameOverReason)) {
+            g2.setColor(Color.WHITE);
+            int finalScore = calculateScore();
+            String scoreValue = String.valueOf(finalScore);
+            g2.setFont(titleFont.deriveFont(Font.BOLD, 120F));
+            int scoreValueY = y + (int)(board.tileSize * 2.2);
+            g2.setColor(Color.YELLOW);
+            g2.drawString(scoreValue, getCenterX(scoreValue), scoreValueY);
+
+            String timeText = "Escaped in " + dFormat.format(playTime) + " s";
+            g2.setFont(titleFont.deriveFont(Font.BOLD, 45F));
+            int timeY = scoreValueY + (int)(board.tileSize * 1.2);
+            g2.setColor(Color.WHITE);
+            g2.drawString(timeText, getCenterX(timeText), timeY);
+            drawGameOverMenu(y + board.tileSize * 5);
+        } else {
+            drawGameOverMenu(y + board.tileSize * 5);
+        }
     }
 
-    g2.setColor(overlayColor);
-    g2.fillRect(0, 0, board.screenWidth, board.screenHeight);
-
-    g2.setColor(Color.WHITE);
-    int x = getCenterX(mainText);
-    int y = board.screenHeight / 2 - board.tileSize * 2;
-    g2.drawString(mainText, x, y);
-
-    if ("escaped".equals(gameOverReason)) {
-        g2.setColor(Color.WHITE);
-
-        // ===== FINAL SCORE VALUE =====
-        int finalScore = calculateScore();
-        String scoreValue = String.valueOf(finalScore);
-        g2.setFont(titleFont.deriveFont(Font.BOLD, 120F));
-        int scoreValueY = y + (int)(board.tileSize * 2.2);
-        g2.setColor(Color.YELLOW);
-        g2.drawString(scoreValue, getCenterX(scoreValue), scoreValueY);
-
-        // ===== ESCAPED IN (TIME) S =====
-        String timeText = "Escaped in " + dFormat.format(playTime) + " s";
-        g2.setFont(titleFont.deriveFont(Font.BOLD, 45F));
-        int timeY = scoreValueY + (int)(board.tileSize * 1.2);
-        g2.setColor(Color.WHITE);
-        g2.drawString(timeText, getCenterX(timeText), timeY);
-
-        drawGameOverMenu(y + board.tileSize * 5);
-
-        
-    } else {
-        drawGameOverMenu(y + board.tileSize * 5);
-    }
-}
-
+    /** Draws restart/quit options on the game over screen. */
     private void drawGameOverMenu(int yStart) {
         String[] options = {"RESTART", "QUIT"};
         int baseFontSize = 46;
@@ -336,30 +322,28 @@ public class UI {
         }
     }
 
+    /** Returns the X coordinate needed to center text horizontally. */
     public int getCenterX(String text){
         int length = (int)g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-        int x = board.screenWidth/2 - length/2;
-        return x;
+        return board.screenWidth/2 - length/2;
     }
     
+    /** Draws heart icons representing the player's current life. */
     public void drawPlayerLife() {
         int x = board.tileSize/2;
         int y = board.tileSize/2;
         int i = 0;
 
-        // DRAW MAX LIFE
         while (i < board.player.maxLife/2) {
             g2.drawImage(Heart_Empty, x, y, null);
             i++;
             x += board.tileSize;
         }
 
-        // RESET
         x = board.tileSize/2;
         y = board.tileSize/2;
         i = 0;
 
-        // DRAW CURRENT LIFE
         while (i < board.player.life) {
             g2.drawImage(Heart_Half, x, y, null);
             i++;
@@ -370,5 +354,4 @@ public class UI {
             x += board.tileSize;
         }
     }
-
 }
