@@ -93,6 +93,26 @@ public class ResourceSetter {
             board.obj[index5].worldY = 35 * board.tileSize;
             System.out.println("Wire trap 5 placed at (40, 35)");
         }
+
+        // Wire Trap 6
+        int index6 = findEmptySlot();
+        if (index6 != -1) {
+            board.obj[index5] = new OBJ_WireTrap(board);
+            board.obj[index5].worldX = 36 * board.tileSize;
+            board.obj[index5].worldY = 3 * board.tileSize;
+            System.out.println("Wire trap 6 placed at (40, 35)");
+        }
+
+        // Wire Trap 7
+        int index7 = findEmptySlot();
+        if (index7 != -1) {
+            board.obj[index7] = new OBJ_WireTrap(board);
+            board.obj[index7].worldX = 35 * board.tileSize;  // Change X coordinate
+            board.obj[index7].worldY = 40 * board.tileSize;  // Change Y coordinate
+            System.out.println("Wire trap 7 placed at (10, 10)");
+        }
+
+
     }
 
 
