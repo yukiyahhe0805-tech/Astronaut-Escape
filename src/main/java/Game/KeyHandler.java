@@ -37,6 +37,8 @@ public class KeyHandler implements KeyListener{
             if (code == KeyEvent.VK_ENTER) {
                 if (board.ui.commandNum == 0) {
                     board.gameState = board.playState;
+                    // start timer AFTER the player presses enter
+                    board.timer.start();
                 }
                 if(board.ui.commandNum == 1) {
                     System.exit(0);

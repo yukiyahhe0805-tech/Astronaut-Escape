@@ -37,6 +37,7 @@ public class Board extends JPanel implements Runnable {
     public EventHandler eHandler = new EventHandler(this);
     Thread gameThread;
     public CollisionChecker checker = new CollisionChecker(this);
+
     public ResourceSetter rSetter = new ResourceSetter(this);
     public UI ui = new UI(this);
 
