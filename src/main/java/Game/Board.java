@@ -280,7 +280,6 @@ public class Board extends JPanel implements Runnable {
             int row = rand.nextInt(maxWorldRow - 8) + 4;
 
             // check if position is collidable / not a floor
-            // TODO may need to adjust
             if (tileM.mapTileNum[col][row] != 1) {
                 // check if no other object is here
                 boolean positionClear = true;
@@ -301,7 +300,6 @@ public class Board extends JPanel implements Runnable {
                     obj[emptyslot] = new OBJ_Wrench(this);
                     obj[emptyslot].worldX = worldX;
                     obj[emptyslot].worldY = worldY;
-                    // add debug lines if i need to check position
                     return;
                 }
 
