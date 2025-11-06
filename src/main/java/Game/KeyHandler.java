@@ -3,19 +3,40 @@ package Game;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
+/**
+ * Handles keyboard input for the game.
+ * Processes player movement controls (arrow keys) and gravity direction changes (W/S keys).
+ * Also handles pause functionality (P key) and game state transitions.
+ */
 public class KeyHandler implements KeyListener{
 
     Board board;
     public boolean upPressed, downPressed, leftPressed, rightPressed, gravityUpPressed, gravityDownPressed;
     public boolean gravityUpHandled, gravityDownHandled = false;
 
+    /**
+     * Constructs a new KeyHandler.
+     *
+     * @param board the game board reference
+     */
     public KeyHandler(Board board) {
         this.board = board;
     }
 
+    /**
+     * Invoked when a key has been typed (not used in this game).
+     *
+     * @param e the key event
+     */
     @Override
     public void keyTyped(KeyEvent e) {}
 
+    /**
+     * Invoked when a key has been pressed.
+     * Processes arrow keys for movement, W/S for gravity, and P for pause.
+     *
+     * @param e the key event
+     */
     @Override
     public void keyPressed(KeyEvent e) {
         int code = e.getKeyCode();

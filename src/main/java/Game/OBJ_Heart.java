@@ -3,10 +3,20 @@ package Game;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
+/**
+ * Represents a heart object used to display player health in the HUD.
+ * Contains three states: full heart, half heart, and empty heart.
+ */
 public class OBJ_Heart extends SuperObject {
 
     Board board;
 
+    /**
+     * Constructs a new Heart object.
+     * Loads and scales the heart sprite images (full, half, and empty).
+     *
+     * @param board the game board reference
+     */
     public OBJ_Heart(Board board) {
 
         this.board = board;

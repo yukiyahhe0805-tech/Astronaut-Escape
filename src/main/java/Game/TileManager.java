@@ -10,12 +10,22 @@ import java.io.BufferedReader;
 // TODO:
 // fix map text file size - generation is not matching up with size limits
 
+/**
+ * Manages all tile-related functionality including loading tile images and map data.
+ * Handles the rendering of the game map based on tile data from text files.
+ */
 public class TileManager {
 
     Board board;
     public Tile[] tile;
     public int mapTileNum[][];
 
+    /**
+     * Constructs a new TileManager and initializes the game map.
+     * Loads tile images and reads the map layout from a file.
+     *
+     * @param board the game board reference
+     */
     public TileManager(Board board) {
         this.board = board;
 

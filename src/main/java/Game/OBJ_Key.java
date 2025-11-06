@@ -3,10 +3,20 @@ package Game;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
+/**
+ * Represents a key object that the player can collect.
+ * The player needs to collect all keys to unlock the door and escape.
+ */
 public class OBJ_Key extends SuperObject {
 
     Board board;
 
+    /**
+     * Constructs a new Key object.
+     * Loads and scales the key sprite image.
+     *
+     * @param board the game board reference
+     */
     public OBJ_Key(Board board) {
 
         this.board = board;

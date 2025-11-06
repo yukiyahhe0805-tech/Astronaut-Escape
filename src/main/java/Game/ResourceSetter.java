@@ -2,15 +2,27 @@ package Game;
 
 import java.util.Random;
 
+/**
+ * Handles the placement and spawning of game objects and entities.
+ * Places keys, doors, wrenches, wire traps, and aliens on the game map at fixed or random positions.
+ */
 public class ResourceSetter {
     
     Board board;
 
+    /**
+     * Constructs a new ResourceSetter.
+     *
+     * @param board the game board reference
+     */
     public ResourceSetter(Board board) {
         this.board = board;
     }
 
-    // instantiate objects and place on the map
+    /**
+     * Initializes and places all game objects on the map.
+     * Sets up keys, doors, wrenches, wire traps, and spawns aliens at their starting positions.
+     */
     public void setObject() {
 
         // object type
@@ -111,7 +123,6 @@ public class ResourceSetter {
             board.obj[index7].worldY = 40 * board.tileSize;  // Change Y coordinate
             System.out.println("Wire trap 7 placed at (10, 10)");
         }
-
 
     }
 

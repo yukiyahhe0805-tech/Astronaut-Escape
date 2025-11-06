@@ -1,13 +1,28 @@
 package Game;
 
+/**
+ * Handles collision detection for entities in the game.
+ * Checks for collisions between entities and tiles, as well as between entities and objects.
+ */
 public class CollisionChecker {
 
     Board board;
 
+    /**
+     * Constructs a new CollisionChecker.
+     *
+     * @param board the game board reference
+     */
     public CollisionChecker(Board board) {
         this.board = board;
     }
 
+    /**
+     * Checks if an entity is colliding with any tiles (walls).
+     * Updates the entity's collisionOn flag if a collision is detected.
+     *
+     * @param entity the entity to check for tile collisions
+     */
     public void checkTile(Entity entity) {
 
         int entityLeftWorldX = entity.worldX + entity.solidArea.x;

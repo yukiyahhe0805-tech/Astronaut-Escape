@@ -9,8 +9,9 @@ import java.awt.Rectangle;
 import java.util.Random;
 
 /**
- * The main game board responsible for updating and rendering all game elements.
- * Handles the game loop, timer, player and alien updates, and win/loss conditions.
+ * Main game board panel that handles the game loop, rendering, and game state management.
+ * This class extends JPanel and implements Runnable to provide the game's update/render cycle.
+ * It manages all game entities including the player, aliens, objects, and UI elements.
  */
 public class Board extends JPanel implements Runnable {
 
@@ -41,11 +42,12 @@ public class Board extends JPanel implements Runnable {
     public EventHandler eHandler = new EventHandler(this);
     Thread gameThread;
     public CollisionChecker checker = new CollisionChecker(this);
+
     public ResourceSetter rSetter = new ResourceSetter(this);
     public UI ui = new UI(this);
 
     final int START_SECONDS = 180;
-    public Timer timer;
+    public Timer timer; // countdown
 
     // ENTITY AND OBJECT
     public Player player = new Player(this, keyH);
@@ -146,16 +148,23 @@ public class Board extends JPanel implements Runnable {
             return;
         }
 
+        // player update
         player.update();
+
+        // check wire traps
         checkWireTraps();
+
+        // update wrenches
         updateWrenches();
 
+        // spawn new wrenches
         wrenchSpawnTimer++;
         if (wrenchSpawnTimer >= wrenchSpawnInterval) {
             spawnRandomWrench();
             wrenchSpawnTimer = 0;
         }
 
+        // aliens
         if (aliens != null) {
             for (MON_Alien a : aliens) {
                 if (a != null) {
@@ -188,6 +197,7 @@ public class Board extends JPanel implements Runnable {
             }
         }
 
+        // Win condition: all doors gone
         boolean doorExists = false;
         for (int i = 0; i < obj.length; i++) {
             if (obj[i] != null && "Door".equals(obj[i].name)) {
@@ -214,19 +224,34 @@ public class Board extends JPanel implements Runnable {
             }
         }
 
-        if (gameState == playState) player.update();
-        if (gameState == finishedState) player.update();
+        if (gameState == playState) {
+            player.update();
+        }
+        if (gameState == pauseState) {
+            // do nothing while paused
+        }
+        if (gameState == finishedState) {
+            // idk yet
+            player.update();
+        }
+
     }
 
     /**
      * Updates all wrenches and removes inactive ones.
      */
     public void updateWrenches() {
-        for (int i = 0; i < obj.length; i++) {
+           for (int i = 0; i < obj.length; i++) {
             if (obj[i] != null && obj[i] instanceof OBJ_Wrench) {
                 OBJ_Wrench wrench = (OBJ_Wrench) obj[i];
                 wrench.update();
-                if (!wrench.isActive) obj[i] = null;
+
+                // Remove inactive wrenches
+                if (!wrench.isActive) {
+                    obj[i] = null;
+                    // display for now where wrench despawned
+                    // System.out.println("Wrench despawned at index " + i);
+                }
             }
         }
     }
@@ -235,6 +260,7 @@ public class Board extends JPanel implements Runnable {
      * Randomly spawns a new wrench on an empty tile.
      */
     public void spawnRandomWrench() {
+        // find empty slot for wrench
         int emptyslot = -1;
         for (int i = 0; i < obj.length; i++) {
             if (obj[i] == null) {
@@ -253,7 +279,10 @@ public class Board extends JPanel implements Runnable {
             int col = rand.nextInt(maxWorldCol - 8) + 4;
             int row = rand.nextInt(maxWorldRow - 8) + 4;
 
+            // check if position is collidable / not a floor
+            // TODO may need to adjust
             if (tileM.mapTileNum[col][row] != 1) {
+                // check if no other object is here
                 boolean positionClear = true;
                 int worldX = col * tileSize;
                 int worldY = row * tileSize;
@@ -267,13 +296,17 @@ public class Board extends JPanel implements Runnable {
                     }
                 }
 
+                // spawn wrench in empty slot
                 if (positionClear) {
                     obj[emptyslot] = new OBJ_Wrench(this);
                     obj[emptyslot].worldX = worldX;
                     obj[emptyslot].worldY = worldY;
+                    // add debug lines if i need to check position
                     return;
                 }
+
             }
+
         }
     }
 
@@ -284,16 +317,20 @@ public class Board extends JPanel implements Runnable {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
 
+        // Get current screen size
         double scaleX = (double) getWidth() / screenWidth;
         double scaleY = (double) getHeight() / screenHeight;
         double scale = Math.min(scaleX, scaleY);
 
+        // Offset for center align
         int offsetX = (int) ((getWidth() - screenWidth * scale) / 2);
         int offsetY = (int) ((getHeight() - screenHeight * scale) / 2);
 
+        // Apply scale
         g2.translate(offsetX, offsetY);
         g2.scale(scale, scale);
 
+        // TITLE SCREEN
         if (gameState == titleState) {
             ui.draw(g2);
         } else {

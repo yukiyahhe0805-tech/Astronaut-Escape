@@ -3,6 +3,10 @@ package Game;
 import java.awt.image.BufferedImage;
 import java.awt.Rectangle;
 
+/**
+ * Base class for all game entities including players and monsters.
+ * Provides common properties and behaviors such as position, movement, sprites, and collision detection.
+ */
 public class Entity {
     public int worldX, worldY;
     public int speed;
@@ -27,11 +31,22 @@ public class Entity {
     public String name = "";
     protected Board board = null;
 
+    /**
+     * Constructs an Entity with a reference to the game board.
+     *
+     * @param board the game board reference
+     */
     public Entity(Board board) {
         this.board = board;
     }
 
+    /**
+     * Default constructor for Entity.
+     */
     public Entity() {}
 
+    /**
+     * Updates the entity's state. Intended to be overridden by subclasses.
+     */
     public void update() {}
 }

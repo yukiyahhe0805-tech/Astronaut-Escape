@@ -4,6 +4,10 @@ import java.awt.image.BufferedImage;
 import java.awt.Rectangle;
 import java.awt.Graphics2D;
 
+/**
+ * Base class for all game objects such as keys, doors, wrenches, and wire traps.
+ * Provides common properties and behaviors for collectible and interactive items.
+ */
 public class SuperObject {
     
     public BufferedImage image, image2, image3;
@@ -19,6 +23,12 @@ public class SuperObject {
     public int widthInTiles = 1;
     public int heightInTiles = 1;
 
+    /**
+     * Draws the object on the screen if it's within the visible camera area.
+     *
+     * @param g2 the Graphics2D context for rendering
+     * @param board the game board reference for camera positioning
+     */
     public void draw (Graphics2D g2, Board board) {
 
         int screenX = worldX - board.player.worldX + board.player.screenX;
@@ -38,4 +48,3 @@ public class SuperObject {
             }
     }
 }
-

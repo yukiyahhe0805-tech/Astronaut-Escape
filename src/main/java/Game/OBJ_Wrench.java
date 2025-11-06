@@ -3,6 +3,11 @@ package Game;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
+/**
+ * Represents a wrench power-up that adds time to the countdown timer.
+ * When collected, the wrench adds 5 seconds to the player's remaining time.
+ * Wrenches have a limited lifetime and disappear after a certain duration.
+ */
 public class OBJ_Wrench extends SuperObject {
 
     Board board;
@@ -10,6 +15,12 @@ public class OBJ_Wrench extends SuperObject {
     public int maxlifeTime = 300; // 5 seconds on screen?
     public boolean isActive = true;
 
+    /**
+     * Constructs a new Wrench object.
+     * Loads and scales the wrench sprite image.
+     *
+     * @param board the game board reference
+     */
     public OBJ_Wrench(Board board) {
 
         this.board = board;

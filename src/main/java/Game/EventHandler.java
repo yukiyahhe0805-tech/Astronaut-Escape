@@ -2,12 +2,22 @@ package Game;
 
 import java.awt.Rectangle;
 
+/**
+ * Handles special events that occur at specific locations on the game map.
+ * Manages event triggers and their effects on gameplay.
+ */
 public class EventHandler {
 
     Board board;
     Rectangle eventRect;
     int eventRectDefaultX, eventRectDefaultY;
 
+    /**
+     * Constructs a new EventHandler.
+     * Initializes the event detection rectangle.
+     *
+     * @param board the game board reference
+     */
     public EventHandler(Board board) {
         this.board = board;
 

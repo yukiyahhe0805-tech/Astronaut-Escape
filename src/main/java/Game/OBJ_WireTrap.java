@@ -5,6 +5,11 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.io.IOException;
 
+/**
+ * Represents an electrified wire trap that stuns the player on contact.
+ * When triggered, the trap stuns the player for 5 seconds and reduces the timer by 5 seconds.
+ * Has a 6-second cooldown after being triggered to prevent instant re-triggering.
+ */
 public class OBJ_WireTrap extends SuperObject {
     Board board;
     private long lastTriggerTime = 0;
@@ -14,6 +19,12 @@ public class OBJ_WireTrap extends SuperObject {
     private int displayWidth = 144;   // Width in pixels (48 = 1 tile, 96 = 2 tiles, 144 = 3 tiles)
     private int displayHeight = 48;  // Height in pixels
 
+    /**
+     * Constructs a new Wire Trap object.
+     * Loads the wire trap sprite and sets up collision boundaries.
+     *
+     * @param board the game board reference
+     */
     public OBJ_WireTrap(Board board) {
         this.board = board;
         name = "WireTrap";
@@ -78,5 +89,4 @@ public class OBJ_WireTrap extends SuperObject {
         }
     }
 }
-
 

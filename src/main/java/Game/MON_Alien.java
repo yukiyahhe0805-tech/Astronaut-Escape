@@ -6,6 +6,11 @@ import java.io.IOException;
 import java.util.Random;
 import javax.imageio.ImageIO;
 
+/**
+ * Represents an alien enemy in the game.
+ * The alien moves randomly around the map and occasionally chases the player.
+ * Contact with the alien results in game over for the player.
+ */
 public class MON_Alien extends Entity {
 
     private int moveCounter = 0;
@@ -14,6 +19,13 @@ public class MON_Alien extends Entity {
 
     private BufferedImage left1, left2, right1, right2, front1;
 
+    /**
+     * Constructs a new Alien enemy.
+     * Initializes alien position in a safe location away from walls and the player,
+     * loads alien sprites, and sets up movement patterns.
+     *
+     * @param board the game board reference
+     */
     public MON_Alien(Board board) {
         super(board);
         name = "Alien";
