@@ -29,6 +29,7 @@ public class UI {
     public int finalScore = 0;
 
     public double playTime;
+    public int score;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
 
     private final List<Star> stars = new ArrayList<>();
@@ -256,40 +257,54 @@ public class UI {
 
     private void drawGameOverScreen() {
 
-        g2.setFont(titleFont.deriveFont(Font.BOLD, 80F));
-        g2.setColor(Color.WHITE);
+    g2.setFont(titleFont.deriveFont(Font.BOLD, 80F));
 
-        String mainText;
-        switch (gameOverReason) {
-            case "escaped": mainText = "You Escaped!"; break;
-            case "caught": mainText = "You were caught by an Alien!"; break;
-            case "timeout": mainText = "Time's up!"; break;
-            default: mainText = "Game Over!"; break;
-        }
+    String mainText;
+    Color overlayColor;
 
-        int x = getCenterX(mainText);
-        int y = board.screenHeight / 2 - board.tileSize * 2;
-        g2.drawString(mainText, x, y);
-
-        if ("escaped".equals(gameOverReason)) {
-            g2.setColor(Color.yellow);
-            String congrats = "Congratulations!";
-            g2.setFont(titleFont.deriveFont(Font.BOLD, 60F));
-            g2.drawString(congrats, getCenterX(congrats), y + board.tileSize * 3);
-
-            g2.setFont(titleFont.deriveFont(Font.BOLD, 40F));
-            g2.setColor(Color.WHITE);
-            String timeText = "Your Time was: " + dFormat.format(playTime) + "s";
-            g2.drawString(timeText, getCenterX(timeText), y + board.tileSize * 4);
-
-            g2.setFont(titleFont.deriveFont(Font.BOLD, 40F));
-            g2.setColor(Color.WHITE);
-            String scoreText = "Your Final Score is: " + calculateScore();
-            g2.drawString(scoreText, getCenterX(scoreText), y + board.tileSize * 5);
-        }
-
-        drawGameOverMenu(y + board.tileSize * 7);
+    switch (gameOverReason) {
+        case "escaped":
+            mainText = "Escaped!";
+            overlayColor = new Color(0, 0, 0, 220); // BLACK OVERLAY
+            break;
+        case "caught":
+            mainText = "Game Over";
+            overlayColor = new Color(100, 0, 0, 200); // DARK RED OVERLAY
+            break;
+        case "timeout":
+            mainText = "Time's up!";
+            overlayColor = new Color(100, 0, 0, 200); // DARK RED OVERLAY
+            break;
+        default:
+            mainText = "Game Over!";
+            overlayColor = new Color(100, 0, 0, 200);
+            break;
     }
+
+    g2.setColor(overlayColor);
+    g2.fillRect(0, 0, board.screenWidth, board.screenHeight);
+
+    g2.setColor(Color.WHITE);
+    int x = getCenterX(mainText);
+    int y = board.screenHeight / 2 - board.tileSize * 2;
+    g2.drawString(mainText, x, y);
+
+    if ("escaped".equals(gameOverReason)) {
+        // CLEAR TIME
+        g2.setFont(titleFont.deriveFont(Font.BOLD, 40F));
+        g2.setColor(Color.WHITE);
+        String timeText = "Your Time: " + dFormat.format(playTime) + "s";
+        g2.drawString(timeText, getCenterX(timeText), y + board.tileSize * 4);
+
+        // SCORE
+        int finalScore = calculateScore();
+        String scoreText = "Your Final Score: " + finalScore;
+        g2.drawString(scoreText, getCenterX(scoreText), y + board.tileSize * 6);
+
+    } else {
+        drawGameOverMenu(y + board.tileSize * 5);
+    }
+}
 
     private void drawGameOverMenu(int yStart) {
         String[] options = {"RESTART", "QUIT"};
