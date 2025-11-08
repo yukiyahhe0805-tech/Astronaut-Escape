@@ -78,6 +78,7 @@ public class UI {
     public void showMessage(String text) {
         message = text;
         messageOn = true;
+        messageTime = 0;
     }
 
     /** Represents an animated background star for the title screen. */
@@ -330,28 +331,27 @@ public class UI {
     
     /** Draws heart icons representing the player's current life. */
     public void drawPlayerLife() {
-        int x = board.tileSize/2;
-        int y = board.tileSize/2;
-        int i = 0;
+        int x = board.tileSize / 2;
+        int y = board.tileSize / 2;
+        int life = board.player.life;
 
-        while (i < board.player.maxLife/2) {
-            g2.drawImage(Heart_Empty, x, y, null);
-            i++;
+        for (int i = 0; i < board.player.maxLife / 2; i++) {
+            if (life >= 2) {
+                g2.drawImage(Heart_Full, x, y, null);
+                life -= 2;
+            } else if (life == 1) {
+                g2.drawImage(Heart_Half, x, y, null);
+                life -= 1;
+            } else {
+                g2.drawImage(Heart_Empty, x, y, null);
+            }
             x += board.tileSize;
         }
 
-        x = board.tileSize/2;
-        y = board.tileSize/2;
-        i = 0;
-
-        while (i < board.player.life) {
-            g2.drawImage(Heart_Half, x, y, null);
-            i++;
-            if (i < board.player.life) {
-                g2.drawImage(Heart_Full, x, y, null);
-            }
-            i++;
-            x += board.tileSize;
+        if (board.player.life <= 0 && !gameFinished) {
+            gameFinished = true;
+            gameOverReason = "caught";
         }
     }
+
 }

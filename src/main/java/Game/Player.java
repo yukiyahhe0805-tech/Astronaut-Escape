@@ -198,6 +198,39 @@ public class Player extends Entity {
                 if (spriteNum > 2) spriteNum = 1;
             }
         }
+
+        // Check collision with aliens with invincibility
+        long currentTime = System.currentTimeMillis();
+        long invincibilityDuration = 1000; // 1sec invincibility
+
+        for (int j = 0; j < board.aliens.length; j++) {
+            Entity alien = board.aliens[j];
+            if (alien != null) {
+                Rectangle playerArea = new Rectangle(worldX + solidArea.x, worldY + solidArea.y, solidArea.width, solidArea.height);
+                Rectangle alienArea = new Rectangle(alien.worldX + alien.solidArea.x, alien.worldY + alien.solidArea.y, alien.solidArea.width, alien.solidArea.height);
+
+                if (playerArea.intersects(alienArea)) {
+                    if (currentTime - lastHitTime > invincibilityDuration) {
+                        takeDamage(1);
+                        lastHitTime = currentTime;
+                        board.ui.showMessage("Hit by Alien!");
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+    long lastHitTime = 0;
+
+    public void takeDamage(int dmg) {
+        life -= dmg;
+        if (life < 0) life = 0;
+        
+        if (life == 0) {
+            board.ui.gameFinished = true;
+            board.ui.gameOverReason = "caught";
+        }
     }
 
     /** Handles interaction between the player and game objects. */

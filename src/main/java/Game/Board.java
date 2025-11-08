@@ -8,11 +8,6 @@ import java.awt.Color;
 import java.awt.Rectangle;
 import java.util.Random;
 
-/**
- * Main game board panel that handles the game loop, rendering, and game state management.
- * This class extends JPanel and implements Runnable to provide the game's update/render cycle.
- * It manages all game entities including the player, aliens, objects, and UI elements.
- */
 public class Board extends JPanel implements Runnable {
 
     // SCREEN SETTING
@@ -31,7 +26,7 @@ public class Board extends JPanel implements Runnable {
     public final int worldHeight = tileSize * maxWorldRow;
 
     public int wrenchSpawnTimer = 0;
-    public int wrenchSpawnInterval = 600;
+    public int wrenchSpawnInterval = 600; // Spawn a new wrench every 10 seconds
 
     // FPS
     int FPS = 60;
@@ -61,9 +56,6 @@ public class Board extends JPanel implements Runnable {
     public final int pauseState = 2;
     public final int finishedState = 3;
 
-    /**
-     * Constructs the main Board and initializes rendering settings.
-     */
     public Board() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setBackground(Color.black);
@@ -72,9 +64,6 @@ public class Board extends JPanel implements Runnable {
         this.setFocusable(true);
     }
 
-    /**
-     * Sets up all objects, aliens, and the timer before the game starts.
-     */
     public void setupGame() {
         rSetter.setObject();
         aliens = new MON_Alien[5];
@@ -89,17 +78,12 @@ public class Board extends JPanel implements Runnable {
         gameState = titleState;
     }
 
-    /**
-     * Starts the main game thread that runs the game loop.
-     */
     public void startGameThread() {
         gameThread = new Thread(this);
         gameThread.start();
     }
 
-    /**
-     * Core game loop that updates and redraws the game at a fixed frame rate.
-     */
+    // Game loop (Core)
     @Override
     public void run() {
         double drawInterval = 1000000000 / FPS;
@@ -130,20 +114,27 @@ public class Board extends JPanel implements Runnable {
         }
     }
 
-    /**
-     * Updates all active entities and handles game logic such as collisions and time.
-     */
     public void update() {
 
-        if (gameState == pauseState) return;
-        if (gameState != playState) return;
-        if (ui.gameFinished) return;
+        if (gameState == pauseState) {
+            return;
+        }
+        if (gameState != playState) {
+            return;
+        }
 
+        // skip if finished
+        if (ui.gameFinished) {
+            return;
+        }
+
+        // update timer first
         timer.update();
         if (timer.isFinished()) {
             ui.gameOverReason = "timeout";
             ui.showMessage("Time's up!");
-            ui.playTime = START_SECONDS - timer.getTimeLeft();
+            ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
+            // ui.finalScore = ui.calculateScore();
             ui.gameFinished = true;
             return;
         }
@@ -164,35 +155,11 @@ public class Board extends JPanel implements Runnable {
             wrenchSpawnTimer = 0;
         }
 
-        // aliens
+        // update alien
         if (aliens != null) {
             for (MON_Alien a : aliens) {
                 if (a != null) {
                     a.update();
-
-                    Rectangle playerArea = new Rectangle(
-                            player.worldX + player.solidArea.x,
-                            player.worldY + player.solidArea.y,
-                            player.solidArea.width,
-                            player.solidArea.height
-                    );
-
-                    Rectangle alienArea = new Rectangle(
-                            a.worldX + a.solidArea.x,
-                            a.worldY + a.solidArea.y,
-                            a.solidArea.width,
-                            a.solidArea.height
-                    );
-
-                    if (playerArea.intersects(alienArea)) {
-                        player.life = 0;
-                        ui.gameOverReason = "caught";
-                        ui.showMessage("You were caught by an Alien!");
-                        ui.playTime = START_SECONDS - timer.getTimeLeft();
-                        ui.finalScore = ui.calculateScore();
-                        ui.gameFinished = true;
-                        return;
-                    }
                 }
             }
         }
@@ -208,15 +175,13 @@ public class Board extends JPanel implements Runnable {
         if (!doorExists) {
             ui.gameOverReason = "escaped";
             ui.showMessage("You Escaped!");
-            ui.playTime = START_SECONDS - timer.getTimeLeft();
+            ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
             ui.finalScore = ui.calculateScore();
             ui.gameFinished = true;
+            return;
         }
     }
 
-    /**
-     * Checks player collisions with wire traps.
-     */
     private void checkWireTraps() {
         for (int i = 0; i < obj.length; i++) {
             if (obj[i] != null && obj[i] instanceof OBJ_WireTrap) {
@@ -237,9 +202,6 @@ public class Board extends JPanel implements Runnable {
 
     }
 
-    /**
-     * Updates all wrenches and removes inactive ones.
-     */
     public void updateWrenches() {
            for (int i = 0; i < obj.length; i++) {
             if (obj[i] != null && obj[i] instanceof OBJ_Wrench) {
@@ -256,9 +218,6 @@ public class Board extends JPanel implements Runnable {
         }
     }
 
-    /**
-     * Randomly spawns a new wrench on an empty tile.
-     */
     public void spawnRandomWrench() {
         // find empty slot for wrench
         int emptyslot = -1;
@@ -268,15 +227,20 @@ public class Board extends JPanel implements Runnable {
                 break;
             }
         }
-        if (emptyslot == -1) return;
 
+        if (emptyslot == -1) {
+            // System.out.println("No empty slot for wrench to spawn");
+            return;
+        }
+
+        // find random walkable position to put wrench
         Random rand = new Random();
         int maxAttempts = 100;
         int attempts = 0;
 
         while (attempts < maxAttempts) {
             attempts++;
-            int col = rand.nextInt(maxWorldCol - 8) + 4;
+            int col = rand.nextInt(maxWorldCol - 8) + 4; // at least 4 tiles away from left and right edges
             int row = rand.nextInt(maxWorldRow - 8) + 4;
 
             // check if position is collidable / not a floor
@@ -308,9 +272,6 @@ public class Board extends JPanel implements Runnable {
         }
     }
 
-    /**
-     * Renders all tiles, objects, aliens, and the player on screen.
-     */
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
@@ -331,7 +292,8 @@ public class Board extends JPanel implements Runnable {
         // TITLE SCREEN
         if (gameState == titleState) {
             ui.draw(g2);
-        } else {
+        }
+        else {
             tileM.draw(g2);
             for (int i = 0; i < obj.length; i++) {
                 if (obj[i] != null) obj[i].draw(g2, this);
