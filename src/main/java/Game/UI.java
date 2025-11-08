@@ -249,26 +249,32 @@ public class UI {
 
     /** Draws the game over screen, handling each ending condition. */
     private void drawGameOverScreen() {
-        g2.setFont(titleFont.deriveFont(Font.BOLD, 80F));
+        g2.setFont(titleFont.deriveFont(Font.BOLD, 85F));
 
         String mainText;
         Color overlayColor;
 
+        int y;
+
         switch (gameOverReason) {
             case "escaped":
                 mainText = "Score";
+                y = board.screenHeight / 2 - board.tileSize * 2;
                 overlayColor = new Color(0, 0, 0, 220);
                 break;
             case "caught":
                 mainText = "Game Over";
+                y = board.screenHeight / 2 - (int)(board.tileSize * 1);
                 overlayColor = new Color(100, 0, 0, 200);
                 break;
             case "timeout":
                 mainText = "Time's up!";
+                y = board.screenHeight / 2 - board.tileSize;
                 overlayColor = new Color(100, 0, 0, 200);
                 break;
             default:
                 mainText = "Game Over!";
+                y = board.screenHeight / 2 - board.tileSize;
                 overlayColor = new Color(100, 0, 0, 200);
                 break;
         }
@@ -278,15 +284,23 @@ public class UI {
 
         g2.setColor(Color.WHITE);
         int x = getCenterX(mainText);
-        int y = board.screenHeight / 2 - board.tileSize * 2;
         g2.drawString(mainText, x, y);
 
         if ("escaped".equals(gameOverReason)) {
             g2.setColor(Color.WHITE);
             int finalScore = calculateScore();
             String scoreValue = String.valueOf(finalScore);
-            g2.setFont(titleFont.deriveFont(Font.BOLD, 120F));
-            int scoreValueY = y + (int)(board.tileSize * 2.2);
+
+            // score
+            long time = System.nanoTime();
+            double pulse = Math.sin(time / 3.0e8);  // frequency
+            float baseFontSize = 120F;
+            float pulseRange = 10F;                 // font pulse range
+            float animatedFontSize = baseFontSize + (float)(pulse * pulseRange);
+
+            g2.setFont(titleFont.deriveFont(Font.BOLD, animatedFontSize));
+
+            int scoreValueY = y + (int)(board.tileSize * 2.4);
             g2.setColor(Color.YELLOW);
             g2.drawString(scoreValue, getCenterX(scoreValue), scoreValueY);
 
@@ -297,7 +311,7 @@ public class UI {
             g2.drawString(timeText, getCenterX(timeText), timeY);
             drawGameOverMenu(y + board.tileSize * 5);
         } else {
-            drawGameOverMenu(y + board.tileSize * 5);
+            drawGameOverMenu(y + board.tileSize * 2);
         }
     }
 
@@ -307,13 +321,15 @@ public class UI {
         int baseFontSize = 46;
         int selectedFontSize = 58;
 
+        int spacing = board.tileSize * 2;
+
         for (int i = 0; i < options.length; i++) {
             String option = options[i];
             int fontSize = (commandNum == i) ? selectedFontSize : baseFontSize;
             g2.setFont(g2.getFont().deriveFont(Font.BOLD, fontSize));
 
             int optionX = getCenterX(option);
-            int optionY = yStart + i * board.tileSize * 2;
+            int optionY = yStart + i * spacing;
             g2.setColor(Color.WHITE);
             g2.drawString(option, optionX, optionY);
 

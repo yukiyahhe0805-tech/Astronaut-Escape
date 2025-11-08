@@ -26,6 +26,10 @@ public class OBJ_Wrench extends SuperObject {
         this.board = board;
 
         name = "Wrench";
+
+        widthInTiles = (int)(1.5);
+        heightInTiles = (int)(1.5);
+
         try {
             image = ImageIO.read(getClass().getResourceAsStream("/objects/Wrench.png"));
             image = uTool.scaleImage(image, board.tileSize, board.tileSize);

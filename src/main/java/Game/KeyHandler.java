@@ -77,13 +77,16 @@ public class KeyHandler implements KeyListener{
                 board.ui.commandNum++;
                 if (board.ui.commandNum > 1) board.ui.commandNum = 0;
             }
+            // RESTART GAME
             if (code == KeyEvent.VK_ENTER) {
-                if (board.ui.commandNum == 0) { // RESTART
+                if (board.ui.commandNum == 0) {
                     board.setupGame();
                     board.ui.gameFinished = false;
                     board.ui.commandNum = 0;
+                    board.ui.messageOn = false;
                     board.player.reset();
                     board.timer = new Timer(board.START_SECONDS);
+                    board.wrenchSpawnTimer = 0;
                     board.gameState = board.playState;
                 } else if (board.ui.commandNum == 1) {
                     System.exit(0);

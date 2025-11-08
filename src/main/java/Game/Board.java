@@ -5,7 +5,7 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Color;
-import java.awt.Rectangle;
+//import java.awt.Rectangle;
 import java.util.Random;
 
 public class Board extends JPanel implements Runnable {
@@ -46,7 +46,7 @@ public class Board extends JPanel implements Runnable {
 
     // ENTITY AND OBJECT
     public Player player = new Player(this, keyH);
-    public SuperObject obj[] = new SuperObject[10];
+    public SuperObject obj[] = new SuperObject[12];
     public MON_Alien[] aliens;
 
     // GAME STATE
@@ -66,14 +66,6 @@ public class Board extends JPanel implements Runnable {
 
     public void setupGame() {
         rSetter.setObject();
-        aliens = new MON_Alien[5];
-        int count = 0;
-        for (int i = 0; i < 20 && count < 5; i++) {
-            MON_Alien a = new MON_Alien(this);
-            if (a.worldX != 0 || a.worldY != 0) {
-                aliens[count++] = a;
-            }
-        }
         timer = new Timer(START_SECONDS);
         gameState = titleState;
     }
@@ -132,7 +124,7 @@ public class Board extends JPanel implements Runnable {
         timer.update();
         if (timer.isFinished()) {
             ui.gameOverReason = "timeout";
-            ui.showMessage("Time's up!");
+            //ui.showMessage("Time's up!");
             ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
             // ui.finalScore = ui.calculateScore();
             ui.gameFinished = true;
@@ -174,7 +166,7 @@ public class Board extends JPanel implements Runnable {
         }
         if (!doorExists) {
             ui.gameOverReason = "escaped";
-            ui.showMessage("You Escaped!");
+            //ui.showMessage("You Escaped!");
             ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
             ui.finalScore = ui.calculateScore();
             ui.gameFinished = true;
@@ -196,7 +188,6 @@ public class Board extends JPanel implements Runnable {
             // do nothing while paused
         }
         if (gameState == finishedState) {
-            // idk yet
             player.update();
         }
 
@@ -212,7 +203,7 @@ public class Board extends JPanel implements Runnable {
                 if (!wrench.isActive) {
                     obj[i] = null;
                     // display for now where wrench despawned
-                    // System.out.println("Wrench despawned at index " + i);
+                    System.out.println("Wrench despawned at index " + i);
                 }
             }
         }
@@ -229,7 +220,7 @@ public class Board extends JPanel implements Runnable {
         }
 
         if (emptyslot == -1) {
-            // System.out.println("No empty slot for wrench to spawn");
+            System.out.println("No empty slot for wrench to spawn");
             return;
         }
 
@@ -266,6 +257,7 @@ public class Board extends JPanel implements Runnable {
                     obj[emptyslot].worldX = worldX;
                     obj[emptyslot].worldY = worldY;
                     // add debug lines if i need to check position
+                    System.out.println("Wrench spawned at (" + col + "," + row + ")");
                     return;
                 }
 

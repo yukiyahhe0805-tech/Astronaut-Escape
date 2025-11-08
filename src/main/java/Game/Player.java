@@ -249,10 +249,10 @@ public class Player extends Entity {
         }
     }
 
-    /** Applies stun effect for a set duration in seconds. */
-    public void applyStun(int seconds) {
+    // Applies stun effect for a set duration in seconds.
+    public void applyStun(double seconds) {
         isStunned = true;
-        stunEndTime = System.currentTimeMillis() + (seconds * 1000L);
+        stunEndTime = System.currentTimeMillis() + (long)(seconds * 1000L);
     }
 
     /** Returns whether the player is currently stunned. */

@@ -175,7 +175,7 @@ public class MON_Alien extends Entity {
         if (playerArea.intersects(trapArea)) {
             if (currentTime - board.player.lastHitTime > invincibilityDuration) {
             board.player.takeDamage(2);
-            board.player.applyStun(1);
+            board.player.applyStun(0.5);
             board.player.lastHitTime = currentTime;
             board.ui.showMessage("Hit by Alien!");
             }
