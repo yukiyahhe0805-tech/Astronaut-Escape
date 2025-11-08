@@ -153,4 +153,32 @@ public class MON_Alien extends Entity {
 
         g2.drawImage(image, screenX, screenY, (int)(board.tileSize * 1.8), (int)(board.tileSize * 1.8), null);
     }
+
+    public void checkCollision() {
+        long currentTime = System.currentTimeMillis();
+        long invincibilityDuration = 2000;
+
+        Rectangle playerArea = new Rectangle(
+            board.player.worldX + board.player.solidArea.x,
+            board.player.worldY + board.player.solidArea.y,
+            board.player.solidArea.width,
+            board.player.solidArea.height
+        );
+
+        Rectangle trapArea = new Rectangle(
+            worldX + solidArea.x,
+            worldY + solidArea.y,
+            solidArea.width,
+            solidArea.height
+        );
+
+        if (playerArea.intersects(trapArea)) {
+            if (currentTime - board.player.lastHitTime > invincibilityDuration) {
+            board.player.takeDamage(2);
+            board.player.applyStun(1);
+            board.player.lastHitTime = currentTime;
+            board.ui.showMessage("Hit by Alien!");
+            }
+        }
+    }
 }

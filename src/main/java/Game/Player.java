@@ -21,6 +21,7 @@ public class Player extends Entity {
     public int hasKeys = 0;
     public int keysNeeded = 3;
     public int hasWrenches = 0;
+    public long lastHitTime = 0;
 
     private boolean isStunned = false;
     private long stunEndTime = 0;
@@ -198,30 +199,13 @@ public class Player extends Entity {
                 if (spriteNum > 2) spriteNum = 1;
             }
         }
-
-        // Check collision with aliens with invincibility
-        long currentTime = System.currentTimeMillis();
-        long invincibilityDuration = 1000; // 1sec invincibility
-
-        for (int j = 0; j < board.aliens.length; j++) {
-            Entity alien = board.aliens[j];
+        for (MON_Alien alien : board.aliens) {
             if (alien != null) {
-                Rectangle playerArea = new Rectangle(worldX + solidArea.x, worldY + solidArea.y, solidArea.width, solidArea.height);
-                Rectangle alienArea = new Rectangle(alien.worldX + alien.solidArea.x, alien.worldY + alien.solidArea.y, alien.solidArea.width, alien.solidArea.height);
-
-                if (playerArea.intersects(alienArea)) {
-                    if (currentTime - lastHitTime > invincibilityDuration) {
-                        takeDamage(1);
-                        lastHitTime = currentTime;
-                        board.ui.showMessage("Hit by Alien!");
-                    }
-                    break;
-                }
+                alien.checkCollision();
             }
         }
-    }
 
-    long lastHitTime = 0;
+    }
 
     public void takeDamage(int dmg) {
         life -= dmg;
@@ -233,7 +217,7 @@ public class Player extends Entity {
         }
     }
 
-    /** Handles interaction between the player and game objects. */
+    // Handles interaction between the player and game objects.
     public void objectInteract(int i) {
         if (i != 999) {
             String objectName = board.obj[i].name;
