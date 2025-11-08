@@ -83,6 +83,14 @@ public class Timer {
     }
 
     /**
+     * Resumes the timer after pause.
+     */
+    public void resume() {
+        running = true;
+        lastMs = System.currentTimeMillis(); // prevent time jump
+    }
+
+    /**
      * Starts or resumes the timer countdown.
      */
     public void start() {

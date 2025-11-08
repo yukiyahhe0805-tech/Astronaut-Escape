@@ -101,9 +101,11 @@ public class KeyHandler implements KeyListener{
         if (code == KeyEvent.VK_P) {
             if (board.gameState == board.playState) {
                 board.gameState = board.pauseState;
+                board.timer.stop();
             }
             else if (board.gameState == board.pauseState) {
                 board.gameState = board.playState;
+                board.timer.resume();
             }
         }
 
