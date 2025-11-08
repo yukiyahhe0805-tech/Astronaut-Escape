@@ -24,6 +24,11 @@ public class ResourceSetter {
      * Sets up keys, doors, wrenches, wire traps, and spawns aliens at their starting positions.
      */
     public void setObject() {
+        // empty object array
+        for (int i = 0; i < board.obj.length; i++) {
+            board.obj[i] = null;
+        }
+        board.aliens = null;
 
         // key positions
         int[][] keyPositions = {

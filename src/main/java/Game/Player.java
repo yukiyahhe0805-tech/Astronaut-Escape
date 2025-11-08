@@ -193,7 +193,7 @@ public class Player extends Entity {
                 if (spriteNum > 4) spriteNum = 1;
             }
         } else {
-            if (spriteCounter > 20) {
+            if (spriteCounter > 60) {
                 spriteCounter = 0;
                 spriteNum++;
                 if (spriteNum > 2) spriteNum = 1;
