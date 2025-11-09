@@ -55,6 +55,12 @@ public class Board extends JPanel implements Runnable {
     public final int playState = 1;
     public final int pauseState = 2;
     public final int finishedState = 3;
+    public final int rankingState = 4;
+    public final int enterNameState = 5;
+
+    // PLAYER NAME
+    public String playerName = null;
+    public boolean nameEntered = false;
 
     public Board() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -108,6 +114,13 @@ public class Board extends JPanel implements Runnable {
 
     public void update() {
 
+        if (gameState == titleState) {
+            playerName = null;
+            nameEntered = false;
+        }
+        if (gameState == enterNameState) {
+            return;
+        }
         if (gameState == pauseState) {
             return;
         }
@@ -116,7 +129,7 @@ public class Board extends JPanel implements Runnable {
         }
 
         // skip if finished
-        if (ui.gameFinished) {
+        if (gameState == finishedState || ui.gameFinished) {
             return;
         }
 
@@ -169,6 +182,7 @@ public class Board extends JPanel implements Runnable {
             //ui.showMessage("You Escaped!");
             ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
             ui.finalScore = ui.calculateScore();
+            ui.addScoreToRanking(playerName, ui.finalScore, ui.playTime);
             ui.gameFinished = true;
             return;
         }
