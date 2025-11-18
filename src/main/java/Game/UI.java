@@ -494,4 +494,8 @@ public class UI {
         }
     }
 
+    public String getMessage() {
+        return message;
+    }
+
 }
