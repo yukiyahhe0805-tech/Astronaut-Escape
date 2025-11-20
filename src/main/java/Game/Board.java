@@ -76,6 +76,7 @@ public class Board extends JPanel implements Runnable {
         }
         timer = new Timer(START_SECONDS);
         gameState = titleState;
+        player.life = player.maxLife;
     }
 
     public void startGameThread() {

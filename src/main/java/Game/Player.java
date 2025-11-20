@@ -58,7 +58,7 @@ public class Player extends Entity {
         direction = "idle";
         gravityDirection = "down";
         maxLife = 10;
-        life = maxLife;
+        //life = maxLife;
     }
 
     /** Resets player status, key counts, and input states. */
