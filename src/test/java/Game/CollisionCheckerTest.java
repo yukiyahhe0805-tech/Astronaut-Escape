@@ -152,4 +152,5 @@ class CollisionCheckerTest {
 
         int result = checker.checkObject(testEntity, true);
         assertEquals(999, result, "Should not detect collision when moving away");
+    }
 }
