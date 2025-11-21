@@ -207,17 +207,6 @@ public class Board extends JPanel implements Runnable {
                 ((OBJ_WireTrap) obj[i]).checkCollision();
             }
         }
-
-        if (gameState == playState) {
-            player.update();
-        }
-        if (gameState == pauseState) {
-            // do nothing while paused
-        }
-        if (gameState == finishedState) {
-            player.update();
-        }
-
     }
 
     public void updateWrenches() {

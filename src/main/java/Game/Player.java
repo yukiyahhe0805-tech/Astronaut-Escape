@@ -56,7 +56,7 @@ public class Player extends Entity {
     public void setDefaultValues() {
         worldX = board.tileSize * 20;
         worldY = board.tileSize * 44;
-        speed = 4;
+        speed = 8;
         direction = "idle";
         gravityDirection = "down";
         maxLife = 10;
