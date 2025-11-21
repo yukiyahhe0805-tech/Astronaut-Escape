@@ -129,47 +129,67 @@ public class MON_Alien extends Entity {
 
     @Override
     public void update() {
-        moveCounter++;
+    moveCounter++;
 
+    moveInCurrentDirection();
+    handleTileCollision();
+    updateChaseOrRandom();
+    updateSpriteAnimation();
+    }
+
+    private void moveInCurrentDirection() {
+    switch (direction) {
+        case "up": worldY -= speed; break;
+        case "down": worldY += speed; break;
+        case "left": worldX -= speed; break;
+        case "right": worldX += speed; break;
+    }
+    }
+    private void handleTileCollision() {
+    collisionOn = false;
+    board.checker.checkTile(this);
+
+    if (collisionOn) {
         switch (direction) {
-            case "up": worldY -= speed; break;
-            case "down": worldY += speed; break;
-            case "left": worldX -= speed; break;
-            case "right": worldX += speed; break;
+            case "up": direction = "down"; break;
+            case "down": direction = "up"; break;
+            case "left": direction = "right"; break;
+            case "right": direction = "left"; break;
         }
-
-        collisionOn = false;
-        board.checker.checkTile(this);
-
-        if (collisionOn) {
-            switch (direction) {
-                case "up": direction = "down"; break;
-                case "down": direction = "up"; break;
-                case "left": direction = "right"; break;
-                case "right": direction = "left"; break;
-            }
-        }
-
+    }
+}
+    private void updateChaseOrRandom() {
         if (moveCounter >= moveLimit) {
             moveCounter = 0;
             moveLimit = MAX_MOVE_LIMIT_BASE + rand.nextInt(MAX_MOVE_LIMIT_BASE);
+
             if (rand.nextInt(100) < CHASE_PROBABILITY) {
-                int dx = board.player.worldX - worldX;
-                int dy = board.player.worldY - worldY;
-                if (Math.abs(dx) > Math.abs(dy)) {
-                    direction = (dx > 0) ? "right" : "left";
-                } else {
-                    direction = (dy > 0) ? "down" : "up";
-                }
+                chasePlayer();
             } else {
-                int d = rand.nextInt(4);
-                if (d == 0) direction = "up";
-                else if (d == 1) direction = "down";
-                else if (d == 2) direction = "left";
-                else direction = "right";
+                randomDirection();
             }
         }
+    }
 
+    private void chasePlayer() {
+        int dx = board.player.worldX - worldX;
+        int dy = board.player.worldY - worldY;
+
+        if (Math.abs(dx) > Math.abs(dy)) {
+            direction = (dx > 0) ? "right" : "left";
+        } else {
+            direction = (dy > 0) ? "down" : "up";
+        }
+    }
+
+    private void randomDirection() {
+        int d = rand.nextInt(4);
+        if (d == 0) direction = "up";
+        else if (d == 1) direction = "down";
+        else if (d == 2) direction = "left";
+        else direction = "right";
+    }
+    private void updateSpriteAnimation() {
         spriteCounter++;
         if (spriteCounter > 8) {
             spriteCounter = 0;
@@ -178,6 +198,8 @@ public class MON_Alien extends Entity {
         }
     }
 
+
+    
     public void draw(java.awt.Graphics2D g2) {
         BufferedImage image = null;
 
