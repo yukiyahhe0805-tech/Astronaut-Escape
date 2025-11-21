@@ -21,7 +21,7 @@ public class UI {
     Graphics2D g2;
     Font arial40;
     Font arial80B;
-    private Font titleFont;
+    protected Font titleFont;
     BufferedImage keyImage;
     BufferedImage Heart_Full, Heart_Half, Heart_Empty;
     public boolean messageOn = false;
@@ -53,6 +53,10 @@ public class UI {
         }
     private List<ScoreEntry> topScores = new ArrayList<>();
 
+    public List<ScoreEntry> getTopScores() {
+        return List.copyOf(topScores); // Only used for testing
+    }
+
     public StringBuilder currentInput = new StringBuilder();
 
     /**
@@ -64,14 +68,17 @@ public class UI {
 
         arial40 = new Font("Arial", Font.PLAIN, 40);
         arial80B = new Font("Arial", Font.BOLD, 80);
+
+        Font loadedFont;
         try {
-            InputStream is = getClass().getResourceAsStream("/fonts/ShapeBit.ttf");
+            InputStream is = getFontStream();
             if (is == null) throw new IOException("Font file not found!");
-            titleFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(Font.BOLD, 96f);
+            loadedFont = Font.createFont(Font.TRUETYPE_FONT, is).deriveFont(Font.BOLD, 96f);
         } catch (Exception e) {
             e.printStackTrace();
-            titleFont = new Font("Arial", Font.BOLD, 96);
+            loadedFont = new Font("Arial", Font.BOLD, 96);
         }
+        titleFont = loadedFont;
 
         for (int i = 0; i < STAR_COUNT; i++) {
             int x = (int)(Math.random() * board.screenWidth);
@@ -88,6 +95,11 @@ public class UI {
         Heart_Full = heart.image;
         Heart_Half = heart.image2;
         Heart_Empty = heart.image3;
+    }
+
+    // Only used for testing
+    protected InputStream getFontStream() {
+        return getClass().getResourceAsStream("/fonts/ShapeBit.ttf");
     }
 
     /** Displays a temporary message on the screen. */
@@ -131,7 +143,6 @@ public class UI {
             }
         });
 
-        // 상위 5개만 유지
         if (topScores.size() > 5) {
             topScores = new ArrayList<>(topScores.subList(0, 5));
         }
@@ -499,4 +510,15 @@ public class UI {
         return message;
     }
 
+    public void testDrawHUD() {
+        drawHUD();
+    }
+
+    public void testDrawGameOverScreen() {
+        drawGameOverScreen();
+    }
+
+    public void clearTopScoresForTest() {
+        topScores.clear();
+    }
 }

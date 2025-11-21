@@ -65,6 +65,13 @@ public class Timer {
     public int getTimeLeft() {
         return timeLeft;
     }
+    /** 
+     * Sets the remaining time in seconds. (Only used for testing)
+     */
+    public void setTimeLeft(int seconds) {
+        this.timeLeft = seconds;
+        if (this.timeLeft < 0) this.timeLeft = 0;
+    }
 
     /**
      * Checks if the timer has reached zero.

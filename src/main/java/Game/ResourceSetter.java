@@ -46,7 +46,7 @@ public class ResourceSetter {
             board.obj[i].worldY = row * board.tileSize;
             
             // debug line for position and index
-            System.out.println("Key " + (i+1) + " placed at (" + col + "," + row + ") with index " + i);
+            //System.out.println("Key " + (i+1) + " placed at (" + col + "," + row + ") with index " + i);
         }
 
         board.obj[3] = new OBJ_Door(board);
@@ -61,7 +61,7 @@ public class ResourceSetter {
         //Random rand = new Random();
         for (int i = 0; i < board.aliens.length; i++) {
             board.aliens[i] = new MON_Alien(board);
-            System.out.println("Alien " + (i+1) + " spawned at (" + board.aliens[i].worldX + ", " + board.aliens[i].worldY + ")");
+            //System.out.println("Alien " + (i+1) + " spawned at (" + board.aliens[i].worldX + ", " + board.aliens[i].worldY + ")");
         }
         //System.out.println("Total objects placed: Key, Door, Wrench, wire traps, " + board.aliens.length + " aliens");
     }
@@ -82,8 +82,7 @@ public class ResourceSetter {
                 board.obj[index].worldX = col * board.tileSize;
                 board.obj[index].worldY = row * board.tileSize;
 
-                System.out.println("Wire trap " + (i+1) +
-                    " placed at (" + col + "," + row + ") with index " + index);
+                //System.out.println("Wire trap " + (i+1) + " placed at (" + col + "," + row + ") with index " + index);
             } else {
                 System.out.println("No empty slot found for wire trap " + (i + 1));
             }
