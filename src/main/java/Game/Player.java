@@ -83,20 +83,25 @@ public class Player extends Entity {
     public void getPlayerImage() {
         idle1 = setup("idle1");
         idle2 = setup("idle2");
+
         idle1UP = setup("idle1UP");
         idle2UP = setup("idle2UP");
+
         left1 = setup("left1");
         left2 = setup("left2");
         left3 = setup("left3");
         left4 = setup("left4");
+
         left1UP = setup("left1UP");
         left2UP = setup("left2UP");
         left3UP = setup("left3UP");
         left4UP = setup("left4UP");
+
         right1 = setup("right1");
         right2 = setup("right2");
         right3 = setup("right3");
         right4 = setup("right4");
+        
         right1UP = setup("right1UP");
         right2UP = setup("right2UP");
         right3UP = setup("right3UP");
