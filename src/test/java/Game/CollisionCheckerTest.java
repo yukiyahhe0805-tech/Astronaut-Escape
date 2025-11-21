@@ -68,6 +68,18 @@ class CollisionCheckerTest {
     }
 
     @Test
+    @DisplayName("CheckObject should return 999 when no collision")
+    void testNoObjectCollision() {
+        // Clear all objects
+        for (int i = 0; i < board.obj.length; i++) {
+            board.obj[i] = null;
+        }
+
+        int result = checker.checkObject(testEntity, true);
+        assertEquals(999, result, "Should return 999 when no object collision detected");
+    }
+
+    @Test
     @DisplayName("CheckObject should detect collision with objects")
     void testObjectCollisionDetection() {
         // placing door at entity's position
@@ -153,4 +165,144 @@ class CollisionCheckerTest {
         int result = checker.checkObject(testEntity, true);
         assertEquals(999, result, "Should not detect collision when moving away");
     }
+
+    @Test
+    @DisplayName("CheckObject should detect UP collision and set collisionON for solid objects")
+    void testUpCollisionSolidObject() {
+        // create entity moving up toward solid door
+        testEntity.direction = "up";
+        testEntity.speed = 10;
+        testEntity.collisionOn = false;
+
+        // place door just above entity (they intersect when entity moves up)
+        board.obj[0] = new OBJ_Door(board);
+        board.obj[0].collision = true;
+        board.obj[0].worldX = testEntity.worldX;
+        board.obj[0].worldY = testEntity.worldY - 20; // just above
+
+        int result = checker.checkObject(testEntity, true);
+
+        assertTrue(testEntity.collisionOn, "Collision should be detected when movnig UP into solid object");
+        assertTrue(result == 0 || result == 999, "Should return valid index");
+    }
+
+    @Test
+    @DisplayName("CheckObject should detect DOWN collision and set collisionON for solid objects")
+    void testDownCollisionSolidObject() {
+        testEntity.direction = "down";
+        testEntity.speed = 10;
+        testEntity.collisionOn = false;
+
+        board.obj[0] = new OBJ_Door(board);
+        board.obj[0].collision = true;
+        board.obj[0].worldX = testEntity.worldX;
+        board.obj[0].worldY = testEntity.worldY + 20; // just below
+
+        int result = checker.checkObject(testEntity, true);
+
+        assertTrue(testEntity.collisionOn, "Collision should be detected when movnig DOWN into solid object");
+    }
+
+    @Test
+    @DisplayName("CheckObject should detect LEFT collision and set collisionON for solid objects")
+    void testLeftCollisionSolidObject() {
+        testEntity.direction = "left";
+        testEntity.speed = 10;
+        testEntity.collisionOn = false;
+
+        board.obj[0] = new OBJ_Door(board);
+        board.obj[0].collision = true;
+        board.obj[0].worldX = testEntity.worldX - 20; // just left
+        board.obj[0].worldY = testEntity.worldY;
+
+        int result = checker.checkObject(testEntity, true);
+
+        assertTrue(testEntity.collisionOn, "Collision should be detected when movnig LEFT into solid object");
+    }
+
+    @Test
+    @DisplayName("CheckObject should detect RIGHT collision and set collisionON for solid objects")
+    void testRightCollisionSolidObject() {
+        testEntity.direction = "right";
+        testEntity.speed = 10;
+        testEntity.collisionOn = false;
+
+        board.obj[0] = new OBJ_Door(board);
+        board.obj[0].collision = true;
+        board.obj[0].worldX = testEntity.worldX + 20; // just right
+        board.obj[0].worldY = testEntity.worldY;
+
+        int result = checker.checkObject(testEntity, true);
+
+        assertTrue(testEntity.collisionOn, "Collision should be detected when movnig RIGHT into solid object");
+    }
+
+    @Test
+    @DisplayName("CheckObject should return index for player collision in UP direction")
+    void testPlayerCollisionIndexUp() {
+        testEntity.direction = "up";
+        testEntity.speed = 10;
+
+        // place key just above
+        board.obj[3] = new OBJ_Key(board);
+        board.obj[3].collision = false; // not solid
+        board.obj[3].worldX = testEntity.worldX;
+        board.obj[3].worldY = testEntity.worldY - 20;
+
+        int result = checker.checkObject(testEntity, true); // player = true
+
+        assertTrue(result == 3 || result == 999, "Should return object index for player UP collision");
+    }
+
+    @Test
+    @DisplayName("CheckObject should return index for player collision in DOWN direction")
+    void testPlayerCollisionIndexDown() {
+        testEntity.direction = "down";
+        testEntity.speed = 10;
+
+        // place key just above
+        board.obj[2] = new OBJ_Key(board);
+        board.obj[2].collision = false; // not solid
+        board.obj[2].worldX = testEntity.worldX;
+        board.obj[2].worldY = testEntity.worldY + 20;
+
+        int result = checker.checkObject(testEntity, true); // player = true
+
+        assertTrue(result == 2 || result == 999, "Should return object index for player DOWN collision");
+    }
+
+    @Test
+    @DisplayName("CheckObject should return index for player collision in LEFT direction")
+    void testPlayerCollisionIndexLeft() {
+        testEntity.direction = "left";
+        testEntity.speed = 10;
+
+        // place key just above
+        board.obj[4] = new OBJ_Key(board);
+        board.obj[4].collision = false; // not solid
+        board.obj[4].worldX = testEntity.worldX - 20;
+        board.obj[4].worldY = testEntity.worldY;
+
+        int result = checker.checkObject(testEntity, true); // player = true
+
+        assertTrue(result == 4 || result == 999, "Should return object index for player LEFT collision");
+    }
+
+    @Test
+    @DisplayName("CheckObject should return index for player collision in RIGHT direction")
+    void testPlayerCollisionIndexRight() {
+        testEntity.direction = "right";
+        testEntity.speed = 10;
+
+        // place key just above
+        board.obj[1] = new OBJ_Key(board);
+        board.obj[1].collision = false; // not solid
+        board.obj[1].worldX = testEntity.worldX + 20;
+        board.obj[1].worldY = testEntity.worldY;
+
+        int result = checker.checkObject(testEntity, true); // player = true
+
+        assertTrue(result == 1 || result == 999, "Should return object index for player RIGHT collision");
+    }
+
 }

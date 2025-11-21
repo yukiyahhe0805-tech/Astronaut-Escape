@@ -49,6 +49,7 @@ public class KeyHandlerTest {
     @Test
     @DisplayName("Pressing W should set upPressed to true")
     void testWKeyPressed() {
+        board.gameState = board.playState;
         KeyEvent event = createKeyEvent(KeyEvent.VK_W, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
 
@@ -58,6 +59,7 @@ public class KeyHandlerTest {
     @Test
     @DisplayName("Pressing A should set leftPressed to true")
     void testAKeyPressed() {
+        board.gameState = board.playState;
         KeyEvent event = createKeyEvent(KeyEvent.VK_A, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
 
@@ -67,6 +69,7 @@ public class KeyHandlerTest {
     @Test
     @DisplayName("Pressing S should set downPressed to true")
     void testSKeyPressed() {
+        board.gameState = board.playState;
         KeyEvent event = createKeyEvent(KeyEvent.VK_S, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
 
@@ -76,6 +79,7 @@ public class KeyHandlerTest {
     @Test
     @DisplayName("Pressing D should set rightPressed to true")
     void testDKeyPressed() {
+        board.gameState = board.playState;
         KeyEvent event = createKeyEvent(KeyEvent.VK_D, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
 
@@ -134,6 +138,8 @@ public class KeyHandlerTest {
     @Test
     @DisplayName("Pressing UP arrow should set gravityUpPressed to true")
     void testUpArrowPressed() {
+        board.gameState = board.playState;
+
         KeyEvent event = createKeyEvent(KeyEvent.VK_UP, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
 
@@ -144,6 +150,8 @@ public class KeyHandlerTest {
     @Test
     @DisplayName("Pressing DOWN arrow should set gravityDownPressed to true")
     void testDownArrowPressed() {
+        board.gameState = board.playState;
+
         KeyEvent event = createKeyEvent(KeyEvent.VK_DOWN, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
 
@@ -199,10 +207,12 @@ public class KeyHandlerTest {
         assertFalse(keyH.gravityDownPressed, "gravityDownPressed should remain false when already handled");
     }
 
-    // ---- Multilpe Key Press Tests ----
+    // ---- Multiple Key Press Tests ----
     @Test
     @DisplayName("Multiple movement keys can be pressed simultaneously")
     void testMultipleKeysPressed() {
+        board.gameState = board.playState;
+
         KeyEvent eventA = createKeyEvent(KeyEvent.VK_A, KeyEvent.KEY_PRESSED);
         KeyEvent eventW = createKeyEvent(KeyEvent.VK_W, KeyEvent.KEY_PRESSED);
 
@@ -216,6 +226,8 @@ public class KeyHandlerTest {
     @Test
     @DisplayName("All movement keys should work independently")
     void testAllKeysIndependent() {
+        board.gameState = board.playState;
+
         keyH.keyPressed(createKeyEvent(KeyEvent.VK_W, KeyEvent.KEY_PRESSED));
         keyH.keyPressed(createKeyEvent(KeyEvent.VK_A, KeyEvent.KEY_PRESSED));
         keyH.keyPressed(createKeyEvent(KeyEvent.VK_S, KeyEvent.KEY_PRESSED));
@@ -345,4 +357,73 @@ public class KeyHandlerTest {
         assertEquals(0, board.ui.commandNum, "Command number should be reset to 0");
     }
 
+    // ---- Title screen menu tests ----
+    @Test
+    @DisplayName("UP arrow in title scrren should move menu up")
+    void testTitleMenuUp() {
+        board.gameState = board.titleState; // set game state
+        board.ui.commandNum = 1;
+
+        KeyEvent event = createKeyEvent(KeyEvent.VK_UP, KeyEvent.KEY_PRESSED);
+        keyH.keyPressed(event);
+        assertEquals(0, board.ui.commandNum, "Menu selection should move to 0");
+    }
+
+    @Test
+    @DisplayName("DOWN arrow in title scrren should move menu down")
+    void testTitleMenuDown() {
+        board.gameState = board.titleState; // set game state
+        board.ui.commandNum = 0;
+
+        KeyEvent event = createKeyEvent(KeyEvent.VK_DOWN, KeyEvent.KEY_PRESSED);
+        keyH.keyPressed(event);
+        assertEquals(1, board.ui.commandNum, "Menu selection should move to 1");
+    }
+
+    @Test
+    @DisplayName("UP arrow at top of menu should wrap to bottom")
+    void testTitleMenuWrapUp() {
+        board.gameState = board.titleState; // set game state
+        board.ui.commandNum = 0; // At top
+
+        KeyEvent event = createKeyEvent(KeyEvent.VK_UP, KeyEvent.KEY_PRESSED);
+        keyH.keyPressed(event);
+        assertEquals(1, board.ui.commandNum, "Menu should wrap to 1 (bottom)");
+    }
+
+    @Test
+    @DisplayName("DOWN arrow at bottom of menu should wrap to top")
+    void testTitleMenuWrapDown() {
+        board.gameState = board.titleState; // set game state
+        board.ui.commandNum = 1; // At bottom
+
+        KeyEvent event = createKeyEvent(KeyEvent.VK_DOWN, KeyEvent.KEY_PRESSED);
+        keyH.keyPressed(event);
+        assertEquals(0, board.ui.commandNum, "Menu should wrap to 0 (top)");
+    }
+
+    /*
+    @Test
+    @DisplayName("ENTER on 'New Game' Should start game")
+    void testTitleMenuStartsGame() {
+        board.gameState = board.titleState; // set game state
+        board.ui.commandNum = 0;
+
+        KeyEvent event = createKeyEvent(KeyEvent.VK_ENTER, KeyEvent.KEY_PRESSED);
+        keyH.keyPressed(event);
+        assertEquals(board.playState, board.gameState, "Game should transition to play state");
+    }
+
+    @Test
+    @DisplayName("ENTER on 'New Game' Should start timer")
+    void testTitleMenuStartsTimer() {
+        board.gameState = board.titleState; // set game state
+        board.ui.commandNum = 0;
+        board.timer.stop(); // ensure timer is stopped first
+
+        KeyEvent event = createKeyEvent(KeyEvent.VK_ENTER, KeyEvent.KEY_PRESSED);
+        keyH.keyPressed(event);
+        assertEquals(board.playState, board.gameState, "Should start timer");
+    }
+    */
 }

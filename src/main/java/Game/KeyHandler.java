@@ -43,20 +43,21 @@ public class KeyHandler implements KeyListener{
 
         // TITLE MENU
         if (board.gameState == board.titleState) {
+            int maxIndex = 1;
             if (code == KeyEvent.VK_UP) {
                 board.ui.commandNum--;
                 if(board.ui.commandNum < 0) {
-                    board.ui.commandNum = 2;
+                    board.ui.commandNum = maxIndex;
                 }
             }
             if (code == KeyEvent.VK_DOWN) {
                 board.ui.commandNum++;
-                if(board.ui.commandNum > 2) {
+                if(board.ui.commandNum > maxIndex) {
                     board.ui.commandNum = 0;
                 }
             }
             if (code == KeyEvent.VK_ENTER) {
-                if (board.ui.commandNum == 0) {
+                if (board.ui.commandNum == 0) { // NewGame
                     if (!board.nameEntered) {
                         board.gameState = board.enterNameState;
                     } else {
@@ -64,10 +65,10 @@ public class KeyHandler implements KeyListener{
                         board.timer.start();
                     }
                 }
-                else if (board.ui.commandNum == 1) {
+                else if (board.ui.commandNum == 1) {    // Rankings
                     board.gameState = board.rankingState;
                     board.ui.commandNum = 0;
-                } else if (board.ui.commandNum == 2) {
+                  } else if (board.ui.commandNum == 1) {  // Rankings
                     System.exit(0);
                 }
             }
@@ -76,13 +77,17 @@ public class KeyHandler implements KeyListener{
 
         // GAME OVER MENU
         else if (board.gameState == board.finishedState || board.ui.gameFinished) {
+            // ADDED TO FIX WRAPPING
+            int maxIndex = 1; // last menu option index
             if (code == KeyEvent.VK_UP) {
                 board.ui.commandNum--;
-                if (board.ui.commandNum < 0) board.ui.commandNum = 2;
+                if (board.ui.commandNum < 0) board.ui.commandNum = maxIndex;
+                return;
             }
             if (code == KeyEvent.VK_DOWN) {
                 board.ui.commandNum++;
-                if (board.ui.commandNum > 2) board.ui.commandNum = 0;
+                if (board.ui.commandNum > maxIndex) board.ui.commandNum = 0;
+                return;
             }
             // RESTART GAME
             if (code == KeyEvent.VK_ENTER) {
@@ -104,6 +109,7 @@ public class KeyHandler implements KeyListener{
                 } else if (board.ui.commandNum == 2) {
                     System.exit(0);
                 }
+                return;
             }
             return;
         }
