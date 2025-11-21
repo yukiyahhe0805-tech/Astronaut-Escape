@@ -2,6 +2,7 @@ package Game;
 
 import javax.swing.JPanel;
 
+import Game.Interfaces.UI;
 import Game.Objects.OBJ_WireTrap;
 import Game.Objects.OBJ_Wrench;
 import Game.Objects.SuperObject;

@@ -1,6 +1,9 @@
 package Game;
 
 import java.awt.Dimension;
+
+import Game.Interfaces.UI;
+
 import java.awt.Color;
 
 /**

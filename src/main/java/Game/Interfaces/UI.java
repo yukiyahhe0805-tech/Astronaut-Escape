@@ -1,4 +1,4 @@
-package Game;
+package Game.Interfaces;
 
 //import java.awt.Graphics2D;
 //import java.awt.Color;
@@ -11,6 +11,7 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
+import Game.Board;
 import Game.Objects.OBJ_Heart;
 import Game.Objects.OBJ_Key;
 import Game.Objects.SuperObject;

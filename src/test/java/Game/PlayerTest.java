@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import Game.Interfaces.UI;
 import Game.Objects.OBJ_Wrench;
 import Game.Objects.SuperObject;
 
