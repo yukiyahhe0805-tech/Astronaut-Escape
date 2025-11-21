@@ -6,7 +6,6 @@ import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
 import java.awt.event.KeyEvent;
 import java.awt.Component;
-import java.awt.RenderingHints.Key;
 
 public class KeyHandlerTest {
     private Board board;
