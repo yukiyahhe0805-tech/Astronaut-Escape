@@ -119,6 +119,10 @@ public class Player extends Entity {
      * Also checks collisions, applies gravity, and handles stun behavior.
      */
     public void update() {
+        if (board.gameState == board.pauseState) {
+            return;
+        }
+        
         if (isStunned) {
             if (System.currentTimeMillis() >= stunEndTime) {
                 isStunned = false;
@@ -220,7 +224,11 @@ public class Player extends Entity {
     // Handles interaction between the player and game objects.
     public void objectInteract(int i) {
         if (i != 999) {
-            String objectName = board.obj[i].name;
+            SuperObject obj = board.obj[i];
+            if (obj == null) return;
+
+            String objectName = obj.name;
+            if (objectName == null) return;
             switch (objectName) {
                 case "Key":
                     hasKeys++;
