@@ -40,6 +40,7 @@ public class UI {
     public int finalScore = 0;
 
     public double playTime;
+    public RankingManager rankingManager = new RankingManager();
     public int score;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
 
@@ -105,35 +106,6 @@ public class UI {
         messageTime = 0;
     }
 
-    
-
-    /**
-     * Calculates the player's current score based on time and collected items.
-     * @return Total score value.
-     */
-    public int calculateScore() {
-        int timeScore = Math.max(0, (int)(board.timer.getTimeLeft() * 10));
-        int keyScore = board.player.hasKeys * 50;
-        int wrenchScore = board.player.hasWrenches * 100;
-        return timeScore + keyScore + wrenchScore;
-    }
-
-    public void addScoreToRanking(String name, int score, double time) {
-        topScores.add(new ScoreEntry(name, score, time));
-
-        topScores.sort((a, b) -> {
-            if (b.score != a.score) {
-                return b.score - a.score;
-            } else {
-                return Double.compare(a.time, b.time); // if same score, faster gets highter place
-            }
-        });
-
-        if (topScores.size() > 5) {
-            topScores = new ArrayList<>(topScores.subList(0, 5));
-        }
-    }
-
     /**
      * Draws all UI layers according to the current game state.
      */
@@ -180,7 +152,7 @@ public class UI {
         String timeText = String.format("Time: %3d", seconds);
         g2.drawString(timeText, board.tileSize * 24, 65);
 
-        int score = calculateScore();
+        int score = ScoreCalculator.calculateScore(board);
         g2.drawString("Score: " + score, board.tileSize * 24, 110);
 
         if (messageOn) {
@@ -292,10 +264,9 @@ public class UI {
         } else {
             String text = "TOP 5 SCORES";
             g2.drawString(text, getCenterX(text), board.tileSize*4);
-
             g2.setFont(titleFont.deriveFont(Font.BOLD, 50F));
             int y = board.tileSize*6;
-            int maxDisplay = Math.min(topScores.size(), 5);  // 최대 5개
+            int maxDisplay = Math.min(topScores.size(), 5);
             for (int i = 0; i < maxDisplay; i++) {
                 ScoreEntry entry = topScores.get(i);
                 String line = (i+1) + ".  " + entry.name + "  " + entry.score;
@@ -380,7 +351,7 @@ public class UI {
 
         if ("escaped".equals(gameOverReason)) {
             g2.setColor(Color.WHITE);
-            int finalScore = calculateScore();
+            int finalScore = ScoreCalculator.calculateScore(board);
             String scoreValue = String.valueOf(finalScore);
 
             // score

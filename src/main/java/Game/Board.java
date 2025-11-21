@@ -188,8 +188,8 @@ public class Board extends JPanel implements Runnable {
             ui.gameOverReason = "escaped";
             //ui.showMessage("You Escaped!");
             ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
-            ui.finalScore = ui.calculateScore();
-            ui.addScoreToRanking(playerName, ui.finalScore, ui.playTime);
+            ui.finalScore = ScoreCalculator.calculateScore(this);
+            ui.rankingManager.add(playerName, ui.finalScore, ui.playTime);
             ui.gameFinished = true;
             return;
         }
