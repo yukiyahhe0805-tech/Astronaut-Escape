@@ -6,12 +6,22 @@ import java.io.IOException;
 import java.util.Random;
 import javax.imageio.ImageIO;
 
+
 /**
  * Represents an alien enemy in the game.
  * The alien moves randomly around the map and occasionally chases the player.
  * Contact with the alien results in game over for the player.
  */
 public class MON_Alien extends Entity {
+
+    private static final int SOLID_AREA_OFFSET_X = 8;
+    private static final int SOLID_AREA_OFFSET_Y = 16;
+    private static final int SOLID_AREA_SIZE = 48;
+    private static final int SAFE_SPAWN_ATTEMPT_LIMIT = 500;
+    private static final int MIN_SPAWN_MARGIN = 2;
+    private static final int MAX_MOVE_LIMIT_BASE = 60;
+    private static final int CHASE_PROBABILITY = 99;
+    private static final double SPRITE_SCALE_FACTOR = 1.8;
 
     private int moveCounter = 0;
     private int moveLimit;
@@ -42,10 +52,10 @@ public class MON_Alien extends Entity {
 
     private void initializeSolidArea() {
         solidArea = new Rectangle();
-        solidArea.x = 8;
-        solidArea.y = 16;
-        solidArea.width = 48;
-        solidArea.height = 48;
+        solidArea.x = SOLID_AREA_OFFSET_X;
+        solidArea.y = SOLID_AREA_OFFSET_Y;
+        solidArea.width = SOLID_AREA_SIZE;
+        solidArea.height = SOLID_AREA_SIZE;
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
     }
@@ -63,11 +73,10 @@ public class MON_Alien extends Entity {
         boolean safeSpot = false;
         int attempts = 0;
 
-        while (!safeSpot && attempts < 500) {
+        while (!safeSpot && attempts < SAFE_SPAWN_ATTEMPT_LIMIT) {
             attempts++;
-
-            int col = rand.nextInt(board.maxWorldCol - 4) + 2;
-            int row = rand.nextInt(board.maxWorldRow - 4) + 2;
+            int col = rand.nextInt(board.maxWorldCol - (MIN_SPAWN_MARGIN * 2)) + MIN_SPAWN_MARGIN;
+            int row = rand.nextInt(board.maxWorldRow - (MIN_SPAWN_MARGIN * 2)) + MIN_SPAWN_MARGIN;
 
             if (isValidSpawn(col, row)) {
                 worldX = col * board.tileSize;
@@ -143,8 +152,8 @@ public class MON_Alien extends Entity {
 
         if (moveCounter >= moveLimit) {
             moveCounter = 0;
-            moveLimit = 60 + rand.nextInt(60);
-            if (rand.nextInt(100) < 99) {
+            moveLimit = MAX_MOVE_LIMIT_BASE + rand.nextInt(MAX_MOVE_LIMIT_BASE);
+            if (rand.nextInt(100) < CHASE_PROBABILITY) {
                 int dx = board.player.worldX - worldX;
                 int dy = board.player.worldY - worldY;
                 if (Math.abs(dx) > Math.abs(dy)) {
@@ -185,7 +194,7 @@ public class MON_Alien extends Entity {
         int screenX = worldX - board.player.worldX + board.player.screenX;
         int screenY = worldY - board.player.worldY + board.player.screenY;
 
-        g2.drawImage(image, screenX, screenY, (int)(board.tileSize * 1.8), (int)(board.tileSize * 1.8), null);
+        g2.drawImage(image, screenX, screenY,(int)(board.tileSize * SPRITE_SCALE_FACTOR),(int)(board.tileSize * SPRITE_SCALE_FACTOR),null);
     }
 
     public void checkCollision() {
