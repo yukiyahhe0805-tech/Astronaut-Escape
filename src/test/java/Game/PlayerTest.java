@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import Game.Interfaces.UI;
 import Game.Objects.OBJ_Wrench;
 import Game.Objects.SuperObject;
+import Game.Tools.Timer;
 
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;

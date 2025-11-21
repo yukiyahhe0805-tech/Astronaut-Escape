@@ -5,6 +5,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import Game.Interfaces.UI;
+import Game.Tools.Timer;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;

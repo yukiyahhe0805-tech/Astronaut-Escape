@@ -15,7 +15,7 @@ import Game.Board;
 import Game.Objects.OBJ_Heart;
 import Game.Objects.OBJ_Key;
 import Game.Objects.SuperObject;
-import Game.ScoreCalculator;
+import Game.Tools.ScoreCalculator;
 
 /**
  * Handles all user interface rendering, including HUD, title screen,

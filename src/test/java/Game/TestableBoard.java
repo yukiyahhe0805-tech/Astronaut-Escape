@@ -3,6 +3,8 @@ package Game;
 import java.awt.Dimension;
 
 import Game.Interfaces.UI;
+import Game.MapManagement.ResourceSetter;
+import Game.MapManagement.TileManager;
 
 import java.awt.Color;
 

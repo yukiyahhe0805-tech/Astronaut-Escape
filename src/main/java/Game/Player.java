@@ -8,6 +8,8 @@ import java.io.InputStream;
 
 import javax.imageio.ImageIO;
 
+import Game.Tools.UtilityTool;
+
 /**
  * Represents the player character controlled by keyboard input.
  * Handles player movement, gravity switching, collisions, and object interactions.

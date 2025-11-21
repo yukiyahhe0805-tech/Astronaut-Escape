@@ -1,4 +1,6 @@
-package Game;
+package Game.Tools;
+
+import Game.Board;
 
 /**
  * Calculates the score based on time, key, and wrench
@@ -18,7 +20,7 @@ public final class ScoreCalculator {
         int timeScore = Math.max(0, (int)(board.timer.getTimeLeft() * 10));
         int keyScore = board.player.hasKeys * 50;
         int wrenchScore = board.player.hasWrenches * 100;
-        
+
         return timeScore + keyScore + wrenchScore;
     }
 }

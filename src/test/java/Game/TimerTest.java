@@ -1,6 +1,9 @@
 package Game;
 
 import org.junit.jupiter.api.Test;
+
+import Game.Tools.Timer;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TimerTest {

@@ -2,8 +2,6 @@ package Game.Interfaces;
 
 import java.util.*;
 
-import Game.ScoreEntry;
-
 public class RankingManager {
 
     private static final int MAX_RANK = 5;

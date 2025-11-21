@@ -8,6 +8,7 @@ import Game.Objects.OBJ_Key;
 import Game.Objects.OBJ_WireTrap;
 import Game.Objects.OBJ_Wrench;
 import Game.Objects.SuperObject;
+import Game.Tools.Timer;
 
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;

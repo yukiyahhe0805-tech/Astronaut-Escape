@@ -1,4 +1,4 @@
-package Game;
+package Game.Interfaces;
 
 public class ScoreEntry {
 

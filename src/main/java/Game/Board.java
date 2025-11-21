@@ -3,9 +3,13 @@ package Game;
 import javax.swing.JPanel;
 
 import Game.Interfaces.UI;
+import Game.MapManagement.ResourceSetter;
+import Game.MapManagement.TileManager;
 import Game.Objects.OBJ_WireTrap;
 import Game.Objects.OBJ_Wrench;
 import Game.Objects.SuperObject;
+import Game.Tools.ScoreCalculator;
+import Game.Tools.Timer;
 
 import java.awt.Dimension;
 import java.awt.Graphics;

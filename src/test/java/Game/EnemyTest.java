@@ -3,6 +3,8 @@ package Game;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import Game.MapManagement.TileManager;
+
 import java.awt.*;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;

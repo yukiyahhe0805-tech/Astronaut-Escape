@@ -1,7 +1,11 @@
-package Game;
+package Game.MapManagement;
 
 import java.io.IOException;
 import javax.imageio.ImageIO;
+
+import Game.Board;
+import Game.Tools.UtilityTool;
+
 import java.awt.Graphics2D;
 import java.io.InputStream;
 import java.io.InputStreamReader;
