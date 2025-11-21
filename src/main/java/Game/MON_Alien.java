@@ -155,7 +155,7 @@ public class MON_Alien extends Entity {
         int dx = board.player.worldX - worldX;
         int dy = board.player.worldY - worldY;
 
-        if (Math.abs(dx) > Math.abs(dy)) {
+        if (Math.abs(dx) >= Math.abs(dy)) {
             direction = (dx > 0) ? "right" : "left";
         } else {
             direction = (dy > 0) ? "down" : "up";
