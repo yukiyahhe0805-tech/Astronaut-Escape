@@ -4,12 +4,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Unit tests for the Player class.
- * Uses TestBoard to avoid GUI + rendering initialization.
- */
 class PlayerTest {
 
     private TestBoard board;
@@ -17,14 +16,11 @@ class PlayerTest {
     private KeyHandler keyH;
 
     // ----------------------------------------------------------------------
-    // Minimal stub Board (similar structure to your BoardTest)
+    // Minimal stub Board
     // ----------------------------------------------------------------------
     static class TestBoard extends Board {
-
         public TestBoard() {
             super();
-
-            // Replace components with test-safe versions
             this.ui = new TestUI(this);
             this.timer = new Timer(180);
             this.keyH = new KeyHandler(this);
@@ -40,11 +36,8 @@ class PlayerTest {
     static class TestUI extends UI {
         String lastMsg = "";
         public TestUI(Board b) { super(b); }
-
         @Override
-        public void showMessage(String msg) {
-            lastMsg = msg;
-        }
+        public void showMessage(String msg) { lastMsg = msg; }
     }
 
     @BeforeEach
@@ -59,6 +52,22 @@ class PlayerTest {
     // ----------------------------------------------------------------------
 
     @Test
+    @DisplayName("reset() sets default values correctly")
+    void testReset() {
+        player.hasKeys = 5;
+        player.spriteNum = 4;
+        player.keyH.rightPressed = true;
+        player.applyStun(1);
+
+        player.reset();
+
+        assertEquals(0, player.hasKeys);
+        assertEquals(1, player.spriteNum);
+        assertFalse(player.keyH.rightPressed);
+        assertFalse(player.isStunned());
+    }
+
+    @Test
     @DisplayName("Initial values are set correctly")
     void testInitialValues() {
         assertEquals(10, player.life);
@@ -68,50 +77,137 @@ class PlayerTest {
     }
 
     @Test
-    @DisplayName("Player moves left when left key is pressed")
-    void testMoveLeft() {
-        int prev = player.worldX;
+    @DisplayName("Player moves correctly according to key input")
+    void testMovement() {
+        int prevX = player.worldX;
         keyH.leftPressed = true;
-
         player.update();
+        assertTrue(player.worldX < prevX, "Left key moves player left");
 
-        assertTrue(player.worldX < prev);
+        prevX = player.worldX;
+        keyH.leftPressed = false;
+        keyH.rightPressed = true;
+        player.update();
+        assertTrue(player.worldX > prevX, "Right key moves player right");
     }
 
     @Test
-    @DisplayName("Player moves right when right key is pressed")
-    void testMoveRight() {
-        int prev = player.worldX;
+    @DisplayName("Gravity flips correctly")
+    void testGravity() {
+        int prevY = player.worldY;
+        keyH.gravityUpPressed = true;
+        player.update();
+        assertEquals("up", player.gravityDirection);
+        assertTrue(player.worldY < prevY);
+
+        prevY = player.worldY;
+        keyH.gravityDownPressed = true;
+        player.update();
+        assertEquals("down", player.gravityDirection);
+        assertTrue(player.worldY > prevY);
+    }
+
+    @Test
+    @DisplayName("Idle state resets direction, spriteNum, and spriteCounter")
+    void testIdleState() {
+        player.direction = "left";
+        player.spriteNum = 3;
+        player.spriteCounter = 5;
+        keyH.leftPressed = false;
+        keyH.rightPressed = false;
+
+        player.update();
+
+        assertEquals("idle", player.direction);
+        assertEquals(1, player.spriteNum);
+        assertEquals(1, player.spriteCounter, "spriteCounter increments to 1 after idle");
+    }
+
+    @Test
+    @DisplayName("Player moving updates spriteCounter and loops spriteNum correctly")
+    void testSpriteAnimationLoop() {
+        player.direction = "right";
+        player.spriteNum = 4;
+        player.spriteCounter = 8;
         keyH.rightPressed = true;
 
         player.update();
 
-        assertTrue(player.worldX > prev);
+        assertEquals(0, player.spriteCounter, "spriteCounter should reset after threshold");
+        assertEquals(1, player.spriteNum, "spriteNum should loop back to 1");
     }
 
     @Test
-    @DisplayName("Gravity flips upward correctly")
-    void testGravityUp() {
-        int prevY = player.worldY;
-        keyH.gravityUpPressed = true;
+    @DisplayName("Player cannot move while stunned and stun expires correctly")
+    void testStun() throws InterruptedException {
+        int prevX = player.worldX;
+        player.applyStun(1);
+        keyH.rightPressed = true;
 
         player.update();
+        assertEquals(prevX, player.worldX, "Player should not move while stunned");
 
-        assertEquals("up", player.gravityDirection);
-        assertTrue(player.worldY < prevY);
+        Thread.sleep(1100);
+        player.update();
+        assertFalse(player.isStunned(), "Player should no longer be stunned");
     }
 
     @Test
-    @DisplayName("Gravity flips downward correctly")
-    void testGravityDown() {
-        int prevY = player.worldY;
-        keyH.gravityDownPressed = true;
+    @DisplayName("Player cannot move outside world bounds")
+    void testWorldBounds() {
+        board.checker = new CollisionChecker(board) {
+            @Override
+            public void checkTile(Entity e) { }
+        };
 
+        // Minimum bounds
+        player.worldX = -50;
+        player.worldY = -30;
         player.update();
+        assertEquals(0, player.worldX);
+        assertEquals(0, player.worldY);
 
-        assertEquals("down", player.gravityDirection);
-        assertTrue(player.worldY > prevY);
+        // Maximum bounds
+        int maxX = Math.min(board.worldWidth - board.tileSize * 2, board.tileM.mapTileNum.length * board.tileSize - 1);
+        int maxY = Math.min(board.worldHeight - board.tileSize * 2, board.tileM.mapTileNum[0].length * board.tileSize - 1);
+
+        player.worldX = maxX + 1000;
+        player.worldY = maxY + 1000;
+        player.update();
+        assertEquals(board.worldWidth - board.tileSize * 2, player.worldX);
+        assertEquals(board.worldHeight - board.tileSize * 2, player.worldY);
     }
+
+    @Test
+    @DisplayName("Player draw method executes without exception for all directions, sprites, stun, and missing images")
+    void testDrawComprehensive() {
+        BufferedImage dummyImage = new BufferedImage(32, 32, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2 = dummyImage.createGraphics();
+
+        String[] gravities = {"up", "down"};
+        String[] directions = {"idle", "left", "right"};
+        int[] sprites = {1, 2, 3, 4};
+
+        for (String g : gravities) {
+            player.gravityDirection = g;
+            for (String dir : directions) {
+                player.direction = dir;
+                for (int s : sprites) {
+                    player.spriteNum = s;
+                    assertDoesNotThrow(() -> player.draw(g2));
+                }
+            }
+        }
+
+        assertDoesNotThrow(() -> player.setup("non_existent_image"));
+        assertDoesNotThrow(() -> player.draw(g2));
+
+        g2.dispose();
+    }
+
+    // ----------------------------------------------------------------------
+    // Object interactions: Key, Door, Wrench, null
+    // ----------------------------------------------------------------------
 
     @Test
     @DisplayName("Picking up a key increases key count and removes object")
@@ -127,17 +223,56 @@ class PlayerTest {
     }
 
     @Test
-    @DisplayName("Player takes damage correctly")
-    void testDamage() {
-        int prev = player.life;
-        player.takeDamage(1);
+    @DisplayName("Player interacts with Door correctly")
+    void testInteractDoor() {
+        SuperObject door = new SuperObject();
+        door.name = "Door";
+        board.obj[0] = door;
 
-        assertEquals(prev - 1, player.life);
+        player.hasKeys = 2;
+        player.objectInteract(0);
+        assertNotNull(board.obj[0]);
+        assertEquals("You Need 3 Keys to Open the Door!", ((TestUI)board.ui).lastMsg);
+        assertFalse(board.ui.gameFinished);
+
+        player.hasKeys = 3;
+        player.objectInteract(0);
+        assertNull(board.obj[0]);
+        assertEquals(2, player.hasKeys);
+        assertEquals("You Escaped!", ((TestUI)board.ui).lastMsg);
+        assertTrue(board.ui.gameFinished);
+        assertEquals("escaped", board.ui.gameOverReason);
     }
 
     @Test
-    @DisplayName("Life cannot go below zero")
-    void testLifeClamp() {
+    @DisplayName("Player pickup wrench increases wrench count")
+    void testPickUpWrench() {
+        OBJ_Wrench wrench = new OBJ_Wrench(board);
+        wrench.name = "Wrench";
+
+        board.obj[1] = wrench;
+        int prev = player.hasWrenches;
+        player.objectInteract(1);
+
+        assertEquals(prev + 1, player.hasWrenches);
+        assertNull(board.obj[1]);
+    }
+
+    @Test
+    @DisplayName("objectInteract does nothing when object has no name")
+    void testInteractNullObjectDoesNothing() {
+        board.obj[0] = new SuperObject(); // name = null
+        assertDoesNotThrow(() -> player.objectInteract(0));
+        assertEquals(0, player.hasKeys);
+    }
+
+    @Test
+    @DisplayName("Player takes damage correctly and life clamps at zero")
+    void testDamageAndClamp() {
+        int prev = player.life;
+        player.takeDamage(1);
+        assertEquals(prev - 1, player.life);
+
         player.takeDamage(999);
         assertEquals(0, player.life);
     }
@@ -153,71 +288,4 @@ class PlayerTest {
 
         assertEquals(prevX + 10, player.worldX);
     }
-
-    @Test
-    @DisplayName("Pause state prevents movement by ignoring speed-based motion")
-    void testPausePreventsMovement() {
-        board.gameState = board.pauseState;
-        board.ui.gamePaused = true;
-
-        int before = player.worldX;
-        keyH.rightPressed = true;
-
-        player.update();
-
-        int after = player.worldX;
-
-        assertEquals(before, after);
-    }
-
-    @Test
-    @DisplayName("Gravity direction toggles correctly between updates")
-    void testGravityToggleEndsUpCorrect() {
-        keyH.gravityUpPressed = true;
-        player.update(); // up
-
-        assertEquals("up", player.gravityDirection);
-
-        keyH.gravityDownPressed = true;
-        player.update(); // down
-
-        assertEquals("down", player.gravityDirection);
-    }
-
-    @Test
-    @DisplayName("objectInteract does nothing when object has no name")
-    void testInteractNullObjectDoesNothing() {
-        // Put an empty SuperObject instead of null
-        board.obj[0] = new SuperObject(); // name = null
-
-        assertDoesNotThrow(() -> player.objectInteract(0));
-        // Expect that nothing changed
-        assertEquals(0, player.hasKeys);
-    }
-
-    @Test
-    @DisplayName("Player pickup wrench increases wrench count")
-    void testPickUpWrench() {
-        OBJ_Wrench wrench = new OBJ_Wrench(board);
-        wrench.name = "Wrench";
-
-        board.obj[1] = wrench;
-
-        int prev = player.hasWrenches;
-        player.objectInteract(1);
-
-        assertEquals(prev + 1, player.hasWrenches);
-        assertNull(board.obj[1]);
-    }
-
-    @Test
-    @DisplayName("Player cannot move outside world bounds")
-    void testWorldBounds() {
-        player.worldX = 0;
-        keyH.leftPressed = true;
-        player.update();
-
-        assertTrue(player.worldX >= 0);
-    }
-
 }

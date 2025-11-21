@@ -4,6 +4,8 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.io.InputStream;
+
 import javax.imageio.ImageIO;
 
 /**
@@ -106,8 +108,13 @@ public class Player extends Entity {
         UtilityTool uTool = new UtilityTool();
         BufferedImage image = null;
         try {
-            image = ImageIO.read(getClass().getResourceAsStream("/player/" + imageName + ".png"));
-            image = uTool.scaleImage(image, board.tileSize * 2, board.tileSize * 2);
+            InputStream is = getClass().getResourceAsStream("/player/" + imageName + ".png");
+            if (is != null) {
+                image = ImageIO.read(is);
+                image = uTool.scaleImage(image, board.tileSize * 2, board.tileSize * 2);
+            } else {
+                throw new IOException("Image not found: " + imageName);
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
