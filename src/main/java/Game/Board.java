@@ -115,53 +115,62 @@ public class Board extends JPanel implements Runnable {
 
     public void update() {
 
+        if (!isGameUpdatable()) {
+            return;
+        }
+
+        updateTimerLogic();
+        if (ui.gameFinished) return;
+
+        updatePlayer();
+        checkWireTraps();
+        updateWrenches();
+        handleWrenchSpawning();
+
+        updateAliens();
+        checkWinCondition();
+    }
+
+    private boolean isGameUpdatable() {
         if (gameState == titleState) {
             playerName = null;
             nameEntered = false;
+            return false;
         }
-        if (gameState == enterNameState) {
-            return;
-        }
-        if (gameState == pauseState) {
-            return;
+        if (gameState == enterNameState || gameState == pauseState) {
+            return false;
         }
         if (gameState != playState) {
-            return;
+            return false;
         }
-
-        // skip if finished
         if (gameState == finishedState || ui.gameFinished) {
-            return;
+            return false;
         }
+        return true;
+    }
 
-        // update timer first
+    private void updateTimerLogic() {
         timer.update();
         if (timer.isFinished()) {
             ui.gameOverReason = "timeout";
-            //ui.showMessage("Time's up!");
-            ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
-            // ui.finalScore = ui.calculateScore();
+            ui.playTime = START_SECONDS - timer.getTimeLeft();
             ui.gameFinished = true;
-            return;
         }
+    }
 
-        // player update
+    private void updatePlayer() {
         player.update();
+    }
 
-        // check wire traps
-        checkWireTraps();
-
-        // update wrenches
-        updateWrenches();
-
-        // spawn new wrenches
+    private void handleWrenchSpawning() {
         wrenchSpawnTimer++;
         if (wrenchSpawnTimer >= wrenchSpawnInterval) {
             spawnRandomWrench();
             wrenchSpawnTimer = 0;
         }
+    }
 
-        // update alien
+    private void updateAliens() {
         if (aliens != null) {
             for (MON_Alien a : aliens) {
                 if (a != null) {
@@ -169,25 +178,28 @@ public class Board extends JPanel implements Runnable {
                 }
             }
         }
+    }
 
-        // Win condition: all doors gone
+    private void checkWinCondition() {
         boolean doorExists = false;
-        for (int i = 0; i < obj.length; i++) {
-            if (obj[i] != null && "Door".equals(obj[i].name)) {
+
+        for (SuperObject o : obj) {
+            if (o != null && "Door".equals(o.name)) {
                 doorExists = true;
                 break;
             }
         }
+
         if (!doorExists) {
             ui.gameOverReason = "escaped";
-            //ui.showMessage("You Escaped!");
-            ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
+            ui.playTime = START_SECONDS - timer.getTimeLeft();
             ui.finalScore = ui.calculateScore();
             ui.addScoreToRanking(playerName, ui.finalScore, ui.playTime);
             ui.gameFinished = true;
-            return;
         }
     }
+
+
 
     private void checkWireTraps() {
         for (int i = 0; i < obj.length; i++) {
