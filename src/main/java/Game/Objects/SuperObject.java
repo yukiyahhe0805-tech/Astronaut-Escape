@@ -1,6 +1,10 @@
-package Game;
+package Game.Objects;
 
 import java.awt.image.BufferedImage;
+
+import Game.Board;
+import Game.UtilityTool;
+
 import java.awt.Rectangle;
 import java.awt.Graphics2D;
 

@@ -11,6 +11,10 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
+import Game.Objects.OBJ_Heart;
+import Game.Objects.OBJ_Key;
+import Game.Objects.SuperObject;
+
 /**
  * Handles all user interface rendering, including HUD, title screen,
  * pause menu, and game-over screens.
@@ -27,6 +31,7 @@ public class UI {
     public boolean messageOn = false;
     public String message = "";
     int messageTime = 0;
+    private StarBackground starBackground;
     public boolean gameFinished = false;
     public boolean gamePaused = false;
     public String gameOverReason = "";
@@ -36,9 +41,6 @@ public class UI {
     public double playTime;
     public int score;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
-
-    private final List<Star> stars = new ArrayList<>();
-    private final int STAR_COUNT = 100;
 
     public static class ScoreEntry {
             String name;
@@ -65,6 +67,7 @@ public class UI {
      */
     public UI (Board board) {
         this.board = board;
+        starBackground = new StarBackground(100, board.screenWidth, board.screenHeight);
 
         arial40 = new Font("Arial", Font.PLAIN, 40);
         arial80B = new Font("Arial", Font.BOLD, 80);
@@ -79,14 +82,6 @@ public class UI {
             loadedFont = new Font("Arial", Font.BOLD, 96);
         }
         titleFont = loadedFont;
-
-        for (int i = 0; i < STAR_COUNT; i++) {
-            int x = (int)(Math.random() * board.screenWidth);
-            int y = (int)(Math.random() * board.screenHeight);
-            double phase = Math.random() * Math.PI * 2;
-            int size = Math.random() < 0.2 ? 3 : 2;
-            stars.add(new Star(x, y, phase, size));
-        }
 
         OBJ_Key key = new OBJ_Key(board);
         keyImage = key.image;
@@ -109,17 +104,7 @@ public class UI {
         messageTime = 0;
     }
 
-    /** Represents an animated background star for the title screen. */
-    private static class Star {
-        int x, y, size;
-        double phase;
-        Star(int x, int y, double phase, int size) {
-            this.x = x;
-            this.y = y;
-            this.phase = phase;
-            this.size = size;
-        }
-    }
+    
 
     /**
      * Calculates the player's current score based on time and collected items.
@@ -210,17 +195,7 @@ public class UI {
 
     /** Draws the animated title screen with menu options. */
     public void drawTitleScreen() {
-        g2.setPaint(new GradientPaint(0, 0, new Color(10, 10, 30),
-                0, board.screenHeight, Color.BLACK));
-        g2.fillRect(0, 0, board.screenWidth, board.screenHeight);
-
-        double time = System.currentTimeMillis() / 1000.0;
-        for (Star s : stars) {
-            double v = Math.sin(time * 6 + s.phase) * 0.5 + 0.5;
-            int brightness = (int)(80 + 175 * v);
-            g2.setColor(new Color(brightness, brightness, brightness));
-            g2.fillRect(s.x, s.y, s.size, s.size);
-        }
+        starBackground.draw(g2);
 
         g2.setFont(titleFont.deriveFont(Font.BOLD, 110F));
         String text = "SPACESCAPE";
@@ -279,17 +254,7 @@ public class UI {
     }
 
     public void drawEnterNameScreen() {
-        g2.setPaint(new GradientPaint(0, 0, new Color(10, 10, 30),
-                0, board.screenHeight, Color.BLACK));
-        g2.fillRect(0, 0, board.screenWidth, board.screenHeight);
-
-        double time = System.currentTimeMillis() / 1000.0;
-        for (Star s : stars) {
-            double v = Math.sin(time * 6 + s.phase) * 0.5 + 0.5;
-            int brightness = (int)(80 + 175 * v);
-            g2.setColor(new Color(brightness, brightness, brightness));
-            g2.fillRect(s.x, s.y, s.size, s.size);
-        }
+        starBackground.draw(g2);
 
         g2.setFont(titleFont.deriveFont(Font.BOLD, 90F));
         String prompt = "Enter Your Name";
@@ -310,17 +275,7 @@ public class UI {
     }
 
     public void drawRankingScreen() {
-        g2.setPaint(new GradientPaint(0, 0, new Color(10, 10, 30),
-                0, board.screenHeight, Color.BLACK));
-        g2.fillRect(0, 0, board.screenWidth, board.screenHeight);
-
-        double time = System.currentTimeMillis() / 1000.0;
-        for (Star s : stars) {
-            double v = Math.sin(time * 6 + s.phase) * 0.5 + 0.5;
-            int brightness = (int)(80 + 175 * v);
-            g2.setColor(new Color(brightness, brightness, brightness));
-            g2.fillRect(s.x, s.y, s.size, s.size);
-        }
+        starBackground.draw(g2);
 
         g2.setColor(Color.WHITE);
         g2.setFont(titleFont.deriveFont(Font.BOLD, 110F));

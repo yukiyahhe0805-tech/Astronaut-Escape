@@ -1,6 +1,9 @@
-package Game;
+package Game.Objects;
 
 import javax.imageio.ImageIO;
+
+import Game.Board;
+
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.io.IOException;

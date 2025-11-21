@@ -1,5 +1,9 @@
 package Game;
 
+import Game.Objects.OBJ_Door;
+import Game.Objects.OBJ_Key;
+import Game.Objects.OBJ_WireTrap;
+
 //import java.util.Random;
 
 /**

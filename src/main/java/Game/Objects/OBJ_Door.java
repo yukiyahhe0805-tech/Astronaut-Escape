@@ -1,7 +1,9 @@
-package Game;
+package Game.Objects;
 
 import java.io.IOException;
 import javax.imageio.ImageIO;
+
+import Game.Board;
 
 /**
  * Represents the exit door that the player must reach to escape.

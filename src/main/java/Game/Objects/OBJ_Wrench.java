@@ -1,7 +1,9 @@
-package Game;
+package Game.Objects;
 
 import java.io.IOException;
 import javax.imageio.ImageIO;
+
+import Game.Board;
 
 /**
  * Represents a wrench power-up that adds time to the countdown timer.
