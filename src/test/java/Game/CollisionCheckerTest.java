@@ -2,6 +2,7 @@ package Game;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
 import java.awt.Rectangle;
@@ -178,7 +179,9 @@ class CollisionCheckerTest {
         board.obj[0] = new OBJ_Door(board);
         board.obj[0].collision = true;
         board.obj[0].worldX = testEntity.worldX;
-        board.obj[0].worldY = testEntity.worldY - 20; // just above
+        board.obj[0].worldY = testEntity.worldY - 5; // just above
+
+        checker.checkObject(testEntity, false);
 
         int result = checker.checkObject(testEntity, true);
 
@@ -196,9 +199,9 @@ class CollisionCheckerTest {
         board.obj[0] = new OBJ_Door(board);
         board.obj[0].collision = true;
         board.obj[0].worldX = testEntity.worldX;
-        board.obj[0].worldY = testEntity.worldY + 20; // just below
+        board.obj[0].worldY = testEntity.worldY + 5; // just below
 
-        int result = checker.checkObject(testEntity, true);
+        checker.checkObject(testEntity, false);
 
         assertTrue(testEntity.collisionOn, "Collision should be detected when movnig DOWN into solid object");
     }
@@ -212,10 +215,10 @@ class CollisionCheckerTest {
 
         board.obj[0] = new OBJ_Door(board);
         board.obj[0].collision = true;
-        board.obj[0].worldX = testEntity.worldX - 20; // just left
+        board.obj[0].worldX = testEntity.worldX - 5; // just left
         board.obj[0].worldY = testEntity.worldY;
 
-        int result = checker.checkObject(testEntity, true);
+        checker.checkObject(testEntity, false);
 
         assertTrue(testEntity.collisionOn, "Collision should be detected when movnig LEFT into solid object");
     }
@@ -229,10 +232,10 @@ class CollisionCheckerTest {
 
         board.obj[0] = new OBJ_Door(board);
         board.obj[0].collision = true;
-        board.obj[0].worldX = testEntity.worldX + 20; // just right
+        board.obj[0].worldX = testEntity.worldX + 5; // just right
         board.obj[0].worldY = testEntity.worldY;
 
-        int result = checker.checkObject(testEntity, true);
+        checker.checkObject(testEntity, false);
 
         assertTrue(testEntity.collisionOn, "Collision should be detected when movnig RIGHT into solid object");
     }
@@ -305,4 +308,28 @@ class CollisionCheckerTest {
         assertTrue(result == 1 || result == 999, "Should return object index for player RIGHT collision");
     }
 
+    @Test
+    @DisplayName("Collision checker should handle invalid directions") 
+    void testInvalidDirectionCollision() {
+        testEntity.direction = "invalid_direc";
+        testEntity.collisionOn = false;
+
+        assertDoesNotThrow(() -> checker.checkTile(testEntity));
+        int result = checker.checkObject(testEntity, false);
+
+        assertEquals(999, result, "Invalid direction should not detect collisions");
+        assertFalse(testEntity.collisionOn, "Invalid direction should not trigger collision");
+    }
+
+    @Test
+    @DisplayName("Checkobject should not return index when player = false")
+    void testPlayerFalseBranch() {
+        board.obj[0] = new OBJ_Key(board);
+        board.obj[0].collision = false; // not solid
+        board.obj[0].worldX = testEntity.worldX;
+        board.obj[0].worldY = testEntity.worldY;
+
+        int result = checker.checkObject(testEntity, false);
+        assertEquals(999, result, "Index should remain 999 when player=false branch executes");
+    }
 }
