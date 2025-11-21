@@ -11,6 +11,10 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
+import Game.Objects.OBJ_Heart;
+import Game.Objects.OBJ_Key;
+import Game.Objects.SuperObject;
+
 /**
  * Handles all user interface rendering, including HUD, title screen,
  * pause menu, and game-over screens.

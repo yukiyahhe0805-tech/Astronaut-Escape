@@ -1,6 +1,11 @@
 package Game;
 
 import javax.swing.JPanel;
+
+import Game.Objects.OBJ_WireTrap;
+import Game.Objects.OBJ_Wrench;
+import Game.Objects.SuperObject;
+
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;

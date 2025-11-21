@@ -2,6 +2,12 @@ package Game;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import Game.Objects.OBJ_Door;
+import Game.Objects.OBJ_Key;
+import Game.Objects.OBJ_Wrench;
+import Game.Objects.SuperObject;
+
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
 
