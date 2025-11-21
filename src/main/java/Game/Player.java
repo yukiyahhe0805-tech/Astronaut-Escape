@@ -223,6 +223,9 @@ public class Player extends Entity {
 
     public void takeDamage(int dmg) {
         life -= dmg;
+        // ADDED - TESTING
+        // need score decrease
+
         if (life < 0) life = 0;
         
         if (life <= 0) {

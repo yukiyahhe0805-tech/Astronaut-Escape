@@ -15,7 +15,6 @@ import Game.Board;
 import Game.Objects.OBJ_Heart;
 import Game.Objects.OBJ_Key;
 import Game.Objects.SuperObject;
-import Game.RankingManager;
 import Game.ScoreCalculator;
 
 /**
