@@ -78,7 +78,7 @@ public class KeyHandler implements KeyListener{
         // GAME OVER MENU
         else if (board.gameState == board.finishedState || board.ui.gameFinished) {
             // ADDED TO FIX WRAPPING
-            int maxIndex = 1; // last menu option index
+            int maxIndex = 2; // last menu option index
             if (code == KeyEvent.VK_UP) {
                 board.ui.commandNum--;
                 if (board.ui.commandNum < 0) board.ui.commandNum = maxIndex;
