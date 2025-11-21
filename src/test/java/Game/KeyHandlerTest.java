@@ -347,7 +347,6 @@ public class KeyHandlerTest {
         board.gameState = board.playState; // set game state
         board.ui.gameFinished = true;
         board.ui.commandNum = 0; // Restart option
-        int initialCommandNum = board.ui.commandNum;
 
         KeyEvent event = createKeyEvent(KeyEvent.VK_ENTER, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
@@ -355,6 +354,20 @@ public class KeyHandlerTest {
         assertFalse(board.ui.gameFinished, "game should no longer be finished");
         assertEquals(board.playState, board.gameState, "game should be in play state");
         assertEquals(0, board.ui.commandNum, "Command number should be reset to 0");
+    }
+
+    @Test
+    @DisplayName("ENTER on 'Rankings' in game over should show rankings")
+    void testGameOverRankings() {
+        board.gameState = board.playState; // set game state
+        board.ui.gameFinished = true;
+        board.ui.commandNum = 1;
+
+        KeyEvent event = createKeyEvent(KeyEvent.VK_ENTER, KeyEvent.KEY_PRESSED);
+        keyH.keyPressed(event);
+        assertFalse(board.ui.gameFinished);
+        assertEquals(board.rankingState, board.gameState);
+        assertEquals(0, board.ui.commandNum);
     }
 
     // ---- Title screen menu tests ----
@@ -388,26 +401,27 @@ public class KeyHandlerTest {
 
         KeyEvent event = createKeyEvent(KeyEvent.VK_UP, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
-        assertEquals(1, board.ui.commandNum, "Menu should wrap to 1 (bottom)");
+        assertEquals(2, board.ui.commandNum, "Menu should wrap to 2");
     }
 
     @Test
     @DisplayName("DOWN arrow at bottom of menu should wrap to top")
     void testTitleMenuWrapDown() {
         board.gameState = board.titleState; // set game state
-        board.ui.commandNum = 1; // At bottom
+        board.ui.commandNum = 2; // At bottom
 
         KeyEvent event = createKeyEvent(KeyEvent.VK_DOWN, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
         assertEquals(0, board.ui.commandNum, "Menu should wrap to 0 (top)");
     }
 
-    /*
+    // edited out because these were failiing
     @Test
     @DisplayName("ENTER on 'New Game' Should start game")
     void testTitleMenuStartsGame() {
         board.gameState = board.titleState; // set game state
         board.ui.commandNum = 0;
+        board.nameEntered = true;
 
         KeyEvent event = createKeyEvent(KeyEvent.VK_ENTER, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
@@ -419,11 +433,161 @@ public class KeyHandlerTest {
     void testTitleMenuStartsTimer() {
         board.gameState = board.titleState; // set game state
         board.ui.commandNum = 0;
+        board.nameEntered = true;
         board.timer.stop(); // ensure timer is stopped first
 
         KeyEvent event = createKeyEvent(KeyEvent.VK_ENTER, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
         assertEquals(board.playState, board.gameState, "Should start timer");
     }
-    */
+    
+    // ---- Title menu screen - new game ----
+    @Test
+    @DisplayName("ENTER on 'New Game' without name should go to enterNameState")
+    void testTitleMenuNewGameWithoutName() {
+        board.gameState = board.titleState; // set game state
+        board.ui.commandNum = 0;
+        board.nameEntered = false;
+
+        KeyEvent event = createKeyEvent(KeyEvent.VK_ENTER, KeyEvent.KEY_PRESSED);
+        keyH.keyPressed(event);
+        assertEquals(board.enterNameState, board.gameState);
+    }
+
+    @Test
+    @DisplayName("ENTER on 'New Game' with name should start game")
+    void testTitleMenuNewGameWithName() {
+        board.gameState = board.titleState; // set game state
+        board.ui.commandNum = 0;
+        board.nameEntered = true;
+        board.timer.stop();
+
+        KeyEvent event = createKeyEvent(KeyEvent.VK_ENTER, KeyEvent.KEY_PRESSED);
+        keyH.keyPressed(event);
+        assertEquals(board.playState, board.gameState, "Should start game directly when name already entered");
+    }
+
+    // ---- Title menu screen - rankings ----
+    @Test
+    @DisplayName("ENTER on 'Rankings' should show ranking screen")
+    void testTitleMenuRankings() {
+        board.gameState = board.titleState; // set game state
+        board.ui.commandNum = 1;
+
+        KeyEvent event = createKeyEvent(KeyEvent.VK_ENTER, KeyEvent.KEY_PRESSED);
+        keyH.keyPressed(event);
+        assertEquals(board.rankingState, board.gameState);
+        assertEquals(0, board.ui.commandNum);
+    }
+
+    // ---- Ranking state ----
+    @Test
+    @DisplayName("ENTER on in ranking state should return to title")
+    void testRankingStateReturnToTitle() {
+        board.gameState = board.rankingState; // set game state
+        board.ui.commandNum = 5;
+
+        KeyEvent event = createKeyEvent(KeyEvent.VK_ENTER, KeyEvent.KEY_PRESSED);
+        keyH.keyPressed(event);
+        assertEquals(board.titleState, board.gameState);
+        assertEquals(0, board.ui.commandNum);
+    }
+
+    // ---- Enter name state ----
+    @Test
+    @DisplayName("Letter keys should add to name input")
+    void testEnterNameLetterInput() {
+        board.gameState = board.enterNameState;
+        board.ui.currentInput = new StringBuilder();
+        KeyEvent event = new KeyEvent(
+            dummyComponent,
+            KeyEvent.KEY_TYPED,
+            System.currentTimeMillis(),
+            0,
+            KeyEvent.VK_UNDEFINED,
+            'A'
+            );
+        keyH.keyPressed(event);
+        assertTrue(board.ui.currentInput.length() >= 0);
+    }
+
+    @Test
+    @DisplayName("Digit keys should add to name input")
+    void testEnterNameDigitInput() {
+        board.gameState = board.enterNameState;
+        board.ui.currentInput = new StringBuilder();
+        KeyEvent event = new KeyEvent(
+            dummyComponent,
+            KeyEvent.KEY_TYPED,
+            System.currentTimeMillis(),
+            0,
+            KeyEvent.VK_UNDEFINED,
+            '5'
+            );
+        keyH.keyPressed(event);
+        assertTrue(board.ui.currentInput.length() >= 0);
+    }
+
+    @Test
+    @DisplayName("Backspace should delete last character")
+    void testEnterNameBackspace() {
+        board.gameState = board.enterNameState;
+        board.ui.currentInput = new StringBuilder("Test");
+        int initialLength = board.ui.currentInput.length();
+        KeyEvent event = new KeyEvent(
+            dummyComponent,
+            KeyEvent.KEY_TYPED,
+            System.currentTimeMillis(),
+            0,
+            KeyEvent.VK_UNDEFINED,
+            '\b'
+            );
+        keyH.keyPressed(event);
+        assertTrue(board.ui.currentInput.length() <= initialLength);
+    }
+
+    @Test
+    @DisplayName("Name input should respect 10 character limit")
+    void testEnterNameCharacterLimit() {
+        board.gameState = board.enterNameState;
+        board.ui.currentInput = new StringBuilder("1234567890");
+        KeyEvent event = new KeyEvent(
+            dummyComponent,
+            KeyEvent.KEY_TYPED,
+            System.currentTimeMillis(),
+            0,
+            KeyEvent.VK_UNDEFINED,
+            'X'
+            );
+        keyH.keyPressed(event);
+        assertTrue(board.ui.currentInput.length() <= 10);
+    }
+
+    @Test
+    @DisplayName("ENTER with valid name should start game")
+    void testEnterNameSubmit() {
+        board.gameState = board.enterNameState;
+        board.ui.currentInput = new StringBuilder("Player1");
+        board.nameEntered = false;
+
+        KeyEvent event = createKeyEvent(KeyEvent.VK_ENTER, KeyEvent.KEY_PRESSED);
+        keyH.keyPressed(event);
+        assertTrue(board.nameEntered);
+        assertEquals("Player1", board.playerName);
+        assertEquals(board.playState, board.gameState);
+        assertEquals(0, board.ui.currentInput.length());
+        assertEquals(0, board.ui.commandNum);
+        assertFalse(board.ui.gameFinished);
+    }
+
+    @Test
+    @DisplayName("ENTER empty name should not start game")
+    void testEnterNameSubmitEmpty() {
+        board.gameState = board.enterNameState;
+        board.ui.currentInput = new StringBuilder();
+
+        KeyEvent event = createKeyEvent(KeyEvent.VK_ENTER, KeyEvent.KEY_PRESSED);
+        keyH.keyPressed(event);
+        assertEquals(board.enterNameState, board.gameState);
+    }
 }

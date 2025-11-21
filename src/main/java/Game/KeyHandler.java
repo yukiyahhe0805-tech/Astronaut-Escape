@@ -43,7 +43,7 @@ public class KeyHandler implements KeyListener{
 
         // TITLE MENU
         if (board.gameState == board.titleState) {
-            int maxIndex = 1;
+            int maxIndex = 2;
             if (code == KeyEvent.VK_UP) {
                 board.ui.commandNum--;
                 if(board.ui.commandNum < 0) {
@@ -68,7 +68,7 @@ public class KeyHandler implements KeyListener{
                 else if (board.ui.commandNum == 1) {    // Rankings
                     board.gameState = board.rankingState;
                     board.ui.commandNum = 0;
-                  } else if (board.ui.commandNum == 1) {  // Rankings
+                  } else if (board.ui.commandNum == 2) {
                     System.exit(0);
                 }
             }
