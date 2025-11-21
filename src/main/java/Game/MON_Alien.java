@@ -92,27 +92,7 @@ public class MON_Alien extends Entity {
     }
 
     private boolean isValidSpawn(int col, int row) {
-        int tileNum = board.tileM.mapTileNum[col][row];
-        if (board.tileM.tile[tileNum].collision) return false;
-
-        int oldX = worldX;
-        int oldY = worldY;
-
-        worldX = col * board.tileSize;
-        worldY = row * board.tileSize;
-
-        collisionOn = false;
-        board.checker.checkTile(this);
-
-        boolean valid =
-            !collisionOn &&
-            Math.abs(col - board.player.worldX / board.tileSize) > 8 &&
-            Math.abs(row - board.player.worldY / board.tileSize) > 8;
-
-        worldX = oldX;
-        worldY = oldY;
-
-        return valid;
+        return board.tileM.isSafeSpawn(col, row, this);
     }
 
     public void getAlienImages() {
