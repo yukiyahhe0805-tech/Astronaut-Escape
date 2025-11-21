@@ -28,10 +28,19 @@ public class MON_Alien extends Entity {
      */
     public MON_Alien(Board board) {
         super(board);
+        initializeBasicProperties();
+        initializeSolidArea();
+        initializeSprites();
+        findSafeSpawnPosition();
+        initializeMovementParameters();
+    }
+    private void initializeBasicProperties() {
         name = "Alien";
         speed = 2;
         direction = "right";
+    }
 
+    private void initializeSolidArea() {
         solidArea = new Rectangle();
         solidArea.x = 8;
         solidArea.y = 16;
@@ -39,37 +48,62 @@ public class MON_Alien extends Entity {
         solidArea.height = 48;
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
+    }
 
+    private void initializeSprites() {
+        getAlienImages();
+    }
+
+    private void initializeMovementParameters() {
+        moveCounter = 0;
+        moveLimit = 60 + rand.nextInt(60);
+    }
+
+    private void findSafeSpawnPosition() {
         boolean safeSpot = false;
-        int col = 0, row = 0;
         int attempts = 0;
-
 
         while (!safeSpot && attempts < 500) {
             attempts++;
-            col = rand.nextInt(board.maxWorldCol - 4) + 2;
-            row = rand.nextInt(board.maxWorldRow - 4) + 2;
-            int tileNum = board.tileM.mapTileNum[col][row];
-            if (!board.tileM.tile[tileNum].collision) {
+
+            int col = rand.nextInt(board.maxWorldCol - 4) + 2;
+            int row = rand.nextInt(board.maxWorldRow - 4) + 2;
+
+            if (isValidSpawn(col, row)) {
                 worldX = col * board.tileSize;
                 worldY = row * board.tileSize;
-                collisionOn = false;
-                board.checker.checkTile(this);
-                if (!collisionOn &&
-                        Math.abs(col - board.player.worldX / board.tileSize) > 8 &&
-                        Math.abs(row - board.player.worldY / board.tileSize) > 8) {
-                    safeSpot = true;
-                }
+                safeSpot = true;
             }
         }
+
         if (!safeSpot) {
             worldX = 0;
             worldY = 0;
-            return;
         }
+    }
 
-        getAlienImages();
-        moveLimit = 60 + rand.nextInt(60);
+    private boolean isValidSpawn(int col, int row) {
+        int tileNum = board.tileM.mapTileNum[col][row];
+        if (board.tileM.tile[tileNum].collision) return false;
+
+        int oldX = worldX;
+        int oldY = worldY;
+
+        worldX = col * board.tileSize;
+        worldY = row * board.tileSize;
+
+        collisionOn = false;
+        board.checker.checkTile(this);
+
+        boolean valid =
+            !collisionOn &&
+            Math.abs(col - board.player.worldX / board.tileSize) > 8 &&
+            Math.abs(row - board.player.worldY / board.tileSize) > 8;
+
+        worldX = oldX;
+        worldY = oldY;
+
+        return valid;
     }
 
     public void getAlienImages() {
