@@ -58,7 +58,7 @@ public class Player extends Entity {
         direction = "idle";
         gravityDirection = "down";
         maxLife = 10;
-        //life = maxLife;
+        life = maxLife;
     }
 
     /** Resets player status, key counts, and input states. */
@@ -119,6 +119,8 @@ public class Player extends Entity {
      * Also checks collisions, applies gravity, and handles stun behavior.
      */
     public void update() {
+        if (board.ui.gamePaused) return;
+
         if (isStunned) {
             if (System.currentTimeMillis() >= stunEndTime) {
                 isStunned = false;
@@ -211,7 +213,7 @@ public class Player extends Entity {
         life -= dmg;
         if (life < 0) life = 0;
         
-        if (life == 0) {
+        if (life <= 0) {
             board.ui.gameFinished = true;
             board.ui.gameOverReason = "caught";
         }
@@ -219,8 +221,9 @@ public class Player extends Entity {
 
     // Handles interaction between the player and game objects.
     public void objectInteract(int i) {
-        if (i != 999) {
+        if (i != 999 && board.obj[i] != null) {
             String objectName = board.obj[i].name;
+            if (objectName == null) return;
             switch (objectName) {
                 case "Key":
                     hasKeys++;

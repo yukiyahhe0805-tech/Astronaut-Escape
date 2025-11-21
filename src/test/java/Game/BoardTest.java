@@ -176,7 +176,7 @@ class BoardTest {
     @DisplayName("Objects array has correct size")
     void testObjectsArraySize() {
         assertNotNull(board.obj);
-        assertEquals(10, board.obj.length);
+        assertEquals(12, board.obj.length);
     }
 
     @Test

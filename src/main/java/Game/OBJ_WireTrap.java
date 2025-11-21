@@ -66,9 +66,9 @@ public class OBJ_WireTrap extends SuperObject {
         if (playerArea.intersects(trapArea)) {
             lastTriggerTime = currentTime;
             // Apply electrocution effects
-            board.player.applyStun(5); // 5-second stun
+            board.player.applyStun(3); // 3-second stun
             board.timer.subtractTime(20); // Reduce time by 20 seconds
-            board.ui.showMessage("Electrocuted! Stunned for 5 seconds and lost 20 seconds!");
+            board.ui.showMessage("Electrocuted! Stunned for 3 seconds and lost 20 seconds!");
         }
     }
 
