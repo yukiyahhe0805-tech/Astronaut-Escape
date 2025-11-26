@@ -8,13 +8,8 @@ import java.io.InputStream;
 
 import javax.imageio.ImageIO;
 
-<<<<<<< HEAD
 import Game.GameManagement.Board;
 import Game.GameManagement.KeyHandler;
-=======
-import Game.Board;
-import Game.KeyHandler;
->>>>>>> f2261977c0e2ade4a329f4ce7bbd18d03c020e1f
 import Game.Tools.UtilityTool;
 
 /**
@@ -23,8 +18,8 @@ import Game.Tools.UtilityTool;
  */
 public class Player extends Entity {
 
-    Board board;
-    KeyHandler keyH;
+    public Board board;
+    public KeyHandler keyH;
 
     public final int screenX;
     public final int screenY;

@@ -9,7 +9,7 @@ import Game.GameManagement.Board;
  */
 public class CollisionChecker {
 
-    Board board;
+    public Board board;
 
     /**
      * Constructs a new CollisionChecker.

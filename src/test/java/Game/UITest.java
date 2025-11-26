@@ -5,13 +5,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import Game.Entities.Player;
-<<<<<<< HEAD
 import Game.GameManagement.Board;
 import Game.GameManagement.KeyHandler;
-=======
->>>>>>> f2261977c0e2ade4a329f4ce7bbd18d03c020e1f
 import Game.Interfaces.UI;
 import Game.Tools.Timer;
+import Game.Tools.ScoreCalculator;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -78,7 +76,7 @@ class UITest {
         ui.addScoreToRanking("Bob", 150, 12.0);
         ui.addScoreToRanking("Charlie", 100, 8.0); // same score as Alice, faster time should come first
 
-        List<UI.ScoreEntry> scores = ui.getTopScores(); // getter 사용
+        List<ScoreEntry> scores = ui.getTopScores(); // getter 사용
         assertEquals(3, scores.size());
         assertEquals("Bob", scores.get(0).name);
         assertEquals("Charlie", scores.get(1).name);
@@ -98,7 +96,7 @@ class UITest {
         ui.addScoreToRanking("Player5", 60, 25.0);
         ui.addScoreToRanking("Player6", 50, 30.0);
 
-        List<UI.ScoreEntry> top = ui.getTopScores();
+        List<ScoreEntry> top = ui.getTopScores();
         assertEquals(5, top.size());
         assertFalse(top.stream().anyMatch(e -> e.name.equals("Player6")));
     }

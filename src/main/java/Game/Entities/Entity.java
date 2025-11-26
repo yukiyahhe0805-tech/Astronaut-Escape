@@ -1,12 +1,7 @@
 package Game.Entities;
 
 import java.awt.image.BufferedImage;
-
-<<<<<<< HEAD
 import Game.GameManagement.Board;
-=======
-import Game.Board;
->>>>>>> f2261977c0e2ade4a329f4ce7bbd18d03c020e1f
 
 import java.awt.Rectangle;
 

@@ -17,7 +17,7 @@ import java.io.BufferedReader;
  */
 public class TileManager {
 
-    Board board;
+    public Board board;
     public Tile[] tile;
     public int mapTileNum[][];
 

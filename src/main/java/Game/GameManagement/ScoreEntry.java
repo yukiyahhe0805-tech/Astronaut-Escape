@@ -1,4 +1,4 @@
-package Game.Interfaces;
+package Game.GameManagement;
 
 public class ScoreEntry {
 
@@ -11,4 +11,5 @@ public class ScoreEntry {
         this.score = score;
         this.time = time;
     }
+    
 }

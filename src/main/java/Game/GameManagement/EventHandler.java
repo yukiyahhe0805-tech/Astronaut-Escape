@@ -1,9 +1,6 @@
 package Game.GameManagement;
-package Game.Tools;
 
 import java.awt.Rectangle;
-
-import Game.Board;
 
 /**
  * Handles special events that occur at specific locations on the game map.
@@ -11,7 +8,7 @@ import Game.Board;
  */
 public class EventHandler {
 
-    Board board;
+    public Board board;
     Rectangle eventRect;
     int eventRectDefaultX, eventRectDefaultY;
 

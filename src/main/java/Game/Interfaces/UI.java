@@ -1,8 +1,5 @@
 package Game.Interfaces;
 
-//import java.awt.Graphics2D;
-//import java.awt.Color;
-//import java.awt.Font;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -17,7 +14,7 @@ import Game.Objects.OBJ_Key;
 import Game.Objects.SuperObject;
 import Game.Tools.RankingManager;
 import Game.Tools.ScoreCalculator;
-import Game.Interfaces.HUD;
+import Game.GameManagement.ScoreEntry;
 
 /**
  * Handles all user interface rendering, including HUD, title screen,
@@ -25,20 +22,23 @@ import Game.Interfaces.HUD;
  */
 public class UI {
     
-    Board board;
-    Graphics2D g2;
+    public Board board;
+    public Graphics2D g2;
     Font arial40;
     Font arial80B;
-    protected Font titleFont;
+    public Font titleFont;
 
-    // IN HUD
+    private HUD hud;
+
     BufferedImage keyImage;
     BufferedImage Heart_Full, Heart_Half, Heart_Empty;
 
     public boolean messageOn = false;
     public String message = "";
-    int messageTime = 0;
+    public int messageTime = 0;
+
     private StarBackground starBackground;
+
     public boolean gameFinished = false;
     public boolean gamePaused = false;
     public String gameOverReason = "";
@@ -50,17 +50,6 @@ public class UI {
     public int score;
     DecimalFormat dFormat = new DecimalFormat("#0.00");
 
-    public static class ScoreEntry {
-            String name;
-            int score;
-            double time;
-
-            public ScoreEntry(String name, int score, double time) {
-                this.name = name;
-                this.score = score;
-                this.time = time;
-            }
-        }
     private List<ScoreEntry> topScores = new ArrayList<>();
 
     public List<ScoreEntry> getTopScores() {
@@ -98,6 +87,8 @@ public class UI {
         Heart_Full = heart.image;
         Heart_Half = heart.image2;
         Heart_Empty = heart.image3;
+
+        this.hud = new HUD(board, titleFont, keyImage, Heart_Full, Heart_Half, Heart_Empty);
     }
 
     // Only used for testing
@@ -105,11 +96,8 @@ public class UI {
         return getClass().getResourceAsStream("/fonts/ShapeBit.ttf");
     }
 
-    /** Displays a temporary message on the screen. */
     public void showMessage(String text) {
-        message = text;
-        messageOn = true;
-        messageTime = 0;
+        this.hud.showMessage(text);
     }
 
     /**
@@ -129,8 +117,13 @@ public class UI {
         }
 
         if (board.gameState == board.playState) {
-            HUD.drawHUD();
-            HUD.drawPlayerLife();
+            this.hud.drawHUD(g2);
+            this.hud.drawPlayerLife(g2);
+
+            if (board.player.life <= 0 && !gameFinished) {
+                gameFinished = true;
+                gameOverReason = "caught";
+            }
         }
         
         if (board.gameState == board.finishedState || board.ui.gameFinished) {
@@ -144,31 +137,6 @@ public class UI {
 
         if (board.gameState == board.rankingState) {
             drawRankingScreen();
-        }
-    }
-
-    /** Draws the main in-game HUD with timer, score, and messages. */
-    private void drawHUD() {
-        g2.setFont(titleFont.deriveFont(Font.BOLD, 40F));
-        g2.setColor(Color.white);
-        g2.drawImage(keyImage, board.tileSize / 2, board.tileSize * 2, board.tileSize, board.tileSize, null);
-        g2.drawString(board.player.hasKeys + "/3", 75, board.tileSize * 2 + 40);
-
-        int seconds = board.timer.getTimeLeft();
-        String timeText = String.format("Time: %3d", seconds);
-        g2.drawString(timeText, board.tileSize * 24, 65);
-
-        int score = ScoreCalculator.calculateScore(board);
-        g2.drawString("Score: " + score, board.tileSize * 24, 110);
-
-        if (messageOn) {
-            g2.setFont(g2.getFont().deriveFont(35F));
-            g2.drawString(message, board.tileSize / 2, board.tileSize * 17);
-            messageTime++;
-            if (messageTime > 100) {
-                messageTime = 0;
-                messageOn = false;
-            }
         }
     }
 
@@ -413,38 +381,13 @@ public class UI {
         int length = (int)g2.getFontMetrics().getStringBounds(text, g2).getWidth();
         return board.screenWidth/2 - length/2;
     }
-    
-    /** Draws heart icons representing the player's current life. */
-    public void drawPlayerLife() {
-        int x = board.tileSize / 2;
-        int y = board.tileSize / 2;
-        int life = board.player.life;
-
-        for (int i = 0; i < board.player.maxLife / 2; i++) {
-            if (life >= 2) {
-                g2.drawImage(Heart_Full, x, y, null);
-                life -= 2;
-            } else if (life == 1) {
-                g2.drawImage(Heart_Half, x, y, null);
-                life -= 1;
-            } else {
-                g2.drawImage(Heart_Empty, x, y, null);
-            }
-            x += board.tileSize;
-        }
-
-        if (board.player.life <= 0 && !gameFinished) {
-            gameFinished = true;
-            gameOverReason = "caught";
-        }
-    }
 
     public String getMessage() {
-        return message;
+        return this.hud.getMessage();
     }
 
     public void testDrawHUD() {
-        drawHUD();
+        // update for testing if needed
     }
 
     public void testDrawGameOverScreen() {

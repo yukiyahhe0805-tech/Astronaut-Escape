@@ -3,23 +3,31 @@ package Game.Interfaces;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-import Game.Board;
+import Game.GameManagement.Board;
 import Game.Tools.ScoreCalculator;
 
 public class HUD {
-    Graphics2D g2;
-    Board board;
-    protected Font titleFont;
-    BufferedImage keyImage;
+    public final Board board;
+    public final Font titleFont;
+
+    private final BufferedImage keyImage;
+    private final BufferedImage Heart_Full, Heart_Half, Heart_Empty;
+
     public boolean messageOn = false;
     public String message = "";
     int messageTime = 0;
-    BufferedImage Heart_Full, Heart_Half, Heart_Empty;
-    public boolean gameFinished = false;
-    public String gameOverReason = "";
+
+    public HUD(Board board, Font titleFont, BufferedImage keyImage, BufferedImage Heart_Full, BufferedImage Heart_Half, BufferedImage Heart_Empty) {
+        this.board = board;
+        this.titleFont = titleFont;
+        this.keyImage = keyImage;
+        this.Heart_Full = Heart_Full;
+        this.Heart_Half = Heart_Half;
+        this.Heart_Empty = Heart_Empty;
+    }
 
     /** Draws the main in-game HUD with timer, score, and messages. */
-    public void drawHUD() {
+    public void drawHUD(Graphics2D g2) {
         g2.setFont(titleFont.deriveFont(Font.BOLD, 40F));
         g2.setColor(Color.white);
         g2.drawImage(keyImage, board.tileSize / 2, board.tileSize * 2, board.tileSize, board.tileSize, null);
@@ -44,7 +52,7 @@ public class HUD {
     }
 
     /** Draws heart icons representing the player's current life. */
-    public void drawPlayerLife() {
+    public void drawPlayerLife(Graphics2D g2) {
         int x = board.tileSize / 2;
         int y = board.tileSize / 2;
         int life = board.player.life;
@@ -61,11 +69,18 @@ public class HUD {
             }
             x += board.tileSize;
         }
-
-        if (board.player.life <= 0 && !gameFinished) {
-            gameFinished = true;
-            gameOverReason = "caught";
-        }
     }
+
+    /** Displays a temporary message on the screen. */
+    public void showMessage(String text) {
+        this.message = text;
+        this.messageOn = true;
+        this.messageTime = 0;
+    }
+
+    public String getMessage() {
+        return this.message;
+    }
+
 
 }

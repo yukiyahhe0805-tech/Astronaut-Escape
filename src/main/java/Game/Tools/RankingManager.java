@@ -2,7 +2,7 @@ package Game.Tools;
 
 import java.util.*;
 
-import Game.Interfaces.ScoreEntry;
+import Game.GameManagement.ScoreEntry;
 
 public class RankingManager {
 

@@ -4,10 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import Game.Entities.MON_Alien;
-<<<<<<< HEAD
 import Game.MapManagement.CollisionChecker;
-=======
->>>>>>> f2261977c0e2ade4a329f4ce7bbd18d03c020e1f
 import Game.Objects.OBJ_Door;
 import Game.Objects.OBJ_Key;
 import Game.Objects.OBJ_WireTrap;
