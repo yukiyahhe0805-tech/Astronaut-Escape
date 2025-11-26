@@ -312,7 +312,7 @@ public class KeyHandlerTest {
 
         KeyEvent event = createKeyEvent(KeyEvent.VK_UP, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
-        assertEquals(1, board.ui.commandNum, "Menu should wrap to 1 (bottom) when going up from 0");
+        assertEquals(2, board.ui.commandNum, "Menu should wrap to 1 (bottom) when going up from 0");
     }
 
     @Test
@@ -333,7 +333,7 @@ public class KeyHandlerTest {
     void testGameOverMenuDownWrap() {
         board.gameState = board.playState; // set game state
         board.ui.gameFinished = true;
-        board.ui.commandNum = 1; // At bottom
+        board.ui.commandNum = 2; // At bottom
 
         KeyEvent event = createKeyEvent(KeyEvent.VK_DOWN, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
