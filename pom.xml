@@ -56,7 +56,7 @@
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.6.2</version>
         <configuration>
-          <mainClass>Game.Main</mainClass>
+          <mainClass>Game.GameManagement.Main</mainClass>
         </configuration>
       </plugin>
 
