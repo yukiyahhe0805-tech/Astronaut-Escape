@@ -6,7 +6,11 @@ import java.io.IOException;
 import java.util.Random;
 import javax.imageio.ImageIO;
 
+<<<<<<< HEAD
 import Game.GameManagement.Board;
+=======
+import Game.Board;
+>>>>>>> f2261977c0e2ade4a329f4ce7bbd18d03c020e1f
 
 /**
  * Represents an alien enemy in the game.

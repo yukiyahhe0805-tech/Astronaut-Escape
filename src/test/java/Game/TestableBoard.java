@@ -3,13 +3,17 @@ package Game;
 import java.awt.Dimension;
 
 import Game.Entities.Player;
+<<<<<<< HEAD
 import Game.GameManagement.Board;
 import Game.GameManagement.EventHandler;
 import Game.GameManagement.KeyHandler;
+=======
+>>>>>>> f2261977c0e2ade4a329f4ce7bbd18d03c020e1f
 import Game.Interfaces.UI;
 import Game.MapManagement.CollisionChecker;
 import Game.MapManagement.ResourceSetter;
 import Game.MapManagement.TileManager;
+import Game.Tools.EventHandler;
 
 import java.awt.Color;
 

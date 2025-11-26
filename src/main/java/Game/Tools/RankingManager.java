@@ -1,6 +1,8 @@
-package Game.Interfaces;
+package Game.Tools;
 
 import java.util.*;
+
+import Game.Interfaces.ScoreEntry;
 
 public class RankingManager {
 

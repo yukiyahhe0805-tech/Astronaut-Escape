@@ -11,6 +11,7 @@ import Game.MapManagement.TileManager;
 import Game.Objects.OBJ_WireTrap;
 import Game.Objects.OBJ_Wrench;
 import Game.Objects.SuperObject;
+import Game.Tools.EventHandler;
 import Game.Tools.ScoreCalculator;
 import Game.Tools.Timer;
 

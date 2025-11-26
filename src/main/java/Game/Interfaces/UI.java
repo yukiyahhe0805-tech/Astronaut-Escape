@@ -15,7 +15,9 @@ import Game.GameManagement.Board;
 import Game.Objects.OBJ_Heart;
 import Game.Objects.OBJ_Key;
 import Game.Objects.SuperObject;
+import Game.Tools.RankingManager;
 import Game.Tools.ScoreCalculator;
+import Game.Interfaces.HUD;
 
 /**
  * Handles all user interface rendering, including HUD, title screen,
@@ -28,8 +30,11 @@ public class UI {
     Font arial40;
     Font arial80B;
     protected Font titleFont;
+
+    // IN HUD
     BufferedImage keyImage;
     BufferedImage Heart_Full, Heart_Half, Heart_Empty;
+
     public boolean messageOn = false;
     public String message = "";
     int messageTime = 0;
@@ -124,8 +129,8 @@ public class UI {
         }
 
         if (board.gameState == board.playState) {
-            drawHUD();
-            drawPlayerLife();
+            HUD.drawHUD();
+            HUD.drawPlayerLife();
         }
         
         if (board.gameState == board.finishedState || board.ui.gameFinished) {
