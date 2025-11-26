@@ -7,9 +7,11 @@ import org.junit.jupiter.api.Test;
 import Game.Entities.Player;
 import Game.GameManagement.Board;
 import Game.GameManagement.KeyHandler;
+import Game.Interfaces.HUD;
 import Game.Interfaces.UI;
 import Game.Tools.Timer;
 import Game.Tools.ScoreCalculator;
+import Game.GameManagement.ScoreEntry;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -66,7 +68,7 @@ class UITest {
         board.timer.setTimeLeft(10); // 10 seconds
 
         int expected = 10*10 + 2*50 + 1*100; // time*10 + keys*50 + wrenches*100
-        assertEquals(expected, ui.calculateScore());
+        assertEquals(expected, ScoreCalculator.calculateScore(board));
     }
 
     @Test
@@ -135,7 +137,12 @@ class UITest {
         board.player.life = 0;
         ui.gameFinished = false;
         ui.g2 = g2;
-        ui.drawPlayerLife();
+
+        ui.drawPlayerLife(g2);
+
+        board.gameState = board.playState;
+        ui.draw(g2);
+        
         assertTrue(ui.gameFinished);
         assertEquals("caught", ui.gameOverReason);
     }

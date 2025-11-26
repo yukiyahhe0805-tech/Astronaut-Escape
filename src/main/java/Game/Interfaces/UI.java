@@ -56,6 +56,22 @@ public class UI {
         return List.copyOf(topScores); // Only used for testing
     }
 
+    public void addScoreToRanking(String name, int score, double time) {
+        topScores.add(new ScoreEntry(name, score, time));
+
+        topScores.sort((a, b) -> {
+            if (b.score != a.score) {
+                return b.score - a.score;
+            } else {
+                return Double.compare(a.time, b.time); // if same score, faster gets highter place
+            }
+        });
+
+        if (topScores.size() > 5) {
+            topScores = new ArrayList<>(topScores.subList(0, 5));
+        }
+    }
+
     public StringBuilder currentInput = new StringBuilder();
 
     /**
@@ -98,6 +114,10 @@ public class UI {
 
     public void showMessage(String text) {
         this.hud.showMessage(text);
+
+        this.message = text;
+        this.messageOn = true;
+        this.messageTime = 0;
     }
 
     /**
@@ -120,7 +140,7 @@ public class UI {
             this.hud.drawHUD(g2);
             this.hud.drawPlayerLife(g2);
 
-            if (board.player.life <= 0 && !gameFinished) {
+            if (board.player != null && board.player.life <= 0 && !gameFinished) {
                 gameFinished = true;
                 gameOverReason = "caught";
             }
@@ -387,7 +407,17 @@ public class UI {
     }
 
     public void testDrawHUD() {
-        // update for testing if needed
+        if (this.hud != null && this.g2 != null) {
+            this.hud.drawHUD(this.g2);
+        }
+ 
+        if (messageOn) {
+            messageTime++;
+            if (messageTime > 100) {
+                messageOn = false;
+                messageTime = 0;
+            }
+        }
     }
 
     public void testDrawGameOverScreen() {
@@ -396,5 +426,12 @@ public class UI {
 
     public void clearTopScoresForTest() {
         topScores.clear();
+    }
+
+    // Public accessor for drawing player life -- because we need to keep UI class handling state controls
+    public void drawPlayerLife(Graphics2D g2) {
+        if (this.hud != null) {
+            this.hud.drawPlayerLife(g2);
+        }
     }
 }

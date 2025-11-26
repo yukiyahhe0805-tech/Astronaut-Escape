@@ -81,6 +81,4 @@ public class HUD {
     public String getMessage() {
         return this.message;
     }
-
-
 }
