@@ -1,14 +1,16 @@
-package Game;
+package Game.MapManagement;
 
 import java.io.IOException;
 import javax.imageio.ImageIO;
+
+import Game.GameManagement.Board;
+import Game.Entities.*;
+import Game.Tools.UtilityTool;
+
 import java.awt.Graphics2D;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.BufferedReader;
-
-// TODO:
-// fix map text file size - generation is not matching up with size limits
 
 /**
  * Manages all tile-related functionality including loading tile images and map data.
@@ -16,7 +18,7 @@ import java.io.BufferedReader;
  */
 public class TileManager {
 
-    Board board;
+    public Board board;
     public Tile[] tile;
     public int mapTileNum[][];
 

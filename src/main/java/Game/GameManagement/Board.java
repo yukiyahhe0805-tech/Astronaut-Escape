@@ -1,10 +1,19 @@
-package Game;
+package Game.GameManagement;
 
 import javax.swing.JPanel;
 
+import Game.Entities.MON_Alien;
+import Game.Entities.Player;
+import Game.Interfaces.UI;
+import Game.MapManagement.CollisionChecker;
+import Game.MapManagement.ResourceSetter;
+import Game.MapManagement.TileManager;
 import Game.Objects.OBJ_WireTrap;
 import Game.Objects.OBJ_Wrench;
 import Game.Objects.SuperObject;
+import Game.Tools.ScoreCalculator;
+import Game.Tools.Timer;
+import Game.GameManagement.Board;
 
 import java.awt.Dimension;
 import java.awt.Graphics;
@@ -34,19 +43,19 @@ public class Board extends JPanel implements Runnable {
     public int wrenchSpawnInterval = 600; // Spawn a new wrench every 10 seconds
 
     // FPS
-    int FPS = 60;
+    public int FPS = 60;
 
     // SYSTEM
-    TileManager tileM = new TileManager(this);
-    KeyHandler keyH = new KeyHandler(this);
+    public TileManager tileM = new TileManager(this);
+    public KeyHandler keyH = new KeyHandler(this);
     public EventHandler eHandler = new EventHandler(this);
-    Thread gameThread;
+    public Thread gameThread;
     public CollisionChecker checker = new CollisionChecker(this);
 
     public ResourceSetter rSetter = new ResourceSetter(this);
     public UI ui = new UI(this);
 
-    final int START_SECONDS = 180;
+    public final int START_SECONDS = 180;
     public Timer timer; // countdown
 
     // ENTITY AND OBJECT
@@ -197,9 +206,10 @@ public class Board extends JPanel implements Runnable {
 
         if (!doorExists) {
             ui.gameOverReason = "escaped";
-            ui.playTime = START_SECONDS - timer.getTimeLeft();
-            ui.finalScore = ui.calculateScore();
-            ui.addScoreToRanking(playerName, ui.finalScore, ui.playTime);
+            //ui.showMessage("You Escaped!");
+            ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
+            ui.finalScore = ScoreCalculator.calculateScore(this);
+            ui.rankingManager.add(playerName, ui.finalScore, ui.playTime);
             ui.gameFinished = true;
         }
     }

@@ -1,7 +1,9 @@
-package Game;
+package Game.GameManagement;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+
+import Game.Tools.Timer;
 
 /**
  * Handles keyboard input for the game.

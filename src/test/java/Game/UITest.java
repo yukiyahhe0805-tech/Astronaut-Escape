@@ -4,6 +4,16 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import Game.Entities.Player;
+import Game.GameManagement.Board;
+import Game.GameManagement.KeyHandler;
+
+import Game.Interfaces.UI;
+import Game.Tools.Timer;
+import Game.Tools.UIHelper;
+import Game.Tools.ScoreCalculator;
+import Game.GameManagement.ScoreEntry;
+
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.InputStream;
@@ -59,7 +69,7 @@ class UITest {
         board.timer.setTimeLeft(10); // 10 seconds
 
         int expected = 10*10 + 2*50 + 1*100; // time*10 + keys*50 + wrenches*100
-        assertEquals(expected, ui.calculateScore());
+        assertEquals(expected, ScoreCalculator.calculateScore(board));
     }
 
     @Test
@@ -69,7 +79,7 @@ class UITest {
         ui.addScoreToRanking("Bob", 150, 12.0);
         ui.addScoreToRanking("Charlie", 100, 8.0); // same score as Alice, faster time should come first
 
-        List<UI.ScoreEntry> scores = ui.getTopScores(); // getter 사용
+        List<ScoreEntry> scores = ui.getTopScores(); // getter 사용
         assertEquals(3, scores.size());
         assertEquals("Bob", scores.get(0).name);
         assertEquals("Charlie", scores.get(1).name);
@@ -89,7 +99,7 @@ class UITest {
         ui.addScoreToRanking("Player5", 60, 25.0);
         ui.addScoreToRanking("Player6", 50, 30.0);
 
-        List<UI.ScoreEntry> top = ui.getTopScores();
+        List<ScoreEntry> top = ui.getTopScores();
         assertEquals(5, top.size());
         assertFalse(top.stream().anyMatch(e -> e.name.equals("Player6")));
     }
@@ -128,7 +138,12 @@ class UITest {
         board.player.life = 0;
         ui.gameFinished = false;
         ui.g2 = g2;
-        ui.drawPlayerLife();
+
+        ui.drawPlayerLife(g2);
+
+        board.gameState = board.playState;
+        ui.draw(g2);
+
         assertTrue(ui.gameFinished);
         assertEquals("caught", ui.gameOverReason);
     }
@@ -138,7 +153,7 @@ class UITest {
     void testGetCenterX() {
         g2.setFont(new Font("Arial", Font.PLAIN, 20));
         ui.g2 = g2;
-        int x = ui.getCenterX("Test");
+        int x = UIHelper.getCenterX(board, g2, "Test");
         assertTrue(x >= 0 && x <= board.screenWidth);
     }
 
@@ -150,7 +165,7 @@ class UITest {
         assertDoesNotThrow(() -> ui.testDrawHUD());
 
         board.gameState = board.titleState;
-        assertDoesNotThrow(() -> ui.drawTitleScreen());
+        assertDoesNotThrow(() -> ui.testDrawTitleScreen(g2));
 
         board.gameState = board.enterNameState;
         ui.currentInput.append("Player1");
@@ -185,7 +200,7 @@ class UITest {
             ui.g2 = g2;
             ui.gameOverReason = reason;
             ui.playTime = 15.0;
-            assertDoesNotThrow(() -> ui.testDrawGameOverScreen());
+            assertDoesNotThrow(() -> ui.testDrawGameOverScreen(g2));
         }
     }
 

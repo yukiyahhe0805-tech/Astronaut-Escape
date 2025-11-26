@@ -1,4 +1,7 @@
-package Game;
+package Game.MapManagement;
+
+import Game.Entities.Entity;
+import Game.GameManagement.Board;
 
 /**
  * Handles collision detection for entities in the game.
@@ -6,7 +9,7 @@ package Game;
  */
 public class CollisionChecker {
 
-    Board board;
+    public Board board;
 
     /**
      * Constructs a new CollisionChecker.

@@ -4,8 +4,16 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import Game.Entities.Entity;
+import Game.Entities.MON_Alien;
+import Game.Entities.Player;
+import Game.GameManagement.Board;
+import Game.GameManagement.KeyHandler;
+import Game.Interfaces.UI;
+import Game.MapManagement.CollisionChecker;
 import Game.Objects.OBJ_Wrench;
 import Game.Objects.SuperObject;
+import Game.Tools.Timer;
 
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;

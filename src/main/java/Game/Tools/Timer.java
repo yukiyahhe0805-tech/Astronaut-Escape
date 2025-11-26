@@ -1,4 +1,4 @@
-package Game;
+package Game.Tools;
 
 /**
  * Manages the countdown timer for the game.

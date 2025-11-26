@@ -1,6 +1,16 @@
 package Game;
 
 import java.awt.Dimension;
+
+import Game.Entities.Player;
+import Game.GameManagement.Board;
+import Game.GameManagement.KeyHandler;
+import Game.Interfaces.UI;
+import Game.MapManagement.CollisionChecker;
+import Game.MapManagement.ResourceSetter;
+import Game.MapManagement.TileManager;
+import Game.GameManagement.EventHandler;
+
 import java.awt.Color;
 
 /**

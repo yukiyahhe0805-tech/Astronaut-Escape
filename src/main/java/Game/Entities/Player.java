@@ -1,4 +1,4 @@
-package Game;
+package Game.Entities;
 
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
@@ -8,14 +8,18 @@ import java.io.InputStream;
 
 import javax.imageio.ImageIO;
 
+import Game.GameManagement.Board;
+import Game.GameManagement.KeyHandler;
+import Game.Tools.UtilityTool;
+
 /**
  * Represents the player character controlled by keyboard input.
  * Handles player movement, gravity switching, collisions, and object interactions.
  */
 public class Player extends Entity {
 
-    Board board;
-    KeyHandler keyH;
+    public Board board;
+    public KeyHandler keyH;
 
     public final int screenX;
     public final int screenY;
@@ -223,6 +227,9 @@ public class Player extends Entity {
 
     public void takeDamage(int dmg) {
         life -= dmg;
+        // ADDED - TESTING
+        // need score decrease
+
         if (life < 0) life = 0;
         
         if (life <= 0) {

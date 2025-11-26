@@ -1,4 +1,4 @@
-package Game;
+package Game.MapManagement;
 
 import java.awt.image.BufferedImage;
 

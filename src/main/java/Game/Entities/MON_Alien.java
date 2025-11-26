@@ -1,4 +1,4 @@
-package Game;
+package Game.Entities;
 
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.util.Random;
 import javax.imageio.ImageIO;
 
+import Game.GameManagement.Board;
 
 /**
  * Represents an alien enemy in the game.

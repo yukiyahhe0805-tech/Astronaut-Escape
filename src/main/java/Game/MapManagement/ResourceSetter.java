@@ -1,10 +1,11 @@
-package Game;
+package Game.MapManagement;
 
+import Game.Entities.MON_Alien;
+import Game.GameManagement.Board;
 import Game.Objects.OBJ_Door;
 import Game.Objects.OBJ_Key;
 import Game.Objects.OBJ_WireTrap;
-
-//import java.util.Random;
+import java.util.Random;
 
 /**
  * Handles the placement and spawning of game objects and entities.

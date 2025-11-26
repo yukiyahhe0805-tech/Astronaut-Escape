@@ -1,4 +1,4 @@
-package Game;
+package Game.GameManagement;
 
 import java.awt.Rectangle;
 
@@ -8,7 +8,7 @@ import java.awt.Rectangle;
  */
 public class EventHandler {
 
-    Board board;
+    public Board board;
     Rectangle eventRect;
     int eventRectDefaultX, eventRectDefaultY;
 
