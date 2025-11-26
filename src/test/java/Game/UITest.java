@@ -7,9 +7,10 @@ import org.junit.jupiter.api.Test;
 import Game.Entities.Player;
 import Game.GameManagement.Board;
 import Game.GameManagement.KeyHandler;
-import Game.Interfaces.HUD;
+
 import Game.Interfaces.UI;
 import Game.Tools.Timer;
+import Game.Tools.UIHelper;
 import Game.Tools.ScoreCalculator;
 import Game.GameManagement.ScoreEntry;
 
@@ -142,7 +143,7 @@ class UITest {
 
         board.gameState = board.playState;
         ui.draw(g2);
-        
+
         assertTrue(ui.gameFinished);
         assertEquals("caught", ui.gameOverReason);
     }
@@ -152,7 +153,7 @@ class UITest {
     void testGetCenterX() {
         g2.setFont(new Font("Arial", Font.PLAIN, 20));
         ui.g2 = g2;
-        int x = ui.getCenterX("Test");
+        int x = UIHelper.getCenterX(board, g2, "Test");
         assertTrue(x >= 0 && x <= board.screenWidth);
     }
 
@@ -164,7 +165,7 @@ class UITest {
         assertDoesNotThrow(() -> ui.testDrawHUD());
 
         board.gameState = board.titleState;
-        assertDoesNotThrow(() -> ui.drawTitleScreen());
+        assertDoesNotThrow(() -> ui.testDrawTitleScreen(g2));
 
         board.gameState = board.enterNameState;
         ui.currentInput.append("Player1");
@@ -199,7 +200,7 @@ class UITest {
             ui.g2 = g2;
             ui.gameOverReason = reason;
             ui.playTime = 15.0;
-            assertDoesNotThrow(() -> ui.testDrawGameOverScreen());
+            assertDoesNotThrow(() -> ui.testDrawGameOverScreen(g2));
         }
     }
 

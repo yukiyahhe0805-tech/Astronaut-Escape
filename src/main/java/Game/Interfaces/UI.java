@@ -13,7 +13,7 @@ import Game.Objects.OBJ_Heart;
 import Game.Objects.OBJ_Key;
 import Game.Objects.SuperObject;
 import Game.Tools.RankingManager;
-import Game.Tools.ScoreCalculator;
+import Game.Tools.UIHelper;
 import Game.GameManagement.ScoreEntry;
 
 /**
@@ -28,7 +28,10 @@ public class UI {
     Font arial80B;
     public Font titleFont;
 
-    private HUD hud;
+    private final TitleScreenUI titleScreenUI;
+    private final GameOverUI gameOverUI;
+
+    private final HUD hud;
 
     BufferedImage keyImage;
     BufferedImage Heart_Full, Heart_Half, Heart_Empty;
@@ -105,6 +108,9 @@ public class UI {
         Heart_Empty = heart.image3;
 
         this.hud = new HUD(board, titleFont, keyImage, Heart_Full, Heart_Half, Heart_Empty);
+
+        this.titleScreenUI = new TitleScreenUI(board, titleFont, starBackground);
+        this.gameOverUI = new GameOverUI(board, titleFont, dFormat);
     }
 
     // Only used for testing
@@ -132,7 +138,7 @@ public class UI {
         }
         
         if (board.gameState == board.titleState) {
-            drawTitleScreen();
+            titleScreenUI.drawTitleScreen(g2, commandNum);
             return;
         }
 
@@ -147,7 +153,7 @@ public class UI {
         }
         
         if (board.gameState == board.finishedState || board.ui.gameFinished) {
-            drawGameOverScreen();
+            gameOverUI.drawGameOverScreen(g2, gameOverReason, playTime, commandNum);
             return;
         }
 
@@ -160,72 +166,12 @@ public class UI {
         }
     }
 
-    /** Draws the animated title screen with menu options. */
-    public void drawTitleScreen() {
-        starBackground.draw(g2);
-
-        g2.setFont(titleFont.deriveFont(Font.BOLD, 110F));
-        String text = "SPACESCAPE";
-        int x = getCenterX(text);
-        int y = board.tileSize*4;
-
-        java.awt.font.FontRenderContext frc = g2.getFontRenderContext();
-        java.awt.font.TextLayout layout = new java.awt.font.TextLayout(text, titleFont.deriveFont(110f), frc);
-        java.awt.geom.AffineTransform transform = java.awt.geom.AffineTransform.getTranslateInstance(x, y);
-        java.awt.Shape outline = layout.getOutline(transform);
-
-        g2.setStroke(new java.awt.BasicStroke(20));
-        g2.setColor(Color.black);
-        g2.draw(outline);
-
-        g2.setColor(Color.WHITE);
-        g2.fill(outline);
-
-        double timeSec = System.currentTimeMillis() / 800.0;
-        boolean useIdle1 = (Math.floor(timeSec * 2) % 2 == 0);
-        BufferedImage currentIdle = useIdle1 ? board.player.idle1 : board.player.idle2;
-        
-        int imgWidth = board.tileSize * 5;
-        int imgHeight = board.tileSize * 5;
-
-        x = board.screenWidth / 2 - imgWidth / 2;
-        y += board.tileSize * 2;
-        g2.drawImage(currentIdle, x, y, imgWidth, imgHeight, null);  
-
-        String[] options = {"NEW GAME","RANKING", "QUIT"};
-        int baseFontSize = 46;
-        int selectedFontSize = 58;
-
-        int spacing = baseFontSize + 24;;
-
-        for (int i = 0; i < options.length; i++) {
-            String option = options[i];
-            int fontSize = (commandNum == i) ? selectedFontSize : baseFontSize;
-            g2.setFont(g2.getFont().deriveFont(Font.BOLD, fontSize));
-
-            int optionX = getCenterX(option);
-
-            int optionY = y + board.tileSize * 7 + i * spacing;
-            g2.setColor(Color.WHITE);
-            g2.drawString(option, optionX, optionY);
-
-            if (commandNum == i) {
-                g2.drawString(">", optionX - board.tileSize, optionY);
-            }
-        }
-
-        g2.setFont(g2.getFont().deriveFont(Font.BOLD,24F));
-        g2.setColor(Color.gray);
-        String credit = "Developed by Group 11 (CMPT 276)";
-        g2.drawString(credit, getCenterX(credit), board.screenHeight - 44);
-    }
-
     public void drawEnterNameScreen() {
         starBackground.draw(g2);
 
         g2.setFont(titleFont.deriveFont(Font.BOLD, 90F));
         String prompt = "Enter Your Name";
-        int promptX = getCenterX(prompt);
+        int promptX = UIHelper.getCenterX(board, g2, prompt);
         int promptY = board.screenHeight / 2 - 5;
 
         g2.setColor(Color.WHITE);
@@ -234,7 +180,7 @@ public class UI {
         // cursor
         String input = currentInput.toString() + (System.currentTimeMillis() / 500 % 2 == 0 ? "|" : "");
         g2.setFont(titleFont.deriveFont(Font.BOLD, 70F));
-        int inputX = getCenterX(input);
+        int inputX = UIHelper.getCenterX(board, g2, input);
         int inputY = board.screenHeight / 2 + 100;
 
         g2.setColor(Color.WHITE);
@@ -249,15 +195,15 @@ public class UI {
 
         if (topScores.isEmpty()) {
             String text = "NO SCORES YET";
-            g2.drawString(text, getCenterX(text), board.tileSize*5);
+            g2.drawString(text, UIHelper.getCenterX(board, g2, text), board.tileSize*5);
 
             g2.setFont(titleFont.deriveFont(Font.BOLD, 50F));
             g2.setColor(Color.YELLOW);
             String msg = "Be the first to escape!";
-            g2.drawString(msg, getCenterX(msg), board.screenHeight / 2);
+            g2.drawString(msg, UIHelper.getCenterX(board, g2, msg), board.screenHeight / 2);
         } else {
             String text = "TOP 5 SCORES";
-            g2.drawString(text, getCenterX(text), board.tileSize*4);
+            g2.drawString(text, UIHelper.getCenterX(board, g2, text), board.tileSize*4);
             g2.setFont(titleFont.deriveFont(Font.BOLD, 50F));
             int y = board.tileSize*6;
             int maxDisplay = Math.min(topScores.size(), 5);
@@ -271,7 +217,7 @@ public class UI {
                     g2.setColor(Color.WHITE);
                 }
 
-                g2.drawString(line, getCenterX(line), y);
+                g2.drawString(line, UIHelper.getCenterX(board, g2, line), y);
                 y += board.tileSize*2;
             }
         }
@@ -279,7 +225,7 @@ public class UI {
         g2.setFont(titleFont.deriveFont(Font.BOLD,36F));
         g2.setColor(Color.WHITE);
         String msg = "Press ENTER to return to Title";
-        g2.drawString(msg, getCenterX(msg), board.screenHeight - board.tileSize*2);
+        g2.drawString(msg, UIHelper.getCenterX(board, g2, msg), board.screenHeight - board.tileSize*2);
     }
 
     /** Draws a translucent pause overlay and pause message. */
@@ -289,7 +235,7 @@ public class UI {
 
         g2.setFont(titleFont.deriveFont(Font.BOLD, 110F));
         String title = "GAME PAUSED";
-        int titleX = getCenterX(title);
+        int titleX = UIHelper.getCenterX(board, g2, title);
         int titleY = board.screenHeight / 2 - 5;
 
         g2.setColor(Color.WHITE);
@@ -297,103 +243,11 @@ public class UI {
 
         g2.setFont(g2.getFont().deriveFont(Font.BOLD, 45F));
         String msg = "Press 'P' to Resume";
-        int msgX = getCenterX(msg);
+        int msgX = UIHelper.getCenterX(board, g2, msg);
         int msgY = board.screenHeight / 2 + 70;
 
         g2.setColor(new Color(255, 255, 255, 200));
         g2.drawString(msg, msgX, msgY);
-    }
-
-    /** Draws the game over screen, handling each ending condition. */
-    private void drawGameOverScreen() {
-        g2.setFont(titleFont.deriveFont(Font.BOLD, 85F));
-
-        String mainText;
-        Color overlayColor;
-
-        int y;
-
-        switch (gameOverReason) {
-            case "escaped":
-                mainText = "Score";
-                y = board.screenHeight / 2 - board.tileSize * 2;
-                overlayColor = new Color(0, 0, 0, 220);
-                break;
-            case "caught":
-                mainText = "Game Over";
-                y = board.screenHeight / 2 - (int)(board.tileSize * 1);
-                overlayColor = new Color(100, 0, 0, 200);
-                break;
-            case "timeout":
-                mainText = "Time's up!";
-                y = board.screenHeight / 2 - board.tileSize;
-                overlayColor = new Color(100, 0, 0, 200);
-                break;
-            default:
-                mainText = "Game Over!";
-                y = board.screenHeight / 2 - board.tileSize;
-                overlayColor = new Color(100, 0, 0, 200);
-                break;
-        }
-
-        g2.setColor(overlayColor);
-        g2.fillRect(0, 0, board.screenWidth, board.screenHeight);
-
-        g2.setColor(Color.WHITE);
-        int x = getCenterX(mainText);
-        g2.drawString(mainText, x, y);
-
-        if ("escaped".equals(gameOverReason)) {
-            g2.setColor(Color.WHITE);
-            int finalScore = ScoreCalculator.calculateScore(board);
-            String scoreValue = String.valueOf(finalScore);
-
-            // score
-            long time = System.nanoTime();
-            double pulse = Math.sin(time / 3.0e8);  // frequency
-            float baseFontSize = 120F;
-            float pulseRange = 10F;                 // font pulse range
-            float animatedFontSize = baseFontSize + (float)(pulse * pulseRange);
-
-            g2.setFont(titleFont.deriveFont(Font.BOLD, animatedFontSize));
-
-            int scoreValueY = y + (int)(board.tileSize * 2.4);
-            g2.setColor(Color.YELLOW);
-            g2.drawString(scoreValue, getCenterX(scoreValue), scoreValueY);
-
-            String timeText = "Escaped in " + dFormat.format(playTime) + " s";
-            g2.setFont(titleFont.deriveFont(Font.BOLD, 45F));
-            int timeY = scoreValueY + (int)(board.tileSize * 1.2);
-            g2.setColor(Color.WHITE);
-            g2.drawString(timeText, getCenterX(timeText), timeY);
-            drawGameOverMenu(y + board.tileSize * 5);
-        } else {
-            drawGameOverMenu(y + board.tileSize * 2);
-        }
-    }
-
-    /** Draws restart/quit options on the game over screen. */
-    private void drawGameOverMenu(int yStart) {
-        String[] options = {"RESTART","RANKING", "QUIT"};
-        int baseFontSize = 46;
-        int selectedFontSize = 58;
-
-        int spacing = baseFontSize + 24;;
-
-        for (int i = 0; i < options.length; i++) {
-            String option = options[i];
-            int fontSize = (commandNum == i) ? selectedFontSize : baseFontSize;
-            g2.setFont(g2.getFont().deriveFont(Font.BOLD, fontSize));
-
-            int optionX = getCenterX(option);
-            int optionY = yStart + i * spacing;
-            g2.setColor(Color.WHITE);
-            g2.drawString(option, optionX, optionY);
-
-            if (commandNum == i) {
-                g2.drawString(">", optionX - board.tileSize, optionY);
-            }
-        }
     }
 
     public String getMessage() {
@@ -414,8 +268,13 @@ public class UI {
         }
     }
 
-    public void testDrawGameOverScreen() {
-        drawGameOverScreen();
+    public void testDrawTitleScreen(Graphics2D g2) {
+        titleScreenUI.drawTitleScreen(g2, commandNum);
+    }
+
+    public void testDrawGameOverScreen(Graphics2D g2) {
+        this.g2 = g2;
+        gameOverUI.drawGameOverScreen(g2, gameOverReason, playTime, commandNum);
     }
 
     public void clearTopScoresForTest() {

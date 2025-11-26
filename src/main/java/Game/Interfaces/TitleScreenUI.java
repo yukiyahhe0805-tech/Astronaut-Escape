@@ -2,10 +2,7 @@ package Game.Interfaces;
 
 import Game.GameManagement.*;
 import Game.Tools.UIHelper;
-import Game.Interfaces.StarBackground;
 import java.awt.*;
-import java.util.List;
-import java.text.DecimalFormat;
 import java.awt.image.BufferedImage;
 
 public class TitleScreenUI {
