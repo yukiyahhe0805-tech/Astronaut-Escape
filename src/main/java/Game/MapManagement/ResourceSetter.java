@@ -37,7 +37,7 @@ public class ResourceSetter {
 
         // key positions
         GridPos[] keyPositions = {
-                new GridPos(5, 20),
+                new GridPos(4, 20),
                 new GridPos(31, 46),
                 new GridPos(26, 16)
         };
