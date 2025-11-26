@@ -11,7 +11,7 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
-import Game.Board;
+import Game.GameManagement.Board;
 import Game.Objects.OBJ_Heart;
 import Game.Objects.OBJ_Key;
 import Game.Objects.SuperObject;

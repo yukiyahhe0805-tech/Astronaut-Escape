@@ -1,6 +1,6 @@
 package Game.Tools;
 
-import Game.Board;
+import Game.GameManagement.Board;
 
 /**
  * Calculates the score based on time, key, and wrench

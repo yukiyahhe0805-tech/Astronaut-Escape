@@ -1,8 +1,11 @@
-package Game;
+package Game.GameManagement;
 
 import javax.swing.JPanel;
 
+import Game.Entities.MON_Alien;
+import Game.Entities.Player;
 import Game.Interfaces.UI;
+import Game.MapManagement.CollisionChecker;
 import Game.MapManagement.ResourceSetter;
 import Game.MapManagement.TileManager;
 import Game.Objects.OBJ_WireTrap;
@@ -42,7 +45,7 @@ public class Board extends JPanel implements Runnable {
     int FPS = 60;
 
     // SYSTEM
-    TileManager tileM = new TileManager(this);
+    public TileManager tileM = new TileManager(this);
     KeyHandler keyH = new KeyHandler(this);
     public EventHandler eHandler = new EventHandler(this);
     Thread gameThread;
@@ -51,7 +54,7 @@ public class Board extends JPanel implements Runnable {
     public ResourceSetter rSetter = new ResourceSetter(this);
     public UI ui = new UI(this);
 
-    final int START_SECONDS = 180;
+    public final int START_SECONDS = 180;
     public Timer timer; // countdown
 
     // ENTITY AND OBJECT

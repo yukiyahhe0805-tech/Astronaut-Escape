@@ -2,6 +2,10 @@ package Game;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import Game.GameManagement.Board;
+import Game.GameManagement.KeyHandler;
+
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
 import java.awt.event.KeyEvent;

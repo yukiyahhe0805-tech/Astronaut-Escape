@@ -3,7 +3,7 @@ package Game.Objects;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
-import Game.Board;
+import Game.GameManagement.Board;
 
 /**
  * Represents a heart object used to display player health in the HUD.

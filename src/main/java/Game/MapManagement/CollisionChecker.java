@@ -1,4 +1,7 @@
-package Game;
+package Game.MapManagement;
+
+import Game.Entities.Entity;
+import Game.GameManagement.Board;
 
 /**
  * Handles collision detection for entities in the game.

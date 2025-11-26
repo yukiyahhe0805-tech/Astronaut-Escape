@@ -1,4 +1,4 @@
-package Game;
+package Game.GameManagement;
 
 import javax.swing.JFrame;
 

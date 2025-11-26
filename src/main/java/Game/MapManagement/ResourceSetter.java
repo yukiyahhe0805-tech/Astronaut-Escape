@@ -1,7 +1,7 @@
 package Game.MapManagement;
 
-import Game.Board;
-import Game.MON_Alien;
+import Game.Entities.MON_Alien;
+import Game.GameManagement.Board;
 import Game.Objects.OBJ_Door;
 import Game.Objects.OBJ_Key;
 import Game.Objects.OBJ_WireTrap;

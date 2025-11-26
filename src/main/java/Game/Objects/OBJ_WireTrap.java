@@ -2,7 +2,7 @@ package Game.Objects;
 
 import javax.imageio.ImageIO;
 
-import Game.Board;
+import Game.GameManagement.Board;
 
 import java.awt.Graphics2D;
 import java.awt.Rectangle;

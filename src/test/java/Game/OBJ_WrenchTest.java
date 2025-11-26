@@ -3,6 +3,7 @@ package Game;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import Game.GameManagement.Board;
 import Game.Objects.OBJ_Wrench;
 
 import org.junit.jupiter.api.DisplayName;
