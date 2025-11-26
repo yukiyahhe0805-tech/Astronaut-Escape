@@ -396,12 +396,6 @@ public class UI {
         }
     }
 
-    /** Returns the X coordinate needed to center text horizontally. */
-    public int getCenterX(String text){
-        int length = (int)g2.getFontMetrics().getStringBounds(text, g2).getWidth();
-        return board.screenWidth/2 - length/2;
-    }
-
     public String getMessage() {
         return this.hud.getMessage();
     }
