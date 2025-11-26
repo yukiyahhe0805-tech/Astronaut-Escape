@@ -3,6 +3,7 @@ package Game;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import Game.Entities.Entity;
 import Game.Objects.OBJ_Door;
 import Game.Objects.OBJ_Key;
 

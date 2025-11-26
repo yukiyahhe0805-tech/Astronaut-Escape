@@ -1,6 +1,9 @@
-package Game;
+package Game.Entities;
 
 import java.awt.image.BufferedImage;
+
+import Game.Board;
+
 import java.awt.Rectangle;
 
 /**

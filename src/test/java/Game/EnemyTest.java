@@ -3,6 +3,9 @@ package Game;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import Game.Entities.Entity;
+import Game.Entities.MON_Alien;
+import Game.Entities.Player;
 import Game.MapManagement.TileManager;
 
 import java.awt.*;

@@ -2,9 +2,11 @@ package Game;
 
 import java.awt.Dimension;
 
+import Game.Entities.Player;
 import Game.Interfaces.UI;
 import Game.MapManagement.ResourceSetter;
 import Game.MapManagement.TileManager;
+import Game.Tools.EventHandler;
 
 import java.awt.Color;
 

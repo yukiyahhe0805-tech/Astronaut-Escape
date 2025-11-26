@@ -1,4 +1,4 @@
-package Game;
+package Game.Entities;
 
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
@@ -8,6 +8,8 @@ import java.io.InputStream;
 
 import javax.imageio.ImageIO;
 
+import Game.Board;
+import Game.KeyHandler;
 import Game.Tools.UtilityTool;
 
 /**

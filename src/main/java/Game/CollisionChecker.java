@@ -1,5 +1,7 @@
 package Game;
 
+import Game.Entities.Entity;
+
 /**
  * Handles collision detection for entities in the game.
  * Checks for collisions between entities and tiles, as well as between entities and objects.
