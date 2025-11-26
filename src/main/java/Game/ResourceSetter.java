@@ -35,16 +35,19 @@ public class ResourceSetter {
         board.aliens = null;
 
         // key positions
-        int[][] keyPositions = {
-            {5, 20},{31, 46},{26, 16}
-            //{35,4},{40,4},{45,4}
+        GridPos[] keyPositions = {
+                new GridPos(5, 20),
+                new GridPos(31, 46),
+                new GridPos(26, 16)
         };
+
 
         // Add keys
         for (int i = 0; i < keyPositions.length; i++) {
-            int col = keyPositions[i][0];
-            int row = keyPositions[i][1];
-            
+            int col = keyPositions[i].col;
+            int row = keyPositions[i].row;
+
+
             board.obj[i] = new OBJ_Key(board);
             board.obj[i].worldX = col * board.tileSize;
             board.obj[i].worldY = row * board.tileSize;
@@ -72,15 +75,23 @@ public class ResourceSetter {
 
     public void setWireTraps() {
         // Wire trap positions
-        int[][] trapPositions = {
-            {5, 18}, {33, 45}, {27, 16}, {17, 30}, {39, 35}, {36, 3}, {35, 40}
+        GridPos[] trapPositions = {
+                new GridPos(5, 18),
+                new GridPos(33, 45),
+                new GridPos(27, 16),
+                new GridPos(17, 30),
+                new GridPos(39, 35),
+                new GridPos(36, 3),
+                new GridPos(35, 40)
         };
+
 
         for (int i = 0; i < trapPositions.length; i++) {
             int index = findEmptySlot();
             if (index != -1) {
-                int col = trapPositions[i][0];
-                int row = trapPositions[i][1];
+                int col = trapPositions[i].col;
+                int row = trapPositions[i].row;
+
 
                 board.obj[index] = new OBJ_WireTrap(board);
                 board.obj[index].worldX = col * board.tileSize;

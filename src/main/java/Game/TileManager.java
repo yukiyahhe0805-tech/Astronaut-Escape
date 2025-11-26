@@ -139,4 +139,33 @@ public class TileManager {
         }
 
     }
+    public boolean isSafeSpawn(int col, int row, Entity entity) {
+
+        int tileNum = mapTileNum[col][row];
+        if (tile[tileNum].collision) {
+            return false;
+        }
+
+        int playerCol = board.player.worldX / board.tileSize;
+        int playerRow = board.player.worldY / board.tileSize;
+
+        if (Math.abs(col - playerCol) <= 8 && Math.abs(row - playerRow) <= 8) {
+            return false;
+        }
+
+        int oldX = entity.worldX;
+        int oldY = entity.worldY;
+
+        entity.worldX = col * board.tileSize;
+        entity.worldY = row * board.tileSize;
+
+        entity.collisionOn = false;
+        board.checker.checkTile(entity);
+
+        boolean noCollision = !entity.collisionOn;
+        entity.worldX = oldX;
+        entity.worldY = oldY;
+
+        return noCollision;
+    }
 }

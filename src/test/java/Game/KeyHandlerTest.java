@@ -312,7 +312,7 @@ public class KeyHandlerTest {
 
         KeyEvent event = createKeyEvent(KeyEvent.VK_UP, KeyEvent.KEY_PRESSED);
         keyH.keyPressed(event);
-        assertEquals(2, board.ui.commandNum, "Menu should wrap to 2 (bottom) when going up from 0");
+        assertEquals(2, board.ui.commandNum, "Menu should wrap to 1 (bottom) when going up from 0");
     }
 
     @Test
