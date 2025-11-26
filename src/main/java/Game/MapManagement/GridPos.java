@@ -1,4 +1,4 @@
-package Game;
+package Game.MapManagement;
 
 /**
  * Represents a tile-based grid position (column, row).

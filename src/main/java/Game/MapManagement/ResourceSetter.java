@@ -5,7 +5,7 @@ import Game.GameManagement.Board;
 import Game.Objects.OBJ_Door;
 import Game.Objects.OBJ_Key;
 import Game.Objects.OBJ_WireTrap;
-import java.util.Random;
+import Game.MapManagement.GridPos;
 
 /**
  * Handles the placement and spawning of game objects and entities.
