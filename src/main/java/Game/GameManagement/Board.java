@@ -212,6 +212,7 @@ public class Board extends JPanel implements Runnable {
         player.update();
     }
 
+    
     private void handleWrenchSpawning() {
         wrenchSpawnTimer++;
         if (wrenchSpawnTimer >= wrenchSpawnInterval) {
