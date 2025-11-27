@@ -13,14 +13,18 @@ import Game.Objects.OBJ_Wrench;
 import Game.Objects.SuperObject;
 import Game.Tools.ScoreCalculator;
 import Game.Tools.Timer;
-import Game.GameManagement.Board;
 
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Color;
-//import java.awt.Rectangle;
 import java.util.Random;
+
+// === BGM imports ===
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import java.io.File;
 
 public class Board extends JPanel implements Runnable {
 
@@ -76,12 +80,39 @@ public class Board extends JPanel implements Runnable {
     public String playerName = null;
     public boolean nameEntered = false;
 
+    // === BGM fields ===
+    private Clip bgmClip;
+    private boolean bgmStarted = false;
+
     public Board() {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setBackground(Color.black);
         this.setDoubleBuffered(true);
         this.addKeyListener(keyH);
         this.setFocusable(true);
+    }
+
+
+    private boolean isTestEnvironment() {
+        for (StackTraceElement e : Thread.currentThread().getStackTrace()) {
+            if (e.getClassName().contains("org.junit")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // === BGM play method ===
+    public void playBGM(String filePath) {
+        try {
+            AudioInputStream audioStream = AudioSystem.getAudioInputStream(new File(filePath));
+            bgmClip = AudioSystem.getClip();
+            bgmClip.open(audioStream);
+            bgmClip.loop(Clip.LOOP_CONTINUOUSLY); // infinite loop
+            bgmClip.start();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     public void setupGame() {
@@ -92,11 +123,16 @@ public class Board extends JPanel implements Runnable {
     }
 
     public void startGameThread() {
+      
+        if (!isTestEnvironment() && !bgmStarted) {
+            playBGM("src/main/resources/bgm/background.wav");
+            bgmStarted = true;
+        }
+
         gameThread = new Thread(this);
         gameThread.start();
     }
 
-    // Game loop (Core)
     @Override
     public void run() {
         double drawInterval = 1000000000 / FPS;
@@ -206,15 +242,12 @@ public class Board extends JPanel implements Runnable {
 
         if (!doorExists) {
             ui.gameOverReason = "escaped";
-            //ui.showMessage("You Escaped!");
-            ui.playTime = START_SECONDS - timer.getTimeLeft(); // record used time
+            ui.playTime = START_SECONDS - timer.getTimeLeft();
             ui.finalScore = ScoreCalculator.calculateScore(this);
             ui.rankingManager.add(playerName, ui.finalScore, ui.playTime);
             ui.gameFinished = true;
         }
     }
-
-
 
     private void checkWireTraps() {
         for (int i = 0; i < obj.length; i++) {
@@ -225,15 +258,13 @@ public class Board extends JPanel implements Runnable {
     }
 
     public void updateWrenches() {
-           for (int i = 0; i < obj.length; i++) {
+        for (int i = 0; i < obj.length; i++) {
             if (obj[i] != null && obj[i] instanceof OBJ_Wrench) {
                 OBJ_Wrench wrench = (OBJ_Wrench) obj[i];
                 wrench.update();
 
-                // Remove inactive wrenches
                 if (!wrench.isActive) {
                     obj[i] = null;
-                    // display for now where wrench despawned
                     System.out.println("Wrench despawned at index " + i);
                 }
             }
@@ -241,7 +272,6 @@ public class Board extends JPanel implements Runnable {
     }
 
     public void spawnRandomWrench() {
-        // find empty slot for wrench
         int emptyslot = -1;
         for (int i = 0; i < obj.length; i++) {
             if (obj[i] == null) {
@@ -255,20 +285,16 @@ public class Board extends JPanel implements Runnable {
             return;
         }
 
-        // find random walkable position to put wrench
         Random rand = new Random();
         int maxAttempts = 100;
         int attempts = 0;
 
         while (attempts < maxAttempts) {
             attempts++;
-            int col = rand.nextInt(maxWorldCol - 8) + 4; // at least 4 tiles away from left and right edges
+            int col = rand.nextInt(maxWorldCol - 8) + 4;
             int row = rand.nextInt(maxWorldRow - 8) + 4;
 
-            // check if position is collidable / not a floor
-            // TODO may need to adjust
             if (tileM.mapTileNum[col][row] != 1) {
-                // check if no other object is here
                 boolean positionClear = true;
                 int worldX = col * tileSize;
                 int worldY = row * tileSize;
@@ -282,12 +308,10 @@ public class Board extends JPanel implements Runnable {
                     }
                 }
 
-                // spawn wrench in empty slot
                 if (positionClear) {
                     obj[emptyslot] = new OBJ_Wrench(this);
                     obj[emptyslot].worldX = worldX;
                     obj[emptyslot].worldY = worldY;
-                    // add debug lines if i need to check position
                     System.out.println("Wrench spawned at (" + col + "," + row + ")");
                     return;
                 }
@@ -301,20 +325,16 @@ public class Board extends JPanel implements Runnable {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
 
-        // Get current screen size
         double scaleX = (double) getWidth() / screenWidth;
         double scaleY = (double) getHeight() / screenHeight;
         double scale = Math.min(scaleX, scaleY);
 
-        // Offset for center align
         int offsetX = (int) ((getWidth() - screenWidth * scale) / 2);
         int offsetY = (int) ((getHeight() - screenHeight * scale) / 2);
 
-        // Apply scale
         g2.translate(offsetX, offsetY);
         g2.scale(scale, scale);
 
-        // TITLE SCREEN
         if (gameState == titleState) {
             ui.draw(g2);
         }
