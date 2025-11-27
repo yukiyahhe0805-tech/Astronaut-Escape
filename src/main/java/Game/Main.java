@@ -1,6 +1,8 @@
-package Game.GameManagement;
+package Game;
 
 import javax.swing.JFrame;
+
+import Game.GameManagement.Board;
 
 /**
  * Main entry point for the SPACESCAPE game application.
