@@ -49,8 +49,8 @@ public class Player extends Entity {
         solidArea.width = 80;
         solidArea.height = 80;
 
-        solidAreaDefaultX = solidArea.x = 8;
-        solidAreaDefaultY = solidArea.y = 16;
+        solidAreaDefaultX = 8;
+        solidAreaDefaultY = 14;
 
         setDefaultValues();
         getPlayerImage();
@@ -134,6 +134,7 @@ public class Player extends Entity {
     }
 
     public void updateSolidArea() {
+        solidArea.x = solidAreaDefaultX;
         if ("up".equals(gravityDirection)) {
             // flip solid area vertically
             solidArea.y = spriteHeight - solidArea.height - solidAreaDefaultY;
@@ -141,9 +142,6 @@ public class Player extends Entity {
             // normal gravity (down)
             solidArea.y = solidAreaDefaultY;
         }
-
-        // X remains same
-        solidArea.x = solidAreaDefaultX;
     }
 
     /**
