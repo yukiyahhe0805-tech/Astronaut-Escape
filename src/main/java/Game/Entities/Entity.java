@@ -22,6 +22,7 @@ public class Entity {
 
     public Rectangle solidArea;
     public int solidAreaDefaultX, solidAreaDefaultY;
+    public int spriteWidth, spriteHeight;
 
     public boolean collisionOn = false;
 

@@ -54,6 +54,9 @@ public class Player extends Entity {
 
         setDefaultValues();
         getPlayerImage();
+
+        spriteWidth = idle1.getWidth();
+        spriteHeight = idle1.getHeight();
     }
 
     /** Sets the default spawn position, stats, and gravity direction. */
@@ -130,6 +133,19 @@ public class Player extends Entity {
         return image;
     }
 
+    public void updateSolidArea() {
+        if ("up".equals(gravityDirection)) {
+            // flip solid area vertically
+            solidArea.y = spriteHeight - solidArea.height - solidAreaDefaultY;
+        } else {
+            // normal gravity (down)
+            solidArea.y = solidAreaDefaultY;
+        }
+
+        // X remains same
+        solidArea.x = solidAreaDefaultX;
+    }
+
     /**
      * Updates player movement, gravity direction, and object interactions.
      * Also checks collisions, applies gravity, and handles stun behavior.
@@ -153,6 +169,8 @@ public class Player extends Entity {
             gravityDirection = "down";
             keyH.gravityDownPressed = false;
         }
+
+        updateSolidArea();
 
         if (keyH.leftPressed) {
             direction = "left";
