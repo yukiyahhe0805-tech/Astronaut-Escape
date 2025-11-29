@@ -5,22 +5,89 @@
 SpacEscape is a 2D maze-style game developed for CMPT 276 Phase 3. 
 The player navigates through the map, avoids aliens, collects items, and reaches the goal before the timer runs out.
 
-## 2. How to Run
+## 2. Build, Run, and Test
+
 ### Requirements
 - Java 21+
 - Maven 3.9+
 
-### Run Instructions
-1. Clone the repository  
-2. Open terminal at project root  
-3. Run:
+### Build the Project
+Compile all source code:
+```bash
+mvn clean compile
+```
 
-## Controls
-- Arrow Up / Arrow Down — Toggle gravity (up/down)  
-- A / D — Move left / right  
-- P — Pause  
+### Run Tests
+Execute all unit tests:
+```bash
+mvn test
+```
 
-## Features
+View test coverage report (after running tests):
+```bash
+open target/site/jacoco/index.html
+```
+
+### Create Executable JAR
+Build the project and create runnable JAR files:
+```bash
+mvn clean package
+```
+
+This creates two JAR files in the `target/` directory:
+- `Group11-GameProject-1.0-SNAPSHOT.jar` — Regular JAR
+- `Group11-GameProject-1.0-SNAPSHOT-jar-with-dependencies.jar` — Executable fat JAR (includes all dependencies)
+
+### Run the Game
+
+**Option 1: Run from executable JAR (recommended)**
+```bash
+java -jar target/Group11-GameProject-1.0-SNAPSHOT-jar-with-dependencies.jar
+```
+
+**Option 2: Run directly with Maven**
+```bash
+mvn exec:java -Dexec.mainClass="Game.Main"
+```
+
+**Option 3: Run after compiling**
+```bash
+mvn compile exec:java
+```
+
+### Generate Javadocs
+Generate API documentation from Javadoc comments:
+```bash
+mvn javadoc:javadoc
+```
+
+Documentation will be generated in `target/site/apidocs/index.html`
+
+To view the generated Javadocs:
+```bash
+open target/site/apidocs/index.html
+```
+
+### Full Build Pipeline
+To compile, test, package, and generate documentation in one command:
+```bash
+mvn clean package javadoc:javadoc
+```
+
+This will:
+1. Clean previous builds
+2. Compile the source code
+3. Run all tests
+4. Generate test coverage reports
+5. Create executable JAR files
+6. Generate Javadoc documentation
+
+## 3. Game Controls
+- **Arrow Up / Arrow Down** — Toggle gravity (up/down)  
+- **A / D** — Move left / right  
+- **P** — Pause  
+
+## 4. Features
 - Gravity-switch movement system  
 - Alien enemy with chase AI, collision detection, and 2 HP damage  
 - Player HP, stun effect, and invincibility window  
@@ -36,7 +103,8 @@ The player navigates through the map, avoids aliens, collects items, and reaches
 - Tile-based world with obstacles  
 - Sprite animations and sound feedback  
 
-## Project Structure
+## 5. Project Structure
+```
 /src/main/java/Game
     Main.java
     Board.java
@@ -70,8 +138,9 @@ The player navigates through the map, avoids aliens, collects items, and reaches
     TestableBoard.java
     TimerTest.java
     UITest.java
+```
 
-## Testing
+## 6. Testing
 This project uses **JUnit** for unit testing.
 
 ### Run Tests
@@ -92,18 +161,18 @@ KeyHandler       – 96%
 
 Total coverage: 95%
 
-## Known Issues
+## 7. Known Issues
 - Alien animation may be slightly abrupt  
 - Aliens can occasionally get stuck against certain tile edges  
 - Some tile map layouts may produce unexpected collision interactions  
 
-## Future Improvements
+## 8. Future Improvements
 - Additional enemy types with improved AI  
 - More item types and environmental hazards  
 - Enhanced animations and sound effects   
 - Ranking system enhancements  
 
-## Credits
+## 9. Credits
 CMPT 276 — Group 11  
 Fall 2025
 
